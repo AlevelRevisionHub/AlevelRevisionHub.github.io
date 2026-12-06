@@ -36,8 +36,8 @@
 --bg:light-dark(#f3ebdf,#1d1713);--card:light-dark(#fffaf2,#2a221c);--line:light-dark(#ddceb9,#3e332b);
 --ink:light-dark(#2a1f18,#f3e8d6);--mute:light-dark(#75655a,#b3a290);--acc:light-dark(#c4622a,#ee9a55);
 --paper:#f8f1e4;--pink:#2b211a;
---phy:#3557c4;--eco:#c9512f;--mat:#2b8463;--psy:#8a4fb8;--bio:#5f8a1f;--chm:#0f8b8d;--bus:#b7791f;--soc:#c2417a;--his:#8a5a2b;--eng:#a2324a;--geo:#2490a8;--cs:#5b6577;--pol:#2f3e7a;--fm:#7a3fb8;--rs:#b8860b;--law:#7b2d26;
---phy-t:light-dark(#2d4bae,#93abff);--eco-t:light-dark(#b0441f,#ff9b7a);--mat-t:light-dark(#1f7354,#6fd3a9);--psy-t:light-dark(#7a3fa8,#d3a6f5);--bio-t:light-dark(#4e7419,#b5dd7a);--chm-t:light-dark(#0b7476,#6fd6d8);--bus-t:light-dark(#8f5d12,#f2c06b);--soc-t:light-dark(#a83568,#f59cc4);--his-t:light-dark(#74491f,#e0b48a);--eng-t:light-dark(#8c2a3f,#f59aac);--geo-t:light-dark(#1a7287,#7fd2e6);--cs-t:light-dark(#4b5464,#b8c2d4);--pol-t:light-dark(#2a3770,#a3b2f0);--fm-t:light-dark(#66329c,#cfa6f7);--rs-t:light-dark(#8a6508,#f0cd6e);--law-t:light-dark(#6a2620,#f0a49b);
+--phy:#3557c4;--eco:#c9512f;--mat:#2b8463;--psy:#8a4fb8;--bio:#5f8a1f;--chm:#0f8b8d;--bus:#b7791f;--soc:#c2417a;--his:#8a5a2b;--eng:#a2324a;--geo:#2490a8;--cs:#5b6577;--pol:#2f3e7a;--fm:#7a3fb8;--rs:#b8860b;--law:#7b2d26;--el:#2e7d6b;
+--phy-t:light-dark(#2d4bae,#93abff);--eco-t:light-dark(#b0441f,#ff9b7a);--mat-t:light-dark(#1f7354,#6fd3a9);--psy-t:light-dark(#7a3fa8,#d3a6f5);--bio-t:light-dark(#4e7419,#b5dd7a);--chm-t:light-dark(#0b7476,#6fd6d8);--bus-t:light-dark(#8f5d12,#f2c06b);--soc-t:light-dark(#a83568,#f59cc4);--his-t:light-dark(#74491f,#e0b48a);--eng-t:light-dark(#8c2a3f,#f59aac);--geo-t:light-dark(#1a7287,#7fd2e6);--cs-t:light-dark(#4b5464,#b8c2d4);--pol-t:light-dark(#2a3770,#a3b2f0);--fm-t:light-dark(#66329c,#cfa6f7);--rs-t:light-dark(#8a6508,#f0cd6e);--law-t:light-dark(#6a2620,#f0a49b);--el-t:light-dark(#246457,#8fdcc8);
 --g:#3f9d6a;--a:#e2a23a;--r:#d9534a;--c:var(--acc);--ct:var(--acc)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -392,7 +392,7 @@ button.linkish:hover,button.linkish:active{transform:none}
 .dg-ax{fill:none;stroke:var(--ink);stroke-width:2}.dg-l{font:700 12px Nunito,sans-serif;fill:var(--mute)}
 .dg-d{stroke:#3b82c4;stroke-width:3}.dg-s{stroke:#d9622b;stroke-width:3}.dg-old{stroke:var(--mute);stroke-width:2;stroke-dasharray:5 5;opacity:.6}
 .dg-dl{fill:#3b82c4}.dg-sl{fill:#d9622b}.dg-dash{fill:none;stroke:var(--mute);stroke-dasharray:3 4}.dg-pt{fill:var(--ink)}
-.dg-pc{stroke:var(--acc);stroke-width:2.5}.dg-gap{stroke:var(--r);stroke-width:4;stroke-linecap:round}
+.dg-pc{stroke:var(--acc);stroke-width:2.5}.dg-c3{stroke:#8a4fbf;stroke-width:3}.dg-c4{stroke:#2f9e6b;stroke-width:3}.dg-l3{fill:#8a4fbf}.dg-l4{fill:#2f9e6b}.dg-aw{fill:color-mix(in srgb,var(--r) 28%,transparent)}.dg-ag{fill:color-mix(in srgb,var(--g) 28%,transparent)}.dg-ab{fill:color-mix(in srgb,#3b82c4 20%,transparent)}.dg-tabs .chip{min-height:36px}.dg-gap{stroke:var(--r);stroke-width:4;stroke-linecap:round}
 .dg-info{font-weight:700;margin:12px 0 0}.dg-sel{width:100%;min-height:44px;font:600 15px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:0 10px}
 .panel input[type=range]{width:100%;accent-color:var(--acc)}
 .ch{width:100%;display:block}.ch-g{stroke:var(--line)}.ch-t{font:700 11px Nunito,sans-serif;fill:var(--mute)}
@@ -457,10 +457,23 @@ button.linkish:hover,button.linkish:active{transform:none}
 .es-head{display:flex;gap:14px;align-items:flex-start;margin:6px 0 12px}.es-q{font:800 20px/1.4 Nunito,sans-serif}.es-steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}.es-steps #esdel{margin-left:auto}
 .es-p{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px 4px;margin:12px 0}.es-p legend{font-weight:800;padding:0 6px}.es-p textarea,.panel textarea[data-ef]{width:100%}
 .es-tm{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}#estm.over{color:var(--r)}
+.es-clk{position:sticky;top:72px;z-index:2;background:var(--card);padding:6px 0 2px;margin:-6px 0 12px}.es-clock{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.es-clock b{font:400 40px/1 'Young Serif',serif;font-variant-numeric:tabular-nums}.es-clock b.warn{color:var(--a)}.es-clock b.over{color:var(--r)}.es-ph{font-weight:800;flex:1 1 100%}
+.es-bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}.es-bar i{display:block;height:100%;width:0;background:var(--g);transition:width .9s linear}.es-bar i.warn{background:var(--a)}.es-bar i.over{background:var(--r)}
+.es-tres{font-weight:800;margin:0 0 8px}textarea[readonly]{opacity:.7}
 .es-pl{margin:10px 0}.es-pl summary{cursor:pointer;font-weight:700}.es-ro{background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:12px;padding:10px 14px;font-size:15px;margin-top:8px}.es-ro p{margin:4px 0}
 .es-lv{display:flex;flex-direction:column;gap:8px;margin:10px 0}.es-lvi{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}.es-lvi:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent)}.es-lvi span{display:flex;flex-direction:column}.es-lvi small{color:var(--mute)}
 .es-l{padding-left:18px}.es-l li{margin:6px 0}
-.brd{display:inline-block;margin:0}.brd select{font:inherit;color:inherit;background:transparent;border:1.5px dashed currentColor;border-radius:10px;padding:0 8px;cursor:pointer;max-width:100%}.brd .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.brd{display:inline-block;margin:0}.brd select{font:700 16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:40px;padding:0 12px;cursor:pointer;max-width:100%;margin:4px 0}.brd .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sp-i{display:inline-flex;align-items:stretch}.sp-m .chip{border-top-right-radius:0;border-bottom-right-radius:0}
+.sp-b{font:700 15px Nunito,sans-serif;border:1.5px solid var(--line);border-left:0;border-radius:0 99px 99px 0;padding:0 12px;background:var(--bg);color:var(--ink);cursor:pointer;max-width:12em;min-height:40px}.sp-b option,.brd select option{background:var(--bg);color:var(--ink)}
+.rp{grid-column:1/-1}.rp-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.rp-h h3{margin:0}
+.rp-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}.rp-t{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.rp-t b{font:800 24px/1.1 Nunito,sans-serif}.rp-t small{color:var(--mute)}
+.rp-up,.rp-dn{font-size:12px;font-weight:800}.rp-up{color:var(--g)}.rp-dn{color:var(--r)}
+.rp-days{display:flex;gap:6px;margin:4px 0 10px}.rp-days span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;border:1.5px solid var(--line)}.rp-days .on{background:var(--acc);color:#fff;border-color:transparent}.rp-days .na{opacity:.35}
+.rp-tip{background:color-mix(in srgb,var(--acc) 8%,transparent);border-radius:12px;padding:8px 12px}
+.sk-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.sk-pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:700}.sk-pill.on{border-color:#e8833a}.sk-a{text-decoration:none;color:inherit;background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.sh-b{border-top:1px dashed var(--line);margin-top:12px;padding-top:4px}.sh-b .inline{flex-wrap:wrap}.sh-b select{max-width:100%}
 .pp-src{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);margin-right:6px;vertical-align:middle}
 .pp-dl{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 10px 15px;border:1.5px solid var(--line);border-top:0;border-left:5px solid var(--c);border-radius:0 0 14px 14px;background:var(--card)}
 .pp-dl a{font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);color:var(--ct);text-decoration:none;min-height:30px;display:inline-flex;align-items:center}
@@ -3050,6 +3063,172 @@ NOTES.law=[
 `Law and morality overlap but differ: law is enforced by the state, morality is not. The Hart–Devlin debate after the Wolfenden Report. Examples: R v Brown, euthanasia and assisted suicide (Nicklinson).`,
 `Justice theories: distributive and corrective justice (Aristotle), utilitarianism (Bentham, Mill), Marxist ideas, and Nozick’s entitlement theory. Evaluate how far the legal system achieves justice.`,
 `Fault means blameworthiness. Criminal law usually requires mens rea; tort usually requires negligence. Strict liability (e.g. Rylands, some regulatory offences) removes fault, raising questions of fairness.`]];
+/* AQA Maths covers the same DfE content as Edexcel, so it reuses that spec and those notes. */
+SUBJ.matqa={name:'Maths',board:'AQA 7357',col:'--mat',cards:[],quiz:[],spec:SUBJ.matedx.spec.map(s=>[s[0],s[1].slice()])};
+NOTES.matqa=NOTES.matedx;
+deriveSubj('matqa','maths',{},['Proof','Algebra & functions','Coordinate geometry','Sequences & series','Trigonometry','Exponentials & logs','Differentiation','Integration','Numerical methods','Vectors','Statistics','Mechanics'],/MEI|OCR|comprehension/i);
+
+SUBJ.ecoedx={name:'Economics',board:'Edexcel A 9EC0',col:'--eco',cards:[],quiz:[],
+spec:[
+['Theme 1 · Introduction to markets and market failure',['1.1 Nature of economics: scarcity, PPFs, specialisation, free market vs command economies','1.2 How markets work: rational decision making, demand, supply, elasticities, price determination, consumer and producer surplus','1.2.10 Alternative views of consumer behaviour (behavioural economics)','1.3 Market failure: externalities, public goods, information gaps','1.4 Government intervention: taxes, subsidies, price controls, regulation and government failure']],
+['Theme 2 · The UK economy: performance and policies',['2.1 Measures of economic performance: growth, inflation, employment, balance of payments','2.2 Aggregate demand: C + I + G + (X − M)','2.3 Aggregate supply: short-run and long-run, Keynesian and classical','2.4 National income, the circular flow and the multiplier','2.5 Economic growth: causes, output gaps, trade cycle, costs and benefits','2.6 Macroeconomic objectives and policies: demand-side, supply-side and conflicts']],
+['Theme 3 · Business behaviour and the labour market',['3.1 Business growth: sizes, organic growth, mergers, demergers','3.2 Business objectives: profit maximisation and alternatives','3.3 Revenues, costs and profits; economies of scale','3.4 Market structures: efficiency, perfect competition, monopolistic competition, oligopoly, monopoly, monopsony, contestability','3.5 Labour market: demand, supply, wage determination','3.6 Government intervention: competition policy, regulation, nationalisation and privatisation']],
+['Theme 4 · A global perspective',['4.1 International economics: globalisation, trade, protectionism, balance of payments, exchange rates, competitiveness','4.2 Poverty and inequality','4.3 Emerging and developing economies: growth, barriers and strategies','4.4 The financial sector: role, market failure, central banks','4.5 Role of the state in the macroeconomy: public spending, taxation, public finances, policies']]]};
+NOTES.ecoedx=[
+[`Scarcity means wants exceed resources, so choices have opportunity costs. A production possibility frontier shows maximum output combinations; points inside show unemployed resources, and an outward shift shows growth. Specialisation and the division of labour raise productivity and need money as a medium of exchange. Free markets allocate through prices; command economies through the state; most are mixed.`,
+`Consumers are assumed to maximise utility and firms profits. Demand curves slope down (income and substitution effects); supply slopes up. PED, YED, XED and PES measure responsiveness. Equilibrium is where demand equals supply; prices ration, signal and give incentives. Consumer surplus is above price and below demand; producer surplus is below price and above supply.`,
+`Behavioural economics challenges rationality: bounded rationality and bounded self-control, rules of thumb, anchoring, availability bias, social norms and altruism. Choice architecture and nudges (defaults, framing, restricted choice) can change behaviour without banning options.`,
+`Market failure is an inefficient allocation of resources. Negative externalities make social cost exceed private cost, causing over-production; positive externalities cause under-consumption. Public goods are non-rival and non-excludable, so free riders mean they are under-provided. Information gaps (asymmetric information) also lead to misallocation.`,
+`Indirect taxes, subsidies, maximum and minimum prices, trade pollution permits, state provision, information provision and regulation correct market failure. Government failure happens when intervention makes things worse: distorted price signals, unintended consequences, excessive administrative costs and information gaps.`],
+[`Growth is measured by real GDP (and per capita, using PPP for comparisons). Inflation uses the CPI; deflation and disinflation differ. Unemployment is measured by the claimant count and the ILO Labour Force Survey; types include frictional, structural, cyclical and seasonal. The current account records trade in goods and services, primary and secondary income.`,
+`AD = C + I + G + (X − M). Consumption depends on income, interest rates, confidence and wealth effects. Investment depends on growth, interest rates, confidence and the accelerator. Government spending and net exports (affected by exchange rates and incomes abroad) make up the rest.`,
+`SRAS shifts with costs of production (wages, raw materials, taxes). LRAS depends on the quantity and quality of factors of production: technology, education, infrastructure and institutions. Keynesians draw LRAS as horizontal then vertical; classical economists draw it vertical at full capacity.`,
+`The circular flow shows income, output and expenditure; injections (I, G, X) and withdrawals (S, T, M). Equilibrium national income is where AD = AS. The multiplier = 1 ÷ (1 − MPC) = 1 ÷ MPW: an injection raises income by more than the initial amount.`,
+`Actual growth uses spare capacity; potential growth shifts LRAS out. Output gaps are positive (above trend) or negative (below trend). The trade cycle has booms, recessions and recoveries. Growth raises living standards but can cause inflation, inequality and environmental damage.`,
+`Objectives: growth, low unemployment, low and stable inflation (2% target), balance of payments equilibrium, balanced budget, protecting the environment and fair income distribution. Demand-side policies are monetary (Bank Rate, quantitative easing) and fiscal (spending and taxes). Supply-side policies may be market-based or interventionist. Policies can conflict, e.g. growth vs inflation.`],
+[`Firms range from small to large; public and private sectors; profit and not-for-profit. Growth can be organic or through integration: horizontal, vertical (forward or backward) and conglomerate. Some firms stay small because of niche markets or limited finance. Demergers happen to focus on core business or reduce diseconomies of scale.`,
+`Profit is maximised where MC = MR. Firms may instead maximise revenue (MR = 0), sales volume (AC = AR, normal profit), or satisfice because of the principal–agent problem between owners and managers.`,
+`Total, average and marginal revenue; short-run and long-run costs. Economies of scale (technical, purchasing, managerial, financial, risk-bearing) lower long-run average cost; diseconomies raise it. Normal profit covers opportunity cost; supernormal profit exceeds it; firms shut down in the short run if price falls below AVC.`,
+`Allocative efficiency: P = MC. Productive efficiency: lowest point of AC. Dynamic efficiency: innovation over time. Perfect competition gives normal profit in the long run; monopolistic competition has differentiated products; oligopoly shows interdependence (game theory, kinked demand, collusion); monopoly can price-discriminate. A monopsony is a single buyer. Contestable markets have low barriers to entry and exit, so threat of entry keeps prices down.`,
+`Labour demand is derived demand, linked to marginal revenue product. Supply depends on wages, population, migration, and non-wage factors. Wages differ because of skills, trade unions, monopsony employers and discrimination. National minimum wage effects depend on elasticity. Immobility can be geographical or occupational.`,
+`The Competition and Markets Authority investigates mergers and monopolies. Regulators can cap prices (RPI − X) and set quality standards. Policies aim to promote competition, protect suppliers and employees, and avoid regulatory capture. Nationalisation and privatisation change ownership, with arguments on efficiency and equity.`],
+[`Globalisation is increasing integration of economies through trade, capital flows and migration. Comparative advantage explains gains from specialisation. Patterns of trade depend on relative costs, exchange rates and trading blocs (customs unions, free trade areas, the WTO). Protectionism (tariffs, quotas, subsidies) has costs and benefits. Exchange rates can float, be fixed or managed; a weaker pound makes exports cheaper (Marshall–Lerner, J-curve).`,
+`Absolute poverty means not meeting basic needs; relative poverty is income well below the median. Inequality of income and wealth is measured by the Lorenz curve and Gini coefficient. Causes include unequal wages, wealth, taxes and benefits; capitalism tends to create some inequality.`,
+`Development is measured by the HDI and other indicators. Barriers include primary product dependency, savings gaps, capital flight, debt, corruption and poor infrastructure. Strategies include trade liberalisation, FDI, microfinance, aid, debt relief, industrialisation (Lewis model), tourism and fair trade.`,
+`Financial markets provide liquidity, savings, loans and insurance. Market failure includes asymmetric information, moral hazard, speculation and market bubbles, and systemic risk. Central banks set monetary policy, act as lender of last resort and regulate banks (e.g. capital and liquidity requirements).`,
+`Public spending can be capital, current or transfer payments. Taxes are progressive, proportional or regressive. A fiscal deficit is yearly; the national debt is the total. Factors affecting public finances include the trade cycle, interest rates and an ageing population. Macroeconomic policies respond to issues such as inflation, debt and the current account, with international examples.`]];
+deriveSubj('ecoedx','economics',{'Economic problem':'Markets & market failure','Markets':'Markets & market failure','Market failure':'Markets & market failure','Individual decisions':'Markets & market failure','How the macroeconomy works':'UK economy','Economic performance':'UK economy','Macro measurement':'UK economy','Fiscal & supply-side':'UK economy','Money & monetary policy':'UK economy','Market structures':'Business & labour','Costs & revenue':'Business & labour','Labour market':'Business & labour','International':'Global perspective','Inequality':'Global perspective'},['Markets & market failure','UK economy','Business & labour','Global perspective'],/\bAQA\b/);
+
+SUBJ.csaqa={name:'Computer Science',board:'AQA 7517',col:'--cs',formulas:[],
+spec:[
+['Programming and problem solving',['4.1 Fundamentals of programming: data types, structures, subroutines, recursion and OOP','4.12 Functional programming: first-class functions, map, filter, fold, lists','4.13 Systematic approach to problem solving: analysis, design, implementation, testing, evaluation']],
+['Data structures and algorithms',['4.2 Data structures: arrays, files, stacks, queues, graphs, trees, hash tables, dictionaries, vectors','4.3 Algorithms: graph and tree traversal, RPN, searching, sorting, Dijkstra’s shortest path']],
+['Theory of computation',['4.4.1 Abstraction and automation','4.4.2 Regular languages: FSMs, regular expressions','4.4.3 Context-free languages: BNF and syntax diagrams','4.4.4 Classification of algorithms: Big-O, tractable and intractable, the halting problem','4.4.5 A model of computation: the Turing machine']],
+['Data representation and computer systems',['4.5 Data representation: number bases, binary arithmetic, floating point, character sets, images, sound, compression, encryption','4.6 Computer systems: hardware and software, translators, logic gates and Boolean algebra','4.7 Computer organisation and architecture: processor components, fetch–execute cycle, assembly language, I/O and storage']],
+['Networks, databases and society',['4.8 Consequences of uses of computing: legal, moral, ethical and cultural issues','4.9 Communication and networking: transmission, networks, TCP/IP, the internet and security','4.10 Databases: relational modelling, normalisation, SQL, client–server','4.11 Big Data: volume, velocity, variety, distributed processing']]],
+cards:[
+['What is a finite state machine?','A model with a finite set of states, an input alphabet and transitions between states. One state is the start state; accepting states show valid input. FSMs without output recognise regular languages.','Theory of computation'],
+['What does the regular expression a(b|c)* match?','An a followed by any number (including zero) of b’s or c’s, e.g. a, ab, acbc.','Theory of computation'],
+['What is BNF used for?','Backus–Naur Form defines the syntax of context-free languages with production rules, e.g. <digit> ::= 0|1|…|9. It can describe nesting that regular expressions can’t.','Theory of computation'],
+['What does O(n²) mean?','The time (or space) grows in proportion to the square of the input size, e.g. bubble sort in the worst case.','Theory of computation'],
+['Tractable vs intractable problems?','Tractable problems have a polynomial-time solution or better. Intractable problems have no polynomial-time solution; heuristics are used to get acceptable answers.','Theory of computation'],
+['What is the halting problem?','Deciding, for any program and input, whether the program will halt. Turing proved no algorithm can solve it, so some problems are non-computable.','Theory of computation'],
+['What are the parts of a Turing machine?','An infinite tape divided into cells, a read/write head, a finite set of states and a transition function. A universal Turing machine can simulate any other Turing machine.','Theory of computation'],
+['What is abstraction?','Removing unnecessary detail to focus on what matters. Types include representational abstraction, generalisation, procedural and functional abstraction, data abstraction, and problem reduction.','Theory of computation'],
+['What is a first-class function?','A function that can be passed as an argument, returned from another function and assigned to a variable.','Programming'],
+['Map, filter and fold?','Map applies a function to every item of a list; filter keeps items that meet a condition; fold (reduce) combines a list into one value with a function.','Programming'],
+['What is function composition?','Combining two functions so the output of one is the input of the other: (g ∘ f)(x) = g(f(x)).','Programming'],
+['What are the 3 Vs of Big Data?','Volume (too much to store on one server), velocity (created and processed fast) and variety (structured and unstructured).','Networks & databases'],
+['Why is functional programming useful for Big Data?','Functions have no side effects and data is immutable, so processing can be split across many machines in parallel safely.','Networks & databases'],
+['What does an NEA project need?','A real problem with a user, analysis with objectives, documented design, a working technical solution, testing against objectives and an evaluation.','Programming']],
+quiz:[
+['Which of these can a regular expression NOT describe?',['Balanced nested brackets','Strings of only a’s','Strings starting with b','Any string of a’s and b’s'],0,'Nesting needs a context-free grammar such as BNF.','Theory of computation'],
+['Which time complexity is the most efficient for large n?',['O(log n)','O(n)','O(n log n)','O(2ⁿ)'],0,'Logarithmic time grows slowest, e.g. binary search.','Theory of computation'],
+['What does the halting problem show?',['Some problems can’t be solved by any algorithm','All problems are tractable','Turing machines can’t loop','Programs always halt'],0,'It is an example of a non-computable problem.','Theory of computation'],
+['In functional programming, what does fold do?',['Reduces a list to a single value','Applies a function to every item','Removes items from a list','Sorts a list'],0,'For example, fold (+) 0 [1,2,3] gives 6.','Programming'],
+['Which V of Big Data means data arrives and must be processed fast?',['Velocity','Volume','Variety','Value'],0,'Velocity is about speed of creation and processing.','Networks & databases'],
+['What does a universal Turing machine do?',['Simulates any other Turing machine','Halts on all inputs','Uses a finite tape','Only adds numbers'],0,'It reads another machine’s description as data, like a stored-program computer.','Theory of computation']]};
+NOTES.csaqa=[
+[`Know data types (integer, real, Boolean, character, string, date/time, pointer, records, arrays) and programming concepts: assignment, iteration, selection, subroutines with parameters and local variables, and exception handling. Recursion uses a base case and a general case; each call goes on the stack. OOP: classes, objects, encapsulation, inheritance, aggregation (composition and association), polymorphism and overriding.`,
+`Functional programming treats functions as first-class objects with no side effects. Learn function application, partial application, composition, map, filter and fold (reduce), and lists as head and tail. Functional code suits parallel processing because data is immutable.`,
+`Solve problems systematically: analyse requirements with users, design data structures and algorithms, implement, test with normal, boundary and erroneous data, then evaluate against the objectives. This is the structure of the NEA too.`],
+[`Static structures have a fixed size; dynamic ones grow. Stacks are LIFO (push, pop, peek), queues FIFO (linear, circular, priority). Graphs have vertices and edges, weighted or directed, stored as an adjacency matrix or list. Trees are connected graphs without cycles; binary search trees keep left < root < right. Hash tables use a hashing function, with collisions handled by rehashing. Vectors can be added and scaled; the dot product has uses in geometry.`,
+`Graph traversal: depth-first uses a stack, breadth-first uses a queue. Tree traversals: pre-order, in-order (gives sorted order in a BST), post-order (used for RPN). Linear search O(n), binary search O(log n), binary tree search. Bubble sort O(n²), merge sort O(n log n). Dijkstra’s algorithm finds the shortest path from one vertex to all others.`],
+[`Abstraction removes unnecessary details; automation puts models into action with algorithms and data structures. Know representational abstraction, generalisation, information hiding, procedural and functional abstraction, data abstraction, problem abstraction/reduction, decomposition and composition.`,
+`A finite state machine has states and transitions; Mealy machines produce output on transitions. Regular expressions use *, +, ?, | and brackets to describe regular languages. FSMs and regular expressions are equivalent in power. Sets: membership, union, intersection, difference, Cartesian product, and finite, infinite and countably infinite sets.`,
+`Context-free languages need BNF or syntax diagrams, which allow recursion such as nested expressions. Each production rule defines a non-terminal in terms of terminals and non-terminals.`,
+`Algorithms are compared by time and space complexity. Big-O orders: constant O(1), logarithmic, linear, polynomial, exponential. Tractable problems have polynomial solutions; intractable ones need heuristics. Some problems are non-computable; the halting problem proves this.`,
+`A Turing machine has a tape, a head, states and a transition function, written as rules or a state transition diagram. It formalises computability: anything computable can be computed by a Turing machine. The universal Turing machine is the basis of stored-program computers.`],
+[`Convert between binary, denary and hexadecimal. Use two’s complement for negative numbers and fixed and floating point for fractions (normalisation, precision vs range, underflow and overflow). Know ASCII and Unicode, error checking (parity, majority voting, checksums, check digits), bitmapped and vector graphics, sampled sound (sample rate and resolution, Nyquist), MIDI, lossy and lossless compression (RLE, dictionary), and encryption (Caesar, Vernam).`,
+`Hardware vs software; system software includes the operating system, utilities, libraries and translators (assemblers, compilers, interpreters). Low-level languages (machine code, assembly) vs high-level. Logic gates: NOT, AND, OR, XOR, NAND, NOR; build circuits including half and full adders and D-type flip-flops. Simplify with Boolean algebra and De Morgan’s laws.`,
+`The processor contains the ALU, control unit, clock and registers (PC, CIR, MAR, MBR, SR). The fetch–execute cycle moves instructions from memory. Know addressing modes (immediate, direct), assembly instructions (LDR, STR, ADD, CMP, B), interrupts, and performance factors (cores, cache, clock speed, word length, bus width). Secondary storage: HDD, SSD, optical.`],
+[`Computing raises legal, moral, ethical and cultural issues: data protection, surveillance, privacy, intellectual property and the power of software engineers. Know the main UK laws on data, computer misuse and copyright, and how legislation struggles to keep up with technology.`,
+`Serial vs parallel and synchronous vs asynchronous transmission; baud rate, bit rate and bandwidth. Topologies (physical star, logical bus), client–server vs peer-to-peer, Wi-Fi with CSMA/CA. The TCP/IP stack (application, transport, network, link), ports, sockets, IP addressing, subnet masks, DHCP, NAT and DNS. Security: firewalls, proxies, encryption (symmetric and asymmetric), digital certificates and signatures, malware.`,
+`Relational databases use entities, attributes and primary and foreign keys; ER diagrams show relationships. Normalise to third normal form to remove redundancy. Write SQL: SELECT, FROM, WHERE, ORDER BY, JOIN, INSERT, UPDATE, DELETE, CREATE TABLE. Client–server databases handle concurrent access with record locks, serialisation, timestamp ordering and commitment ordering.`,
+`Big Data is too large or fast or varied for traditional databases. It is processed across many servers; functional programming helps because it avoids shared state. Fact-based models store immutable facts, and graph schemas show data and relationships.`]];
+deriveSubj('csaqa','compsci',{'Processors':'Computer systems','Software':'Computer systems','Programming':'Programming','Computational thinking':'Programming','Exchanging data':'Networks & databases','Legal & ethical':'Networks & databases','Data & structures':'Data structures & algorithms','Algorithms':'Data structures & algorithms'},['Programming','Data structures & algorithms','Theory of computation','Computer systems','Networks & databases'],/\bOCR\b|Component 0/);
+
+SUBJ.englang={name:'English Language',board:'AQA 7702',col:'--el',formulas:[],
+spec:[
+['Language levels and analysis',['Lexis and semantics: word classes, connotation, register, semantic fields','Grammar and morphology: clauses, sentence types, tense, voice, modality','Phonetics, phonology and prosody','Pragmatics: implicature, politeness and face','Discourse structure and graphology','Representation, mode, audience and purpose (Paper 1 Section A)']],
+['Children’s language development',['Phonological development: babbling, first words, simplification','Lexical and semantic development: overextension, underextension, categories','Grammatical development: telegraphic speech, virtuous errors, questions and negatives','Pragmatic development: turn-taking, politeness, functions of language','Theories: nativist, behaviourist, cognitive and social interactionist','Literacy: learning to read and write']],
+['Language diversity',['Accent, dialect and sociolect','Language and gender','Language and occupation','Language and ethnicity','Global Englishes','Attitudes to diversity: prestige and stigma']],
+['Language change',['Causes of change: technology, contact, social change','Lexical and semantic change','Grammatical, orthographic and phonological change','Standardisation and the history of English','Attitudes to change: prescriptivism and descriptivism']],
+['Language discourses and coursework',['Discourses about language: how texts represent language issues (Paper 2 Section B analysis)','Directed writing: an opinion article about a language issue','NEA: language investigation (2,000–2,500 words)','NEA: original writing and commentary']]],
+cards:[
+['What is a semantic field?','A group of words linked by meaning, e.g. a semantic field of war (battle, enemy, attack) in a sports report.','Language levels'],
+['What is modality?','How certain, possible or obligatory something is, shown by modal verbs (must, might, could) and adverbs (perhaps, definitely).','Language levels'],
+['Active vs passive voice?','Active: the subject does the action (“The police arrested him”). Passive: the subject receives it (“He was arrested”), which can hide the agent.','Language levels'],
+['What is implicature?','Meaning that is implied rather than stated, worked out from context. Grice’s maxims (quantity, quality, relation, manner) explain how we infer it.','Language levels'],
+['What is face in politeness theory?','Brown and Levinson: positive face is the wish to be liked; negative face is the wish not to be imposed on. Face-threatening acts are softened with politeness strategies.','Language levels'],
+['What are the main stages of child speech?','Pre-verbal (cooing, babbling), holophrastic (one word, around 12 months), two-word (around 18 months), telegraphic (around 2 years), post-telegraphic (3+ years).','Child language'],
+['What is overextension?','Using a word too broadly, e.g. calling all four-legged animals “dog”. Underextension is too narrow, e.g. “car” only for the family car.','Child language'],
+['What is a virtuous error?','A mistake that shows a child has learned a rule but applies it too widely, e.g. “runned” or “sheeps”.','Child language'],
+['What is the nativist theory of language acquisition?','Chomsky: children have an innate Language Acquisition Device and universal grammar, shown by virtuous errors and fast acquisition.','Child language'],
+['What is the behaviourist theory?','Skinner: children learn language through imitation and reinforcement (positive and negative). Criticised because children produce forms they never hear.','Child language'],
+['What is social interactionism?','Bruner: children learn through interaction with caregivers who provide a Language Acquisition Support System, such as child-directed speech and routines.','Child language'],
+['What is the cognitive theory?','Piaget: language depends on cognitive development, e.g. object permanence must come before naming objects.','Child language'],
+['What is child-directed speech?','How adults talk to young children: higher pitch, simpler vocabulary, repetition, questions and expansions.','Child language'],
+['What are Halliday’s functions of language?','Instrumental, regulatory, interactional, personal, heuristic, imaginative and representational.','Child language'],
+['Accent vs dialect?','Accent is pronunciation only; dialect includes vocabulary and grammar. Received Pronunciation is a prestigious accent not tied to a region.','Diversity'],
+['What is a sociolect?','A variety of language used by a social group, e.g. defined by age, class or occupation.','Diversity'],
+['What did Labov find in New York department stores?','Use of post-vocalic /r/ was linked to social class: staff in the most expensive store used it most, showing prestige features vary with status.','Diversity'],
+['What did Trudgill find in Norwich?','Use of non-standard forms was linked to class and gender; men often used non-standard forms for covert prestige.','Diversity'],
+['Deficit, dominance, difference and diversity models of gender?','Deficit (Lakoff): women’s language is weaker. Dominance (Zimmerman & West): men dominate conversation. Difference (Tannen): different styles. Diversity (Cameron): variation depends on context, not gender alone.','Diversity'],
+['What is accommodation theory?','Giles: speakers converge (become more alike) to gain approval or diverge to show difference.','Diversity'],
+['What is Multicultural London English?','A sociolect shaped by contact between many languages in London, with features such as “innit” as a tag and new vocabulary.','Diversity'],
+['What is Kachru’s circles model?','World Englishes in three circles: inner (native, e.g. UK), outer (official second language, e.g. India) and expanding (foreign language, e.g. China).','Diversity'],
+['What is semantic change?','A change in a word’s meaning: broadening, narrowing, amelioration (more positive), pejoration (more negative) or weakening.','Change'],
+['How are new words formed?','Borrowing, compounding, blending (brunch), clipping (fridge), acronyms, affixation, conversion (to google), eponyms and neologisms.','Change'],
+['Prescriptivism vs descriptivism?','Prescriptivists say how language should be used and see change as decline; descriptivists describe how it is used and see change as natural.','Change'],
+['What is Aitchison’s view of language change?','She describes three common fears: the damp spoon (laziness), crumbling castle (a lost golden age) and infectious disease. She argues change is natural and not decay.','Change'],
+['Why did English standardise?','The printing press (Caxton, 1476), dictionaries (Johnson, 1755), grammars and education fixed spellings and forms.','Change'],
+['What is the S-curve model?','Change starts slowly, speeds up as it spreads through a community, then slows as it becomes established.','Change'],
+['What does Paper 2 Section B ask you to do?','Analyse how two texts present ideas about language (Q3), then write an opinion article on the same language issue (Q4).','Discourses & NEA'],
+['What makes a strong language investigation?','A focused question, a manageable data set, analysis using linguistic methods, reference to research, and conclusions linked to your data.','Discourses & NEA']],
+quiz:[
+['A child says “I goed to the park.” What is this?',['A virtuous error','Overextension','Telegraphic speech','Babbling'],0,'The child has over-applied the -ed past tense rule.','Child language'],
+['Which theorist proposed the Language Acquisition Device?',['Chomsky','Skinner','Bruner','Piaget'],0,'Chomsky argued children are born with an innate capacity for language.','Child language'],
+['“Want milk” is typical of which stage?',['Two-word','Holophrastic','Babbling','Post-telegraphic'],0,'Two content words without function words.','Child language'],
+['Which model of gender and language did Deborah Tannen propose?',['Difference','Deficit','Dominance','Diversity'],0,'She argued men and women have different conversational styles.','Diversity'],
+['Converging your accent towards your listener is an example of…',['Accommodation','Covert prestige','Code-switching only','Hypercorrection'],0,'Giles’s communication accommodation theory.','Diversity'],
+['Which describes accent but not dialect?',['Pronunciation','Vocabulary','Grammar','Spelling'],0,'Dialect also covers vocabulary and grammar.','Diversity'],
+['The word “nice” used to mean foolish. This is…',['Amelioration','Pejoration','Narrowing','Broadening'],0,'Its meaning became more positive.','Change'],
+['“Brunch” is formed by…',['Blending','Clipping','Conversion','Borrowing'],0,'Breakfast + lunch.','Change'],
+['Who published an influential English dictionary in 1755?',['Samuel Johnson','William Caxton','Noah Webster','Robert Lowth'],0,'Johnson’s dictionary helped standardise spelling.','Change'],
+['Someone who says “text speak is ruining English” takes which view?',['Prescriptivist','Descriptivist','Nativist','Interactionist'],0,'They see change as decline.','Change'],
+['A “could you possibly…” request mainly protects the listener’s…',['Negative face','Positive face','Implicature','Phatic talk'],0,'It avoids imposing on them.','Language levels'],
+['“The window was broken.” Why might a writer choose the passive?',['To hide or downplay the agent','To make it more informal','To show modality','To add a semantic field'],0,'The passive can omit who did the action.','Language levels'],
+['What is the word count for the NEA investigation?',['2,000–2,500 words','750–1,000 words','3,500–4,000 words','1,000–1,500 words'],0,'The original writing is 750–1,000 words with a 750-word commentary.','Discourses & NEA'],
+['In Kachru’s model, India is in which circle?',['Outer','Inner','Expanding','Central'],0,'English is an official second language there.','Diversity']]};
+NOTES.englang=[
+[`Lexis is vocabulary; semantics is meaning. Comment on word classes, formal or informal register, jargon, connotations and semantic fields, always linked to the effect on the audience and the writer’s purpose.`,
+`Grammar includes sentence types (simple, compound, complex), clause structure, tense, aspect, voice (active and passive) and mood. Modality shows certainty or obligation. Morphology looks at how words are built from morphemes (prefixes, suffixes, inflections).`,
+`Phonetics is speech sounds; phonology is the sound system (alliteration, assonance, elision). Prosody covers intonation, stress, pace and volume, often shown in spoken transcripts.`,
+`Pragmatics studies meaning in context: implicature, Grice’s cooperative principle and maxims, politeness and face (Brown and Levinson), and speech acts. It explains what speakers mean beyond the words.`,
+`Discourse is how a text is organised: openings and closings, cohesion, turn-taking in speech, and genre conventions. Graphology covers layout, typography, images and colour in written and multimodal texts.`,
+`Paper 1 Section A gives two texts linked by a place. Analyse how language creates meaning and represents people and places, considering mode (spoken, written, electronic), genre, audience and purpose. Q3 compares the two texts.`],
+[`Babies coo, then babble (reduplicated like “baba”, then variegated). First words simplify sounds: deletion, substitution, reduplication and consonant cluster reduction. Most sounds are acquired by around age 7.`,
+`Vocabulary grows from around 50 words at 18 months to thousands by age 5. Children overextend and underextend meanings, and form categories (Aitchison’s labelling, packaging and network building). Nouns usually come first (Nelson).`,
+`Grammar develops through the holophrastic, two-word, telegraphic and post-telegraphic stages. Virtuous errors show rule learning. Questions and negatives develop in stages (Bellugi), and inflections are acquired in a typical order (Brown).`,
+`Children learn how to use language socially: turn-taking, politeness routines, and Halliday’s functions such as instrumental and regulatory. Caregivers model these through routines and child-directed speech.`,
+`Nativists (Chomsky) stress innate ability; behaviourists (Skinner) stress imitation and reinforcement; cognitive theorists (Piaget) link language to thinking; social interactionists (Bruner, Vygotsky) stress interaction and scaffolding. Evaluate each with examples from data.`,
+`Learning to read involves phonics and whole-word approaches. Writing develops through stages (Kroll: preparation, consolidation, differentiation, integration). Children make spelling errors such as phonetic spellings and overgeneralisation.`],
+[`Regional accents and dialects vary across the UK; Standard English and RP carry prestige. A sociolect is shared by a social group. Labov and Trudgill linked variation to social class and gender.`,
+`Gender research moved from deficit (Lakoff) and dominance (Zimmerman and West) to difference (Tannen) and diversity (Cameron). Modern views stress context and performance over fixed gender differences.`,
+`Occupational language includes jargon, specialised lexis and discourse structures that show power and belonging. Power can be instrumental (by authority) or influential (by persuasion).`,
+`Ethnicity influences language through heritage languages and contact varieties such as Multicultural London English. Code-switching between varieties shows identity and context.`,
+`English is a global language with many varieties. Kachru’s circles describe inner, outer and expanding circle countries. Debates include ownership of English and the rise of Global English as a lingua franca.`,
+`Attitudes to accents and dialects can lead to stereotyping and discrimination. Overt prestige comes from standard forms; covert prestige from non-standard ones that show group identity. Giles’s accommodation theory explains shifts in speech.`],
+[`Language changes because of technology (printing, the internet), contact with other languages, social and political change, and the need for new words. Change is spread by the media and social networks.`,
+`New words come from borrowing, compounding, blending, clipping, acronyms, affixation and conversion. Meanings shift by broadening, narrowing, amelioration and pejoration.`,
+`Grammar changes slowly, e.g. the decline of “whom” and the growth of progressive forms. Spelling was fixed by standardisation; pronunciation shifted with the Great Vowel Shift. Modern change includes informalisation of written English.`,
+`English standardised through the printing press (Caxton), dictionaries (Johnson) and prescriptive grammars (Lowth). Standard English came from the East Midlands dialect around London.`,
+`Prescriptivists see change as decay; descriptivists see it as natural and inevitable. Aitchison’s metaphors (damp spoon, crumbling castle, infectious disease) describe common fears about change.`],
+[`Paper 2 Section B Q3 asks how two texts represent ideas about language, for example an article claiming slang is ruining English. Analyse how the writers present their views through language choices and how they position readers.`,
+`Q4 asks for an opinion article on the same language issue for a non-specialist audience. Use your linguistic knowledge to challenge myths with accessible language, a clear argument and a lively voice.`,
+`The NEA investigation explores a language question using data you collect. Include an introduction, methodology, analysis, conclusion and references. Keep the focus narrow enough for detailed analysis.`,
+`The original writing piece (750–1,000 words) uses a style model and is in one of the set areas (persuasive, informative or storytelling). The commentary (750 words) explains your language choices using linguistic terms.`]];
 const GX=v=>(46+v*2.74).toFixed(1),GY=v=>(210-v*1.9).toFixed(1);
 function gSpline(p){if(p.length<3)return'M'+p.map(q=>GX(q[0])+' '+GY(q[1])).join(' L');let d=`M${GX(p[0][0])} ${GY(p[0][1])}`;
  for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;
@@ -4207,7 +4386,7 @@ function quiz(k,pane){
  ${a!==null?`<div class="expl"><b>${a===q[2]?'Correct.':'Not quite.'}</b> ${esc(q[3])}</div><div class="btns" style="justify-content:flex-end"><button class="btn-p" id="next">${Z.i+1<Z.list.length?'Next question':'See score'}</button></div>`:''}</div>`;
  math(pane);wire();
  pane.onclick=e=>{const b=e.target.closest('button[data-o]');
-  if(b&&Z.ans===null){Z.ans=+b.dataset.o;S.qw=S.qw||{};const w=S.qw[k]||(S.qw[k]={});if(Z.ans===q[2]){Z.score++;if(w[qi]){w[qi]--;if(!w[qi])delete w[qi]}}else w[qi]=(w[qi]||0)+1;qsrMark(k,qi,Z.ans===q[2]);save();quiz(k,pane);return}
+  if(b&&Z.ans===null){Z.ans=+b.dataset.o;S.qw=S.qw||{};const w=S.qw[k]||(S.qw[k]={});if(Z.ans===q[2]){Z.score++;if(w[qi]){w[qi]--;if(!w[qi])delete w[qi]}}else w[qi]=(w[qi]||0)+1;qsrMark(k,qi,Z.ans===q[2]);act('q');if(Z.ans===q[2])act('qc');save();quiz(k,pane);return}
   if(e.target.closest('#next')){Z.i++;Z.ans=null;quiz(k,pane)}};
 }
 
@@ -4393,11 +4572,11 @@ maths:[
   ex:{q:'Line 20 says the model is “accurate to within 5%”. Verify this for t = 2.',plan:['Model value at t = 2: 41.2','Actual value: 40','Error = 1.2 ÷ 40 × 100 = 3% < 5%, so the claim holds.']},
   boxes:['What the article claims','My check or working','Conclusion']}]};
 function skills(k,pane){const L=EXS[k]||[];if(!L.length){pane.innerHTML='<p class="mute">Coming soon.</p>';return}
- const tabsH=`<div class="sk-tabs">${L.map(x=>`<button class="chip" data-sk="${x.id}" aria-pressed="${x.id===st.sk}">${esc(x.t)}</button>`).join('')}${PRAC[k]?`<button class="chip" data-sk="prac" aria-pressed="${st.sk==='prac'}">✍️ Practise a question</button>`:''}${ESSAYK(k)?`<button class="chip" data-sk="essay" aria-pressed="${st.sk==='essay'}">📝 Essay planner</button>`:''}</div>`;
+ const tabsH=`<div class="sk-tabs">${L.map(x=>`<button class="chip" data-sk="${x.id}" aria-pressed="${x.id===st.sk}">${esc(x.t)}</button>`).join('')}${PRAC[k]?`<button class="chip" data-sk="prac" aria-pressed="${st.sk==='prac'}">✍️ Practise a question</button>`:''}${ESSAYK(k)?`<button class="chip" data-sk="essay" aria-pressed="${st.sk==='essay'}">📝 Essays and timed mode</button>`:''}</div>`;
  if(st.sk==='essay'&&ESSAYK(k))return essayView(k,pane,tabsH);if(st.sk!=='essay')clearInterval(st.esT);
  if(st.sk==='prac'&&PRAC[k]){pane.onclick=e=>{const b=e.target.closest('button[data-sk]');if(b){st.sk=b.dataset.sk;skills(k,pane)}};pane.oninput=null;return pracView(k,pane,tabsH)}
  const cur=L.find(x=>x.id===st.sk)||L[0];S.ess=S.ess||{};const sv=S.ess[k+'-'+cur.id]||{q:'',b:[]};
- pane.innerHTML=`<div class="sk-tabs">${L.map(x=>`<button class="chip" data-sk="${x.id}" aria-pressed="${x.id===cur.id}">${esc(x.t)}</button>`).join('')}${PRAC[k]?`<button class="chip" data-sk="prac" aria-pressed="false">✍️ Practise a question</button>`:''}${ESSAYK(k)?`<button class="chip" data-sk="essay" aria-pressed="false">📝 Essay planner</button>`:''}</div>
+ pane.innerHTML=`<div class="sk-tabs">${L.map(x=>`<button class="chip" data-sk="${x.id}" aria-pressed="${x.id===cur.id}">${esc(x.t)}</button>`).join('')}${PRAC[k]?`<button class="chip" data-sk="prac" aria-pressed="false">✍️ Practise a question</button>`:''}${ESSAYK(k)?`<button class="chip" data-sk="essay" aria-pressed="false">📝 Essays and timed mode</button>`:''}</div>
  <div class="sk-g"><div class="panel"><p class="hand" style="color:var(--ct)">${esc(cur.m)}</p><h2>${esc(cur.t)}</h2>
  <h4>How to structure it</h4><ol class="sk-steps">${cur.steps.map(s=>`<li><b>${esc(s[0])}</b> ${esc(s[1])}</li>`).join('')}</ol>
  <h4>What examiners reward</h4><ul class="sk-lv">${cur.levels.map(l=>`<li><b>${esc(l[0])}</b><span>${esc(l[1])}</span></li>`).join('')}</ul>
@@ -4453,8 +4632,9 @@ function myHTML(k){const L=(S.my||{})[k]||[];
  return`<details class="pmt" id="mine"${st.myOpen?' open':''}><summary>Your own cards <span class="mute">· ${L.length}</span></summary>
  <form id="my-f" class="my-f" novalidate><label class="fl">Front (question)<textarea id="my-q" rows="2" maxlength="300"></textarea></label><label class="fl">Back (answer)<textarea id="my-a" rows="2" maxlength="600"></textarea></label><div class="btns"><button class="btn-p">Add card</button></div><p class="small" id="my-m" role="status"></p></form>
  ${L.length?`<ul class="my-l">${L.map(c=>`<li><span><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span><button class="small-btn" data-mydel="${esc(c[2])}" aria-label="Delete this card">Delete</button></li>`).join('')}</ul>`:'<p class="mute small">Add cards for anything your teacher stresses. They join the “My cards” topic and come back on the same schedule as the rest.</p>'}
+ ${L.length?'<p class="small"><a href="#study" id="my-share">Share your cards with a friend →</a></p>':''}
  <p class="mute small">Tip: you can type maths with \\( and \\), for example \\(x^2\\).</p></details>`}
-function wireMy(k,pane,redraw){const d=document.getElementById('mine');if(!d)return;d.ontoggle=()=>{st.myOpen=d.open};
+function wireMy(k,pane,redraw){const d=document.getElementById('mine');if(!d)return;const ms=document.getElementById('my-share');if(ms)ms.onclick=()=>{st.shK=k};d.ontoggle=()=>{st.myOpen=d.open};
  document.getElementById('my-f').onsubmit=e=>{e.preventDefault();const q=document.getElementById('my-q').value.trim(),a=document.getElementById('my-a').value.trim();
   if(!q||!a){document.getElementById('my-m').textContent='Fill in both sides of the card.';return}
   S.my=S.my||{};(S.my[k]=S.my[k]||[]).push([q,a,Date.now().toString(36)]);syncMy(k);save();st.queue=null;toast('Card added');redraw()};
@@ -4476,7 +4656,7 @@ function examInputs(k){const e=(S.exams||{})[k]||['','',''];return PP[k].map((p,
 function examSet(inp){const [k,n]=inp.dataset.exk.split('|');S.exams=S.exams||{};const e=S.exams[k]=S.exams[k]||['','',''];e[+n]=inp.value;syncExam();S.plan=null;save()}
 
 /* ---------- history, badges and the daily snapshot (runs on every save) ---------- */
-function snapHist(){if(!S.rag)return;S.hist=S.hist||{};const t=today(),o={};KEYS.forEach(k=>{const s=stats(k);o[k]=Math.round(100*s.g/s.n)});S.hist[t]=o}
+function snapHist(){if(!S.rag)return;try{S.bestStreak=bestStreak()}catch(e){}S.hist=S.hist||{};const t=today(),o={};KEYS.forEach(k=>{const s=stats(k);o[k]=Math.round(100*s.g/s.n)});S.hist[t]=o}
 let bT;function postSave(){clearTimeout(bT);bT=setTimeout(()=>{checkBadges();remindState()},1500)}
 const BADGES=[
  ['card1','🃏','First card','Review your first flashcard',()=>Object.keys(S.cards).length>=1],
@@ -4524,13 +4704,14 @@ function progressPage(){setTone(null);
  const got=S.badges||{};
  app.innerHTML=`<section class="band hero"><div class="wrap"><p class="hand">Progress</p><h1>Look how far <em>you’ve come.</em></h1><p class="lede">Your spec, quiz scores, past papers and revision time, all in one place.</p></div></section>
  <section class="band" style="padding-top:0"><div class="wrap sgrid">
+ <div class="panel rp" id="rp-panel">${reportHTML(0)}</div>
  <div class="panel"><h3>Spec secure over time</h3>${lineChart()}</div>
  <div class="panel"><h3>Revision each week</h3>${weeksChart()}<p class="mute small">Total: <b>${hm(studyTotal())}</b> · streak <b>${studyStreak()}</b> day${studyStreak()===1?'':'s'}</p></div>
  <div class="panel"><h3>Every day you’ve revised</h3>${heatHTML(26)}</div>
  <div class="panel"><h3>Badges · ${Object.keys(got).length} of ${BADGES.length}</h3><div class="bd-g">${BADGES.map(([id,e,n,d])=>`<div class="bd${got[id]?' on':''}" title="${esc(d)}"><span class="bd-e">${got[id]?e:'🔒'}</span><b>${esc(n)}</b><small>${esc(d)}</small></div>`).join('')}</div></div>
  <div class="panel"><h3>Quiz topics</h3>${quiz||'<p class="mute">Take a topic quiz and your best scores will show here.</p>'}</div>
  <div class="panel"><h3>Past papers</h3>${pap||'<p class="mute">Mark a past paper and your scores and grades will show here.</p>'}</div>
- </div></section>`}
+ </div></section>`;wireReport()}
 
 /* ---------- blurting ---------- */
 function blurtView(k,pg,back){const B=st.blurt,sp=SUBJ[k].spec,s=sp[B.ch],name=s[0].replace(/^[\d.]+\s*·\s*/,'');
@@ -4648,10 +4829,10 @@ function dgChart(D){const mac=D.m==='a',L=mac?{x:'Real GDP',y:'Price level',d:'A
   <text x="${X(dq)+4}" y="${Y(Math.max(2,dP(dq,D.ds)))-4}" class="dg-l dg-dl">${D.ds?L.d+'₂':L.d}</text><text x="${X(sq)+4}" y="${Y(Math.min(98,sP(sq,D.ss,t)))+2}" class="dg-l dg-sl">${D.ss||t?L.s+'₂':L.s}</text>
   <path d="M40 ${Y(p1)} H${X(q1)} V262" class="dg-dash"/><circle cx="${X(q1)}" cy="${Y(p1)}" r="4" class="dg-pt"/>
   <text x="34" y="${Y(p1)+4}" text-anchor="end" class="dg-l">P${moved?'₂':''}</text><text x="${X(q1)}" y="276" text-anchor="middle" class="dg-l">Q${moved?'₂':''}</text>${extra}</svg><p class="dg-info" role="status">${esc(info)}</p>`}
-function diagramTab(k,pane){const D=st.dg||(st.dg={m:'m',ds:0,ss:0,sc:'free',tax:15,pc:30,task:null,res:''});
+function diagramTab(k,pane){const D=st.dg||(st.dg={m:'m',ds:0,ss:0,sc:'free',tax:15,pc:30,task:null,res:''});if(DG2[D.m])return dg2Tab(k,pane,D);
  const mac=D.m==='a',L=mac?{d:'AD',s:'SRAS'}:{d:'D',s:'S'},dir=v=>v>0?'right':v<0?'left':'none';
  const tasks=DTASK.map((x,i)=>[x,i]).filter(([x])=>x[0]===D.m);
- pane.innerHTML=`<div class="sk-tabs"><button class="chip" data-dm="m" aria-pressed="${!mac}">Supply and demand</button><button class="chip" data-dm="a" aria-pressed="${mac}">AD and AS</button></div>
+ pane.innerHTML=`${dgChips(D)}
  <div class="sk-g"><div class="panel"><h3>${mac?'Aggregate demand and supply':'A market'}</h3><div id="dg-chart">${dgChart(D)}</div></div>
  <div class="panel"><h3>Move the curves</h3>
  <label class="fl"><span>${L.d} shift: <b id="dg-dsl">${dir(D.ds)}</b></span><input type="range" min="-30" max="30" step="2" value="${D.ds}" id="dg-ds"></label>
@@ -4686,8 +4867,8 @@ function battleStart(to,k){const f=FR.list.find(x=>x.uid===to);const qs=shuffle(
 function battlePlay(from,id){const p=FR.prof[from],b=p&&(p.bt||[]).find(x=>x.id===id);if(!b)return toast('That challenge has expired.');
  st.bt={id,from,who:p.username,k:b.k,qs:b.qs.filter(i=>SUBJ[b.k]&&SUBJ[b.k].quiz[i]),their:b.score,i:0,score:0,ans:null,send:false};location.hash='battle'}
 function battlePage(){setTone(null);const B=st.bt;if(!B||!SUBJ[B.k]){location.hash='study';return}const qs=SUBJ[B.k].quiz;setTone(SUBJ[B.k].col);
- const head=`<section class="band hero"><div class="wrap"><p class="hand">Quiz battle · ${SUBJ[B.k].name}</p><h1>${B.send?`You vs <em>@${esc(B.toName)}</em>`:`You vs <em>@${esc(B.who)}</em>`}</h1></div></section>`;
- if(B.i>=B.qs.length){if(!B.saved){B.saved=true;if(B.send){S.bts=[...(S.bts||[]),{id:B.id,to:B.to,toName:B.toName,k:B.k,qs:B.qs,score:B.score,at:Date.now()}].slice(-10)}else{S.btr=S.btr||{};S.btr[B.id]=B.score;const ks=Object.keys(S.btr);if(ks.length>30)delete S.btr[ks[0]]}save();pubProfile()}
+ const head=`<section class="band hero"><div class="wrap"><p class="hand">Quiz battle · ${SUBJ[B.k].name}</p><h1>${B.link?(B.send?'Set a <em>challenge.</em>':`You vs <em>${esc(B.who)}</em>`):B.send?`You vs <em>@${esc(B.toName)}</em>`:`You vs <em>@${esc(B.who)}</em>`}</h1></div></section>`;
+ if(B.i>=B.qs.length){if(B.link){if(!B.saved){B.saved=true;act('q',B.qs.length);act('qc',B.score);save()}return linkEnd(B,head)}if(!B.saved){B.saved=true;if(B.send){S.bts=[...(S.bts||[]),{id:B.id,to:B.to,toName:B.toName,k:B.k,qs:B.qs,score:B.score,at:Date.now()}].slice(-10)}else{S.btr=S.btr||{};S.btr[B.id]=B.score;const ks=Object.keys(S.btr);if(ks.length>30)delete S.btr[ks[0]]}save();pubProfile()}
   const res=B.send?`They’ll see your challenge next time they open the timer page. You’ll see the result here once they’ve played.`:B.score>B.their?`You beat @${esc(B.who)} (${B.their}/10). 🏆`:B.score<B.their?`@${esc(B.who)} wins this one with ${B.their}/10.`:`It’s a draw at ${B.score} each.`;
   app.innerHTML=head+`<section class="band" style="padding-top:0"><div class="wrap"><div class="quiz empty"><h2>${B.score} / ${B.qs.length}</h2><p class="mute">${res}</p><div class="btns"><a class="btn btn-p" href="#study">Back to friends</a></div></div></div></section>`;return}
  const q=qs[B.qs[B.i]],ord=B.ord||(B.ord=shuffle(q[1].map((o,j)=>j))),a=B.ans;
@@ -4699,7 +4880,7 @@ function battlePage(){setTone(null);const B=st.bt;if(!B||!SUBJ[B.k]){location.ha
 /* ---------- daily reminder ---------- */
 const RM={get(){try{return JSON.parse(localStorage.getItem('revhub_remind')||'null')||{on:false,t:'18:00',last:''}}catch(e){return{on:false,t:'18:00',last:''}}},set(v){try{localStorage.setItem('revhub_remind',JSON.stringify(v))}catch(e){}remindState()}};
 function remindBody(){const due=KEYS.reduce((t,k)=>t+stats(k).due,0),left=S.plan&&S.plan.date===today()?S.plan.items.filter(x=>!x.done).length:0;
- return[due?`${due} flashcard${due>1?'s':''} due`:'',left?`${left} task${left>1?'s':''} left in today’s plan`:'',S.wgoal?`${hm(weekSecs(monday()))} of your ${S.wgoal}h weekly goal`:''].filter(Boolean).join(' · ')||'Keep your streak going: even 20 minutes counts.'}
+ return[(()=>{try{const s=studyStreak();return s&&!activeDay(today())?`Revise today to keep your ${s}-day streak 🔥`:''}catch(e){return''}})(),due?`${due} flashcard${due>1?'s':''} due`:'',left?`${left} task${left>1?'s':''} left in today’s plan`:'',S.wgoal?`${hm(weekSecs(monday()))} of your ${S.wgoal}h weekly goal`:''].filter(Boolean).join(' · ')||'Keep your streak going: even 20 minutes counts.'}
 async function remindState(){try{if(!('caches' in window))return;const r=RM.get(),c=await caches.open('revhub-state');await c.put('remind',new Response(JSON.stringify({...r,body:remindBody(),studied:studyDay(today())>=600?today():''})))}catch(e){}}
 async function remindTick(){const r=RM.get();if(!r.on||!('Notification' in window)||Notification.permission!=='granted')return;const n=new Date(),hhmm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
  if(hhmm<r.t||r.last===today()||studyDay(today())>=600)return;r.last=today();RM.set(r);
@@ -4776,10 +4957,11 @@ function renderNav(view){nav.innerHTML=`<a class="brand" href="#home" aria-label
 // The A-levels this student takes (S.subjects). Nothing chosen yet means every subject is shown.
 function applySubj(){const want=(S.subjects||[]).filter(k=>SUBJ[k]),ord=k=>ALLK.indexOf((sibOf(k)||[k])[0]),ks=(want.length?ALLK.filter(k=>want.includes(k)):ALLK.filter(k=>!ALT.includes(k))).sort((a,b)=>ord(a)-ord(b));KEYS.length=0;KEYS.push(...ks);ALLK.forEach(syncMy);syncExam();fillExams();syncExam()}
 function subjPicker(first){const sel=st.pick||(st.pick=new Set(S.subjects&&S.subjects.length?S.subjects:[]));
- return`<div class="subj-pick" role="group" aria-label="Your A-levels">${ALLK.slice().sort((a,b)=>ALLK.indexOf((sibOf(a)||[a])[0])-ALLK.indexOf((sibOf(b)||[b])[0])).map(k=>`<button type="button" class="chip" data-subj="${k}" aria-pressed="${sel.has(k)}" style="--c:var(${SUBJ[k].col})"><span class="dot" style="background:var(${SUBJ[k].col})"></span>${SUBJ[k].name} <small>${esc(SUBJ[k].board)}</small></button>`).join('')}</div>
+ return`<div class="subj-pick" role="group" aria-label="Your A-levels">${ALLK.filter(k=>!ALT.includes(k)).map(b=>{const g=sibOf(b)||[b],on=g.find(x=>sel.has(x)),k=on||(st.pickB||{})[b]||b;return`<span class="sp-i${g.length>1?' sp-m':''}"><button type="button" class="chip" data-subj="${k}" aria-pressed="${!!on}" style="--c:var(${SUBJ[k].col})"><span class="dot" style="background:var(${SUBJ[k].col})"></span>${SUBJ[k].name}${g.length>1?'':` <small>${esc(brdN(SUBJ[k].board))}</small>`}</button>${g.length>1?`<select class="sp-b" data-grp="${b}" aria-label="${SUBJ[b].name} exam board">${g.map(x=>`<option value="${x}" ${x===k?'selected':''}>${esc(brdN(SUBJ[x].board))}</option>`).join('')}</select>`:''}</span>`}).join('')}</div>
  <div class="btns"><button class="btn-p" id="subj-save">${first?'Save my subjects':'Save'}</button>${first?'<button id="subj-skip">Show all for now</button>':''}</div><p class="small" id="subj-m" role="status"></p>`}
-function wireSubj(box){if(!box)return;box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const sel=st.pick;
- if(b.dataset.subj){const k=b.dataset.subj;if(!sel.has(k))(sibOf(k)||[]).forEach(x=>{if(x!==k&&sel.has(x)){sel.delete(x);const o=box.querySelector(`[data-subj="${x}"]`);if(o)o.setAttribute('aria-pressed','false')}});sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',String(sel.has(k)));return}
+function wireSubj(box){if(!box)return;box.addEventListener('change',e=>{const s=e.target.closest('select.sp-b');if(!s)return;const sel=st.pick,g=sibOf(s.value),b=s.parentNode.querySelector('[data-subj]'),c=`var(${SUBJ[s.value].col})`;
+ st.pickB=st.pickB||{};st.pickB[s.dataset.grp]=s.value;b.dataset.subj=s.value;b.style.setProperty('--c',c);b.querySelector('.dot').style.background=c;if(g.some(x=>sel.has(x))){g.forEach(x=>sel.delete(x));sel.add(s.value)}});box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const sel=st.pick;
+ if(b.dataset.subj){const k=b.dataset.subj,g=sibOf(k)||[k],on=g.some(x=>sel.has(x));g.forEach(x=>sel.delete(x));if(!on)sel.add(k);b.setAttribute('aria-pressed',String(!on));return}
  if(b.id==='subj-save'){if(!sel.size){document.getElementById('subj-m').textContent='Pick at least one subject.';return}S.subjects=ALLK.filter(k=>sel.has(k));S.plan=null;st.pick=null;save();toast('Subjects saved');route()}
  if(b.id==='subj-skip'){S.subjects=ALLK.filter(k=>!ALT.includes(k));st.pick=null;save();route()}})}
 function setTone(col){const r=document.documentElement.style;r.setProperty('--c',col?`var(${col})`:'var(--acc)');r.setProperty('--ct',col?`var(${col}-t)`:'var(--acc)')}
@@ -4791,7 +4973,7 @@ function home(){
  app.innerHTML=`<section class="band hero"><div class="wrap">
  <p class="hand">${S.profile&&S.profile.name?`<span style="font-size:30px">Hi ${esc(S.profile.name)}!</span><br>`:''}${KEYS.map(k=>esc(SUBJ[k].board.split(' ')[0]+' '+SUBJ[k].name)).join(' · ')}</p>
  <h1>Your cosy <em>revision shelf.</em></h1>
- <p class="lede">Pick a book to open it. Rate every topic, read the notes, learn the formulas, then test yourself with flashcards and quizzes.</p><div class="btns" style="margin-top:14px"><a class="btn btn-p" href="#plan">📅 Today’s plan</a><a class="btn" href="#weak">🎯 Weak spots</a><a class="btn" href="#progress">📈 Progress</a><a class="btn" href="#study">⏱ Timer &amp; friends</a><a class="btn" href="#search">🔍 Search</a></div>
+ <p class="lede">Pick a book to open it. Rate every topic, read the notes, learn the formulas, then test yourself with flashcards and quizzes.</p><div class="btns" style="margin-top:14px"><a class="btn btn-p" href="#plan">📅 Today’s plan</a><a class="btn" href="#weak">🎯 Weak spots</a><a class="btn" href="#progress">📈 Progress</a><a class="btn" href="#study">⏱ Timer &amp; friends</a><a class="btn" href="#search">🔍 Search</a></div>${streakHTML()}
  ${S.subjects&&S.subjects.length?'':`<div class="panel subj-first" id="subj-box"><h3>Which A-levels do you take?</h3><p class="mute small" style="margin-top:0">Tap the subjects you study. Only those will appear on your shelf, in your plan and in search. You can change this any time in Settings.</p>${subjPicker(true)}</div>`}
  ${(()=>{const per=Math.ceil(KEYS.length/Math.ceil(KEYS.length/5)),rows=[];for(let i=0;i<KEYS.length;i+=per)rows.push(KEYS.slice(i,i+per));return rows})().map(row=>`<div class="books">${row.map(k=>{const s=stats(k),sj=SUBJ[k];return`<div class="bcol"><a class="book" href="#${k}" aria-label="Open ${sj.name}">${book(k)}</a><div class="cap"><b>${s.due}</b> <span class="cl">cards </span>due<span class="cq"><br>${s.q?`best quiz <b>${qBest(k)}%</b>`:'quiz not taken'}</span></div></div>`}).join('')}</div>`).join('')}
  </div></section>
@@ -5011,31 +5193,44 @@ const qmWeak=k=>Object.entries(qmAgg(k)).filter(([i,t])=>SUBJ[k].spec[+i]&&t[1]>
 
 /* essay planner: plan → timed write → self-mark against the levels */
 const ESSAY_M={history:25,englit:25,sociology:30,politics:30,business:20,geography:20,economics:25,psychology:16,rs:40,law:30,psyocr:15};
-const ESSAYK=k=>(EXS[k]||[]).some(g=>g.levels&&g.levels.length)&&!['physics','chemistry','biology','maths','compsci','furthermaths','matedx','chemaqa','bioaqa','phyocr'].includes(k);
+const ESSAYK=k=>(EXS[k]||[]).some(g=>g.levels&&g.levels.length)&&!['physics','chemistry','biology','maths','compsci','furthermaths','matedx','chemaqa','bioaqa','phyocr','csaqa','matqa'].includes(k);
 function essayView(k,pane,tabs){S.essays=S.essays||{};const L=S.essays[k]=S.essays[k]||[],G=(EXS[k]||[]).filter(g=>g.levels&&g.levels.length);
  if(!st.esi||st.esi.k!==k)st.esi={k,i:-1,step:0};if(st.esi.i>=L.length)st.esi.i=-1;clearInterval(st.esT);
  const chips=e=>{const b=e.target.closest('button[data-sk]');if(b){st.sk=b.dataset.sk;skills(k,pane);return true}};
  if(st.esi.i<0){const pq=(PRAC[k]||[]).filter(x=>x.m>=9);
   pane.innerHTML=tabs+`<div class="sk-g"><div class="panel"><p class="hand" style="color:var(--ct)">Essay planner</p><h2>Plan it, write it, mark it</h2><p class="mute">Plan your answer paragraph by paragraph, write it against the clock, then mark it against the level descriptors.</p>
-  <form id="esn"><label class="fl">Question<input id="esq" list="esql" maxlength="400" placeholder="Type a past-paper question or pick one" required><datalist id="esql">${pq.map(x=>`<option value="${esc(x.q)}">`).join('')}</datalist></label>
+  <form id="esn"><label class="fl">Question<input id="esq" list="esql" maxlength="400" placeholder="Type a past-paper question or pick one"><datalist id="esql">${pq.map(x=>`<option value="${esc(x.q)}">`).join('')}</datalist></label>
   <div class="inline"><label class="fl">Marks<input id="esm" inputmode="numeric" value="${ESSAY_M[k]||25}" style="width:90px"></label><label class="fl" style="flex:1">Mark it using<select id="esg">${G.map((g,j)=>`<option value="${j}">${esc(g.t)}</option>`).join('')}</select></label></div>
   <div class="btns"><button class="btn-p">Start planning</button></div></form></div>
-  <div class="panel"><h3>Your essays</h3>${L.length?`<ul class="es-l">${L.map((x,j)=>`<li><button class="linkish" data-eo="${j}">${esc(x.q.length>90?x.q.slice(0,88)+'…':x.q)}</button> <span class="mute small">${x.mark!==''&&x.mark!=null?`${esc(x.mark)}/${x.m}`:x.text?'written, not marked':'planned'} · ${esc(x.date)}</span></li>`).join('')}</ul>`:'<p class="mute">None yet. Your plans and essays save here.</p>'}</div></div>`;
+  <div style="display:grid;gap:18px;align-content:start"><div class="panel"><p class="hand" style="color:var(--ct)">Timed essay</p><h2>Exam conditions</h2><p class="mute">Write one essay against a countdown set to the time you get per mark in the real exam, with a few minutes to plan first. The clock keeps running if you leave the page.</p>
+  <form id="etn"><label class="fl">Question<input id="etq" list="esql" maxlength="400" placeholder="Type a question, or leave blank for a random one"></label><div class="btns"><button type="button" class="small-btn" id="etr">🎲 Pick a question for me</button></div>
+  <div class="inline"><label class="fl">Marks<input id="etm" inputmode="numeric" value="${ESSAY_M[k]||25}" style="width:90px"></label><label class="fl" style="flex:1">Mark it using<select id="etg">${G.map((g,j)=>`<option value="${j}">${esc(g.t)}</option>`).join('')}</select></label></div>
+  <p class="small" id="eti"></p><label class="bl-rate"><input type="checkbox" id="ets" checked> Stop me writing when the time runs out</label>
+  <div class="btns"><button class="btn-p">Start the clock</button></div></form></div>
+  <div class="panel"><h3>Your essays</h3>${L.length?`<ul class="es-l">${L.map((x,j)=>`<li><button class="linkish" data-eo="${j}">${x.timed?'⏱ ':''}${esc(x.q.length>90?x.q.slice(0,88)+'…':x.q)}</button> <span class="mute small">${x.timed&&!x.timed.done?'clock running':x.mark!==''&&x.mark!=null?`${esc(x.mark)}/${x.m}`:x.text?'written, not marked':'planned'} · ${esc(x.date)}</span></li>`).join('')}</ul>`:'<p class="mute">None yet. Your plans and essays save here.</p>'}</div></div></div>`;
   const q=document.getElementById('esq');q.onchange=()=>{const f=pq.find(x=>x.q===q.value);if(f)document.getElementById('esm').value=f.m};
-  document.getElementById('esn').onsubmit=e=>{e.preventDefault();const m=parseInt(document.getElementById('esm').value)||25;
+  const gi=m=>Math.max(0,G.findIndex(g=>parseInt(g.t)===m)),pool=pq.map(x=>({q:x.q,m:x.m,g:gi(x.m)})).concat(G.map((g,j)=>g.ex&&g.ex.q?{q:g.ex.q,m:parseInt(g.t)||ESSAY_M[k]||25,g:j}:null).filter(Boolean));
+  const $=id=>document.getElementById(id),info=()=>{const[t,p]=essayTime(k,parseInt($('etm').value)||25);$('eti').textContent=`You get ${t} minutes: about ${p} to plan and ${t-p} to write.`};info();$('etm').oninput=info;
+  $('etq').onchange=()=>{const f=pool.find(x=>x.q===$('etq').value);if(f){$('etm').value=f.m;$('etg').value=f.g;info()}};
+  const big=pool.filter(x=>x.m>=12),pick=big.length?big:pool;
+  $('etr').onclick=()=>{if(!pick.length)return toast('No saved questions for this subject yet: type one in');const f=pick[Math.floor(Math.random()*pick.length)];$('etq').value=f.q;$('etm').value=f.m;$('etg').value=f.g;info()};
+  $('etn').onsubmit=e=>{e.preventDefault();if(!$('etq').value.trim()){if(!pick.length){toast('Type a question first');return $('etq').focus()}$('etr').click();toast('Random question picked: the clock has started')}const m=parseInt($('etm').value)||25,[t,p]=essayTime(k,m);
+   L.unshift({id:Date.now().toString(36),q:$('etq').value.trim(),m,g:+$('etg').value||0,intro:'',paras:[{p:'',e:'',a:'',v:''}],concl:'',tplan:'',text:'',secs:0,lvl:'',mark:'',date:today(),timed:{t0:Date.now(),total:t*60,plan:p*60,stop:$('ets').checked,done:0}});st.esi={k,i:0,step:1};save();essayView(k,pane,tabs)};
+  document.getElementById('esn').onsubmit=e=>{e.preventDefault();if(!q.value.trim()){toast('Type or pick a question first');return q.focus()}const m=parseInt(document.getElementById('esm').value)||25;
    L.unshift({id:Date.now().toString(36),q:q.value.trim(),m,g:+document.getElementById('esg').value||0,intro:'',paras:[0,1,2].map(()=>({p:'',e:'',a:'',v:''})),concl:'',text:'',secs:0,lvl:'',mark:'',date:today()});st.esi={k,i:0,step:0};save();essayView(k,pane,tabs)};
   pane.onclick=e=>{if(chips(e))return;const b=e.target.closest('[data-eo]');if(b){st.esi={k,i:+b.dataset.eo,step:L[+b.dataset.eo].text?2:0};essayView(k,pane,tabs)}};pane.oninput=null;return}
  const E=L[st.esi.i],step=st.esi.step,g=G[E.g]||G[0],mins=Math.max(5,Math.round(E.m*1.5)),words=t=>(t.trim().match(/\S+/g)||[]).length;
  const ta=(f,ph,r)=>`<textarea data-ef="${f}" rows="${r||2}" placeholder="${ph}">${esc(f.split('|').reduce((o,x)=>o[x],E)||'')}</textarea>`;
+ if(E.timed&&!E.timed.done)return timedEssay(k,pane,tabs,E,g,ta,words);
  const planH=`<label class="fl">Introduction${ta('intro','Define key terms and give your line of argument')}</label>${E.paras.map((p,i)=>`<fieldset class="es-p"><legend>Paragraph ${i+1}${E.paras.length>1?` <button type="button" class="small-btn" data-epx="${i}" aria-label="Remove paragraph ${i+1}">✕</button>`:''}</legend>
   <label class="fl small">Point${ta(`paras|${i}|p`,'Your argument in one sentence')}</label><label class="fl small">Evidence${ta(`paras|${i}|e`,'Facts, studies, quotes, data or examples')}</label><label class="fl small">Analysis${ta(`paras|${i}|a`,'Explain how the evidence supports the point')}</label><label class="fl small">Evaluation${ta(`paras|${i}|v`,'Counter-argument, limits, “it depends on…”')}</label></fieldset>`).join('')}
   <div class="btns"><button type="button" class="small-btn" id="epadd">+ Add a paragraph</button></div><label class="fl">Conclusion${ta('concl','Answer the question directly with a judgement')}</label>`;
- const planRO=`<div class="es-ro">${E.intro?`<p><b>Intro:</b> ${esc(E.intro)}</p>`:''}${E.paras.map((p,i)=>p.p||p.e||p.a||p.v?`<p><b>${i+1}.</b> ${esc([p.p,p.e,p.a,p.v].filter(Boolean).join(' → '))}</p>`:'').join('')}${E.concl?`<p><b>Conclusion:</b> ${esc(E.concl)}</p>`:''}</div>`;
+ const planRO=`<div class="es-ro">${E.tplan?`<p><b>Quick plan:</b> ${esc(E.tplan).replace(/\n/g,'<br>')}</p>`:''}${E.intro?`<p><b>Intro:</b> ${esc(E.intro)}</p>`:''}${E.paras.map((p,i)=>p.p||p.e||p.a||p.v?`<p><b>${i+1}.</b> ${esc([p.p,p.e,p.a,p.v].filter(Boolean).join(' → '))}</p>`:'').join('')}${E.concl?`<p><b>Conclusion:</b> ${esc(E.concl)}</p>`:''}</div>`;
  const body=step===0?`<div class="panel">${planH}<div class="btns"><button class="btn-p" data-es="1">Next: write it →</button></div></div>`
   :step===1?`<div class="panel"><div class="es-tm"><span class="timer"><span class="mute small">Time</span><b id="estm">${fmtT(E.secs)}</b><span class="mute small">of ${mins} min</span><button id="estb">Start</button></span><span class="mute small" id="eswc">${words(E.text)} words</span></div>
    <details class="es-pl"${E.text?'':' open'}><summary>Your plan</summary>${planRO}</details><label class="fl">Your essay${ta('text','Write your full answer here, as you would in the exam',18)}</label>
    <div class="btns"><button data-es="0">← Back to plan</button><button class="btn-p" data-es="2">Next: mark it →</button></div></div>`
-  :`<div class="panel"><h3>Mark it against the levels</h3><p class="mute small">Read your essay, then pick the level that fits best. Go to the top of the level if every bullet fits, the bottom if only some do.</p>
+  :`<div class="panel"><h3>Mark it against the levels</h3>${E.timed?`<p class="es-tres">⏱ Timed: ${fmtT(E.timed.used||E.secs)} used of ${Math.round(E.timed.total/60)} minutes${(E.timed.used||0)>E.timed.total?' (over time)':''} · ${words(E.text)} words</p>`:''}<p class="mute small">Read your essay, then pick the level that fits best. Go to the top of the level if every bullet fits, the bottom if only some do.</p>
    <div class="es-lv">${g.levels.map((l,j)=>`<label class="es-lvi"><input type="radio" name="eslv" value="${j}" ${String(E.lvl)===String(j)?'checked':''}><span><b>${esc(l[0])}</b><small>${esc(l[1])}</small></span></label>`).join('')}</div>
    <label class="fl">Your mark<span class="mk"><input id="esmk" inputmode="decimal" value="${esc(E.mark)}" placeholder="–" style="width:70px"> / ${E.m}</span></label>
    ${g.tips&&g.tips.length?`<h4>Did you…</h4><ul class="sk-tips">${g.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
@@ -5053,6 +5248,29 @@ function essayView(k,pane,tabs){S.essays=S.essays||{};const L=S.essays[k]=S.essa
  let tm;pane.oninput=e=>{const t=e.target;if(t.dataset.ef){const p=t.dataset.ef.split('|'),last=p.pop();p.reduce((o,x)=>o[x],E)[last]=t.value;if(t.dataset.ef==='text')document.getElementById('eswc').textContent=words(t.value)+' words'}
   if(t.id==='esmk'){const v=parseFloat(t.value);E.mark=isNaN(v)?'':String(Math.min(Math.max(v,0),E.m))}if(t.name==='eslv')E.lvl=t.value;clearTimeout(tm);tm=setTimeout(save,500)};
  pane.onchange=e=>{if(e.target.name==='eslv'){E.lvl=e.target.value;save()}}}
+/* minutes per mark in the real written papers (paper length ÷ paper marks) */
+const ESSAY_MPM={economics:1.5,ecoedx:1.2,psychology:1.25,psyocr:1.14,business:1.2,sociology:1.5,history:1.875,englit:2.4,geography:1.25,politics:1.43,rs:1,law:1.2,englang:1.5};
+function essayTime(k,m){const t=Math.max(5,Math.round(m*(ESSAY_MPM[k]||1.5)));return[t,Math.max(2,Math.round(t*.12))]}
+function timedEssay(k,pane,tabs,E,g,ta,words){const T=E.timed,el=()=>Math.max(0,Math.round((Date.now()-T.t0)/1000)),mins=Math.round(T.total/60);
+ const look=[g.levels&&g.levels[0]?`<li><b>${esc(g.levels[0][0])}:</b> ${esc(g.levels[0][1])}</li>`:'',...(g.tips||[]).map(t=>`<li>${esc(t)}</li>`)].join('');
+ pane.innerHTML=tabs+`<div class="es-head"><button class="small-btn" id="esback">← All essays</button><div><p class="hand" style="color:var(--ct);margin:0">⏱ Timed · ${E.m} marks · ${esc(g.t)}</p><h2 class="es-q">${esc(E.q)}</h2></div></div>
+ <div class="panel"><div class="es-clk" role="timer"><div class="es-clock"><b id="etc">${fmtT(T.total)}</b><span class="mute small">left of ${mins} min</span><span class="es-ph" id="etph" aria-live="polite"></span></div><div class="es-bar"><i id="etbar"></i></div></div>
+ ${look?`<details class="es-pl"><summary>What examiners look for</summary><ul class="sk-tips">${look}</ul></details>`:''}
+ <label class="fl">Quick plan <span class="mute small">(about ${Math.round(T.plan/60)} minutes)</span>${ta('tplan','Your line of argument, then a word or two for each paragraph',4)}</label>
+ <label class="fl"><span>Your essay <span class="mute small" id="eswc">${words(E.text)} words</span></span>${ta('text','Write your full answer here, as you would in the exam',18)}</label>
+ <div class="btns"><button class="btn-p" id="ethand">Hand it in and mark it →</button><button class="small-btn" id="esdel">Delete</button></div></div>`;
+ const $=id=>document.getElementById(id);let last=null;
+ const tick=()=>{const s=el(),left=T.total-s,over=left<0,ph=s<T.plan?'plan':over?'up':left<=300?'five':'write';
+  $('etc').textContent=(over?'+':'')+fmtT(Math.abs(left));$('etc').className=over?'over':ph==='five'?'warn':'';$('etbar').style.width=Math.min(100,s/T.total*100)+'%';$('etbar').className=over?'over':ph==='five'?'warn':'';
+  $('etph').textContent=ph==='plan'?`Planning · start writing in ${fmtT(T.plan-s)}`:ph==='write'?'Writing':ph==='five'?'5 minutes left: write your conclusion':T.stop?'Time’s up. Hand it in to mark it.':'Over time: finish off and hand it in';
+  if(last&&ph!==last)toast(ph==='write'?'Planning time is over: start writing':ph==='five'?'5 minutes left':'Time’s up');last=ph;
+  if(over&&T.stop)pane.querySelectorAll('textarea[data-ef]').forEach(t=>{if(!t.readOnly){t.readOnly=true;save()}})};
+ clearInterval(st.esT);tick();st.esT=setInterval(()=>{if(!$('etc')){clearInterval(st.esT);st.esT=null;return}tick()},1000);
+ pane.onclick=e=>{const c=e.target.closest('button[data-sk]');if(c){st.sk=c.dataset.sk;return skills(k,pane)}const b=e.target.closest('button');if(!b)return;
+  if(b.id==='esback'){st.esi.i=-1;return essayView(k,pane,tabs)}
+  if(b.id==='esdel'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete';return}S.essays[k].splice(st.esi.i,1);st.esi.i=-1;save();return essayView(k,pane,tabs)}
+  if(b.id==='ethand'){clearInterval(st.esT);st.esT=null;T.used=el();T.done=1;E.secs=T.used;E.date=today();st.esi.step=2;save();toast('Handed in: now mark it');essayView(k,pane,tabs);scrollTo(0,pane.getBoundingClientRect().top+scrollY-90)}};
+ let tm;pane.oninput=e=>{const t=e.target;if(t.dataset.ef){E[t.dataset.ef]=t.value;if(t.dataset.ef==='text')$('eswc').textContent=words(t.value)+' words';clearTimeout(tm);tm=setTimeout(save,500)}};pane.onchange=null}
 
 function barIn(k,i){const all=SUBJ[k].spec[i][1].map((p,j)=>S.rag[k+'-'+i+'-'+j]||0),n=all.length,c=v=>all.filter(x=>x==v).length;
  return`linear-gradient(90deg,${grad(c(3),c(2),c(1),n)})`}
@@ -5065,7 +5283,7 @@ function checklist(k,pane){
  pane.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.f){st.filter=b.dataset.f;return checklist(k,pane)}
   if(b.id==='xall'){const open=!b.dataset.open;pane.querySelectorAll('details.nt').forEach(d=>d.open=open);b.dataset.open=open?'1':'';b.textContent=open?'Close all notes':'Open all notes';return}
-  if(b.dataset.id){const v=+b.dataset.v,id=b.dataset.id;S.rag[id]=S.rag[id]==v?0:v;save();
+  if(b.dataset.id){const v=+b.dataset.v,id=b.dataset.id;const was=S.rag[id];S.rag[id]=S.rag[id]==v?0:v;if(S.rag[id]==3&&was!=3)act('g');save();
    b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(S.rag[id]==+x.dataset.v)));
    const bar=pane.querySelector(`.bar[data-sec="${id.split('-')[1]}"]`);if(bar)bar.style.background=barIn(k,+id.split('-')[1]);hero(k)}}
  if(!pane.dataset.tl){pane.dataset.tl=1;pane.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('nt')&&d.open&&!d.dataset.r){d.dataset.r=1;math(d)}},true)}
@@ -5095,7 +5313,7 @@ function notes(k,pane){
   if(b.dataset.blurt){st.blurt={k,ch:+b.dataset.blurt,ph:'w',text:'',got:{}};drawPage();return}
   if(b.dataset.print)return printChapter(k,+b.dataset.print);
   if(b.dataset.go)return go(+b.dataset.go);
-  if(b.dataset.id){const v=+b.dataset.v,id=b.dataset.id,i=+id.split('-')[1];S.rag[id]=S.rag[id]==v?0:v;save();
+  if(b.dataset.id){const v=+b.dataset.v,id=b.dataset.id,i=+id.split('-')[1];const was=S.rag[id];S.rag[id]=S.rag[id]==v?0:v;if(S.rag[id]==3&&was!=3)act('g');save();
    b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(S.rag[id]==+x.dataset.v)));
    pane.querySelectorAll(`[data-sec="${i}"]`).forEach(el=>el.style.background=barIn(k,i));hero(k)}};
  let tm;document.getElementById('ns').oninput=e=>{st.nsearch=e.target.value;clearTimeout(tm);tm=setTimeout(()=>{drawToc();drawPage()},200)};
@@ -5145,7 +5363,7 @@ function grade(k,pane,r){const Q=st.queue;if(!Q||!Q.list.length)return;
  const i=Q.list.shift(),id=cid(k,i),x=S.cards[id]||{b:0};
  if(r==='0'){x.b=0;x.d=today();Q.list.push(i)}else if(r==='1'){x.d=addDays(Math.max(1,INT[x.b]))}else{x.b=Math.min(INT.length-1,x.b+1);x.d=addDays(INT[x.b])}
  S.ag=S.ag||{};if(r==='0')S.ag[id]=(S.ag[id]||0)+1;else if(r==='2'&&S.ag[id]){S.ag[id]--;if(!S.ag[id])delete S.ag[id]}
- S.cards[id]=x;save();st.flip=false;cards(k,pane)}
+ S.cards[id]=x;act('c');save();st.flip=false;cards(k,pane)}
 
 
 /* ---------- account: sign up / log in ---------- */
@@ -5815,7 +6033,7 @@ addEventListener('visibilitychange',()=>{if(document.hidden)tmCredit()});addEven
 const studyDay=d=>Object.values((S.study||{})[d]||{}).reduce((a,b)=>a+b,0);
 const studyWeek=()=>{let t=0;for(let i=0;i<7;i++)t+=studyDay(addDays(-i));return t};
 const studyTotal=()=>Object.keys(S.study||{}).reduce((t,d)=>t+studyDay(d),0);
-function studyStreak(){let n=0,i=studyDay(today())>=60?0:1;while(studyDay(addDays(-i))>=60){n++;i++}return n}
+function studyStreak(){let n=0,i=activeDay(today())?0:1;while(activeDay(addDays(-i))){n++;i++}return n}
 
 // Public profile: only you and accepted friends can read it (see firestore.rules).
 let pubT;
@@ -5858,7 +6076,7 @@ async function dropSocial(){if(!ACC.db||!ACC.uid)return;try{
  if(S.username)await ACC.db.collection('usernames').doc(S.username).delete()}catch(e){}}
 
 function friendsHTML(){
- if(ACC.mode!=='cloud')return`<h3>Friends</h3><p class="mute">Log in to add friends and compare revision time. The timer still works without an account.</p><div class="btns"><a class="btn" href="#settings">Log in or create an account</a></div>`;
+ if(ACC.mode!=='cloud')return`<h3>Friends</h3><p class="mute">Log in to add friends and compare revision time. The timer still works without an account, and you can still share cards and quiz challenges by link below.</p><div class="btns"><a class="btn" href="#settings">Log in or create an account</a></div>`;
  if(!S.username||st.unEdit)return`<h3>Friends</h3><p class="mute">${S.username?'Choose a new username. Your friends stay connected.':'Pick a username so friends can find you. It’s all they need to add you.'}</p>
   <form id="un-f" class="inline" novalidate><label class="fl" style="flex:1">Username<input id="un" maxlength="21" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. sam_revises" value="${esc(S.username||'')}"></label><button>Save</button>${S.username?'<button type="button" id="un-x">Cancel</button>':''}</form>
   <p class="mute small">3–20 letters, numbers or underscores. Friends will also see your display name and how long you’ve revised.</p><p class="small" id="un-m" role="status"></p>`;
@@ -5915,6 +6133,7 @@ function studyPage(){setTone(null);const v=TM.get(),run=!!(v&&v.run),sel=v?v.sub
   <div class="wg"><label class="fl">Weekly goal (Monday to Sunday)<select id="wgoal">${[0,3,5,8,10,15,20,25,30].map(h=>`<option value="${h}" ${h===goal?'selected':''}>${h?h+' hours':'No goal'}</option>`).join('')}</select></label>${goal?`<div class="wg-t"><b>${hm(mine)}</b> of ${goal}h this week${mine>=goal*3600?' · goal reached 🎉':''}</div><div class="plan-bar"><i style="width:${Math.min(100,100*mine/(goal*3600)).toFixed(1)}%"></i></div>`:''}</div>
   <p class="mute small" style="margin-bottom:0">All time: <b>${hm(studyTotal())}</b></p></div>
  <div class="panel" id="fr-panel">${friendsHTML()}</div>
+ <div class="panel" id="sh-panel">${shareHTML()}</div>
  </div></section>`;
  const $=id=>document.getElementById(id),sub=$('tm-subj');
  sub.onchange=()=>{st.tmSubj=sub.value;if(TM.get())tmSwitch(sub.value)};
@@ -5924,7 +6143,7 @@ function studyPage(){setTone(null);const v=TM.get(),run=!!(v&&v.run),sel=v?v.sub
  $('tm-mode').onchange=e=>{pomoSet(e.target.value);studyPage()};
  $('wgoal').onchange=e=>{S.wgoal=+e.target.value;save();studyPage()};
  if($('tm-stop'))$('tm-stop').onclick=()=>{const v=tmStop();if(v&&v.sess>=60)toast(`Saved ${hm(v.sess)} of ${SUBJ[v.subj]?SUBJ[v.subj].name:'revision'}.`);studyPage()};
- wireFriends();tmTick()}
+ wireFriends();wireShare();tmTick()}
 
 /* ---------- board versions and extra subjects (December 2026) ---------- */
 DERIVE.forEach(a=>deriveNow(...a));
@@ -6149,10 +6368,276 @@ document.addEventListener('click',e=>{if(!e.target.closest('#ex-reset'))return;S
 /* the same subject on another exam board: only one of each pair can be chosen */
 const SIB=[['physics','phyocr'],['chemistry','chemaqa'],['biology','bioaqa'],['maths','matedx'],['psychology','psyocr']],ALT=SIB.map(x=>x[1]);
 const sibOf=k=>SIB.find(g=>g.includes(k));
+// board name without the specification code, e.g. "OCR A H556" becomes "OCR A"
+function brdN(s){const w=String(s).split(' '),i=w.findIndex(x=>/\d|^\(/.test(x));return(i<1?w:w.slice(0,i)).join(' ')}
 function brdSel(k){const g=sibOf(k);if(!g)return`<p class="hand" style="color:var(--ct)">${SUBJ[k].board}</p>`;
- return`<label class="brd hand" style="color:var(--ct)"><span class="sr">Exam board</span><select id="brd" aria-label="Exam board">${g.map(x=>`<option value="${x}" ${x===k?'selected':''}>${esc(SUBJ[x].board)}</option>`).join('')}</select></label>`}
+ return`<label class="brd hand" style="color:var(--ct)"><span class="sr">Exam board</span><select id="brd" aria-label="Exam board">${g.map(x=>`<option value="${x}" ${x===k?'selected':''}>${esc(brdN(SUBJ[x].board))}</option>`).join('')}</select></label>`}
 function brdWire(k,tab){const s=document.getElementById('brd');if(!s)return;s.onchange=()=>{const n=s.value;const cur=S.subjects&&S.subjects.length?S.subjects:KEYS.slice();
  S.subjects=ALLK.filter(x=>x===n||(cur.includes(x)&&x!==k));S.plan=null;applySubj();save();toast(`Switched to ${SUBJ[n].board}`);location.hash='#'+n+(tab&&TABS.some(t=>t[0]===tab&&tabOK(n,t))?'-'+tab:'')}}
+
+/* ---------- daily activity, streaks and the weekly report ---------- */
+// S.act[day] = {c: flashcards reviewed, q: quiz answers, qc: correct answers, g: topics turned green}
+function act(f,n=1){S.act=S.act||{};const t=today(),d=S.act[t]||(S.act[t]={});d[f]=(d[f]||0)+n;const ks=Object.keys(S.act).sort();while(ks.length>400)delete S.act[ks.shift()]}
+function actDay(d){return(S.act||{})[d]||{}}
+// A day counts towards your streak with a minute on the timer, 5 cards or quiz answers, or a topic turned green.
+function activeDay(d){const a=actDay(d);return studyDay(d)>=60||(a.c||0)+(a.q||0)>=5||(a.g||0)>0}
+function bestStreak(){return Math.max(S.bestStreak||0,studyStreak())}
+BADGES.push(['streak100','💎','Unstoppable','Revise for 100 days in a row',()=>studyStreak()>=100],['report','📰','Week reviewed','Revise on 5 days in one week',()=>[0,1].some(o=>weekData(o).days>=5)]);
+function weekData(off){const m=monday(off),[y,mo,d]=m.split('-').map(Number),o={m,secs:0,c:0,q:0,qc:0,g:0,days:0,subj:{},best:null,daysL:[]};
+ for(let i=0;i<7;i++){const x=ymd(new Date(y,mo-1,d+i));if(x>today())break;const a=actDay(x),s=studyDay(x);o.secs+=s;o.c+=a.c||0;o.q+=a.q||0;o.qc+=a.qc||0;o.g+=a.g||0;
+  if(activeDay(x))o.days++;Object.entries((S.study||{})[x]||{}).forEach(([k,v])=>o.subj[k]=(o.subj[k]||0)+v);const sc=s+60*((a.c||0)+(a.q||0));if(sc&&(!o.best||sc>o.best[1]))o.best=[x,sc];o.daysL.push([x,activeDay(x)])}
+ // spec progress: last snapshot before the week against the latest one inside it
+ const H=S.hist||{},ds=Object.keys(H).sort(),end=ymd(new Date(y,mo-1,d+6)),before=ds.filter(x=>x<m).pop(),inside=ds.filter(x=>x>=m&&x<=end).pop();
+ o.spec=KEYS.map(k=>{const a=before?(H[before][k]??null):null,b=inside?(H[inside][k]??null):null;return[k,a,b]}).filter(x=>x[2]!=null);return o}
+function reportHTML(off){const w=weekData(off),p=weekData(off+1),cmp=(a,b,f)=>b?(a>=b?`<span class="rp-up">▲ ${f(a-b)}</span>`:`<span class="rp-dn">▼ ${f(b-a)}</span>`):'',n=x=>String(x);
+ const acc=w.q?Math.round(100*w.qc/w.q):null,top=Object.entries(w.subj).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ const next=KEYS.map(k=>({k,d:daysTo(S.exam[k]),s:stats(k)})).filter(x=>x.d!=null&&x.d>=0).sort((a,b)=>(a.s.g/a.s.n)-(b.s.g/b.s.n)+(a.d-b.d)/200)[0];
+ const label=off?`Week of ${new Date(w.m+'T12:00').toLocaleDateString([],{day:'numeric',month:'long'})}`:'This week so far';
+ return`<div class="rp-h"><h3>Weekly report</h3><span class="seg seg-s" role="radiogroup" aria-label="Which week"><button role="radio" data-rp="0" aria-checked="${!off}">This week</button><button role="radio" data-rp="1" aria-checked="${off===1}">Last week</button></span></div>
+ <p class="mute small" style="margin-top:0">${label} · compared with the week before</p>
+ <div class="rp-g"><div class="rp-t"><b>${hm(w.secs)}</b><small>revision time</small>${cmp(w.secs,p.secs,hm)}</div><div class="rp-t"><b>${w.days}/7</b><small>days revised</small>${cmp(w.days,p.days,n)}</div>
+ <div class="rp-t"><b>${w.c}</b><small>flashcards reviewed</small>${cmp(w.c,p.c,n)}</div><div class="rp-t"><b>${w.q}</b><small>quiz answers${acc!=null?` · ${acc}% right`:''}</small>${cmp(w.q,p.q,n)}</div>
+ <div class="rp-t"><b>${w.g}</b><small>topics turned green</small>${cmp(w.g,p.g,n)}</div><div class="rp-t"><b>${studyStreak()}</b><small>day streak · best ${bestStreak()}</small></div></div>
+ <div class="rp-days" aria-label="Days revised this week">${['M','T','W','T','F','S','S'].map((l,i)=>{const x=w.daysL[i];return`<span class="${x?x[1]?'on':'off':'na'}" title="${x?x[0]:''}">${l}</span>`}).join('')}</div>
+ ${top.length?`<p class="small"><b>Most time on:</b> ${top.map(([k,s])=>`${esc(SUBJ[k]?SUBJ[k].name:'Other')} (${hm(s)})`).join(', ')}.${w.best?` Best day: ${new Date(w.best[0]+'T12:00').toLocaleDateString([],{weekday:'long'})}.`:''}</p>`:''}
+ ${w.spec.some(x=>x[1]!=null&&x[2]!==x[1])?`<p class="small"><b>Spec secure:</b> ${w.spec.filter(x=>x[1]!=null&&x[2]!==x[1]).map(([k,a,b])=>`${esc(SUBJ[k].name)} ${a}% → ${b}%`).join(', ')}.</p>`:''}
+ ${!off&&next?`<p class="small rp-tip">💡 Next up: <b>${esc(SUBJ[next.k].name)}</b> has its next exam in ${next.d} days and ${Math.round(100*next.s.g/next.s.n)}% of the spec is green. <a href="#weak">See its weak spots</a>.</p>`:''}
+ ${!w.secs&&!w.c&&!w.q?'<p class="mute small">Nothing logged yet. Flashcards, quizzes, topic ratings and the timer all count towards this report and your streak.</p>':''}`}
+function wireReport(){const r=document.getElementById('rp-panel');if(!r)return;r.onclick=e=>{const b=e.target.closest('[data-rp]');if(!b)return;r.innerHTML=reportHTML(+b.dataset.rp)}}
+function streakHTML(){const s=studyStreak(),t=activeDay(today()),d=new Date().getDay();
+ return`<div class="sk-row"><span class="sk-pill${s?' on':''}">🔥 ${s?`${s}-day streak`:'No streak yet'}${s&&!t?' · revise today to keep it':''}</span>${bestStreak()>1?`<span class="sk-pill">🏅 Best ${bestStreak()} days</span>`:''}${d===0||d===1?`<a class="sk-pill sk-a" href="#progress">📰 Your weekly report is ready</a>`:''}</div>`}
+
+/* ---------- share flashcards and quiz challenges with a link (no account needed) ---------- */
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+const shareURL=o=>location.origin+location.pathname+'#share/'+b64e(o);
+const myName=()=>(S.shareName||(S.profile&&S.profile.name)||(S.username?'@'+S.username:'')||'').slice(0,30);
+async function shareOut(url,title,text){if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);toast('Link copied. Paste it to your friend.')}catch(e){prompt('Copy this link and send it to your friend:',url)}}
+function deckSets(k){const sj=SUBJ[k],my=(S.my||{})[k]||[],t={};sj.cards.forEach(c=>{if(!c[3])(t[c[2]]=t[c[2]]||[]).push([c[0],c[1]])});
+ return[...(my.length?[['My cards',my.map(c=>[c[0],c[1]])]]:[]),...(sj.ctOrder||Object.keys(t)).filter(x=>t[x]).map(x=>[x,t[x]])]}
+function shareHTML(){const k=st.shK&&KEYS.includes(st.shK)?st.shK:KEYS[0];if(!k)return'';const sets=deckSets(k);
+ return`<h3>Share with anyone</h3><p class="mute small" style="margin-top:0">Send a link by message: no account needed. Whoever opens it can add your cards or try to beat your quiz score.</p>
+ <label class="fl">Your name on the link<input id="sh-n" maxlength="30" value="${esc(myName())}" placeholder="e.g. Sam"></label>
+ <div class="sh-r"><label class="fl">Subject<select id="sh-k">${KEYS.map(x=>`<option value="${x}" ${x===k?'selected':''}>${esc(SUBJ[x].name)}</option>`).join('')}</select></label></div>
+ <div class="sh-b"><h4 class="fr-h">⚔ Quiz challenge</h4><p class="mute small">Answer 10 questions, then send the link. Your friend gets the same 10.</p><button class="btn-p small-btn" id="sh-q">Start a challenge</button></div>
+ <div class="sh-b"><h4 class="fr-h">🃏 Flashcards</h4><label class="fl">Which cards<select id="sh-d">${sets.map(([n,c],i)=>`<option value="${i}">${esc(n)} (${Math.min(80,c.length)} cards)</option>`).join('')}</select></label><div class="btns"><button class="btn-p small-btn" id="sh-c">Share these cards</button></div></div>`}
+function wireShare(){const p=document.getElementById('sh-panel');if(!p)return;const $=id=>document.getElementById(id),nm=()=>{S.shareName=$('sh-n').value.trim().slice(0,30);save();return S.shareName};
+ $('sh-k').onchange=e=>{st.shK=e.target.value;p.innerHTML=shareHTML();wireShare()};
+ $('sh-q').onclick=()=>{nm();const k=$('sh-k').value;if(SUBJ[k].quiz.length<10)return toast('This subject needs at least 10 quiz questions.');st.bt={link:true,send:true,k,qs:shuffle(SUBJ[k].quiz.map((q,i)=>i)).slice(0,10),i:0,score:0,ans:null};location.hash='battle'};
+ $('sh-c').onclick=()=>{const n=nm(),k=$('sh-k').value,[t,c]=deckSets(k)[+$('sh-d').value];shareOut(shareURL({v:1,t:'d',k,n,name:t,c:c.slice(0,80)}),`${SUBJ[k].name} flashcards`,`${n||'A friend'} shared ${SUBJ[k].name} flashcards (${t}) with you`)}}
+function linkEnd(B,head){const n=myName(),url=shareURL({v:1,t:'c',k:B.k,qs:B.qs,s:B.score,n});
+ const res=B.send?`Now send the link. Your friend answers the same 10 questions and sees your score at the end.`:B.score>B.their?`You beat ${esc(B.who)} (${B.their}/10). 🏆`:B.score<B.their?`${esc(B.who)} wins this one with ${B.their}/10.`:`It’s a draw at ${B.score} each.`;
+ app.innerHTML=head+`<section class="band" style="padding-top:0"><div class="wrap"><div class="quiz empty"><h2>${B.score} / ${B.qs.length}</h2><p class="mute">${res}</p><div class="btns"><button class="btn btn-p" id="lk-s">${B.send?'Send the challenge link':'Challenge them back'}</button><a class="btn" href="#${KEYS.includes(B.k)?B.k+'-quiz':'home'}">Done</a></div></div></div></section>`;
+ document.getElementById('lk-s').onclick=()=>shareOut(url,'Quiz challenge',`${n||'Your friend'} scored ${B.score}/10 on a ${SUBJ[B.k].name} quiz. Can you beat it?`)}
+function shareAddSubj(k){const cur=S.subjects&&S.subjects.length?S.subjects:KEYS.slice(),g=sibOf(k)||[k];S.subjects=ALLK.filter(x=>x===k||(cur.includes(x)&&!g.includes(x)));S.plan=null;save();applySubj()}
+function sharePage(code){setTone(null);let o=null;try{o=b64d(code)}catch(e){}
+ const bad=!o||!SUBJ[o.k]||(o.t==='d'&&!Array.isArray(o.c))||(o.t==='c'&&!Array.isArray(o.qs));
+ if(bad){app.innerHTML=`<section class="band hero"><div class="wrap"><p class="hand">Shared link</p><h1>That link <em>doesn’t work.</em></h1><p class="lede">It may have been cut short when it was copied. Ask your friend to send it again.</p><div class="btns"><a class="btn btn-p" href="#home">Go to your shelf</a></div></div></section>`;return}
+ const sj=SUBJ[o.k],who=esc(String(o.n||'A friend').slice(0,30));setTone(sj.col);const hidden=!KEYS.includes(o.k);
+ if(o.t==='c'){const qs=o.qs.filter(i=>Number.isInteger(i)&&sj.quiz[i]).slice(0,10),sc=Math.max(0,Math.min(10,+o.s||0));
+  app.innerHTML=`<section class="band hero"><div class="wrap"><p class="hand">Quiz challenge · ${esc(sj.board)} ${esc(sj.name)}</p><h1>${who} scored <em>${sc}/${qs.length}.</em></h1><p class="lede">Can you beat them? You get the same ${qs.length} questions.</p><div class="btns"><button class="btn btn-p" id="sh-go">Take the challenge</button><a class="btn" href="#home">Not now</a></div></div></section>`;
+  document.getElementById('sh-go').onclick=()=>{st.bt={link:true,send:false,k:o.k,qs,their:sc,who:String(o.n||'Your friend').slice(0,30),i:0,score:0,ans:null};location.hash='battle'};return}
+ const cards=o.c.filter(c=>Array.isArray(c)&&c[0]&&c[1]).slice(0,80).map(c=>[String(c[0]).slice(0,300),String(c[1]).slice(0,600)]),have=new Set(((S.my||{})[o.k]||[]).map(c=>c[0])),fresh=cards.filter(c=>!have.has(c[0]));
+ app.innerHTML=`<section class="band hero"><div class="wrap"><p class="hand">Shared flashcards · ${esc(sj.board)} ${esc(sj.name)}</p><h1>${who} sent you <em>${cards.length} cards.</em></h1><p class="lede">${esc(String(o.name||'').slice(0,60))}${hidden?` · ${esc(sj.name)} (${esc(sj.board)}) isn’t on your shelf yet, so adding these adds it too.`:''}</p>
+  <div class="btns">${fresh.length?`<button class="btn btn-p" id="sh-add">Add ${fresh.length} card${fresh.length>1?'s':''} to my flashcards</button>`:'<span class="mute">You already have all of these.</span>'}<a class="btn" href="#home">Not now</a></div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap"><div class="panel"><ul class="my-l">${cards.map(c=>`<li><span><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span></li>`).join('')}</ul></div></div></section>`;math(app);
+ const b=document.getElementById('sh-add');if(b)b.onclick=()=>{S.my=S.my||{};const L=S.my[o.k]=S.my[o.k]||[];fresh.forEach((c,i)=>L.push([c[0],c[1],Date.now().toString(36)+i]));if(hidden)shareAddSubj(o.k);syncMy(o.k);save();toast(`Added ${fresh.length} cards to “My cards”`);location.hash='#'+o.k+'-cards'}}
+
+/* ---------- more board versions and English Language (December 2026) ---------- */
+SIB.find(g=>g[0]==='maths').push('matqa');SIB.push(['economics','ecoedx'],['compsci','csaqa']);ALT.push('matqa','ecoedx','csaqa');
+[['matqa','maths'],['ecoedx','economics'],['csaqa','compsci']].forEach(([a,b])=>{if(!EXS[a]&&EXS[b])EXS[a]=EXS[b];if(!PRAC[a]&&PRAC[b])PRAC[a]=PRAC[b];if(!MOTIF[a])MOTIF[a]=MOTIF[b]});
+MOTIF.englang='<path d="M14 20 H62 M14 36 H54 M14 52 H46"/><path d="M60 50 C60 38 92 38 92 54 C92 66 80 70 70 70 L62 82 L64 70 C60 66 60 58 60 50 Z" opacity=".7"/><circle cx="76" cy="54" r="3.5" fill="currentColor"/>';
+ESSAY_M.englang=30;
+Object.assign(NEA,{
+csaqa:{t:'NEA: programming project',info:'AQA’s non-exam assessment is a programming project worth 20% (75 marks). You choose a problem, analyse it, design and build a solution, test it and evaluate it.',wc:null,
+ ms:['Choose a problem with a real or realistic user','Analysis: research, interview the user and write measurable objectives','Design: data structures, algorithms, interface and file structure','Build the technical solution iteratively','Test against every objective with evidence','Evaluate and get user feedback','Submit to your teacher'],
+ tips:['The technical solution carries the most marks: aim for complex techniques such as OOP, recursion or graph algorithms.','Number your objectives so testing and evaluation can refer to them.','Show test evidence with screenshots for normal, boundary and erroneous data.','Explain your design choices, not just what the code does.']},
+englang:{t:'NEA: Language in action',info:'Worth 20%: a language investigation (2,000–2,500 words) and a piece of original writing (750–1,000 words) with a commentary (750 words). The AQA timetable asks schools to submit marks by 15 May.',wc:[2000,2500],
+ ms:['Choose an investigation topic and question','Collect data','Analyse the data using linguistic methods','Write up the investigation','Choose a style model for original writing','Write the original piece','Write the commentary','Hand in to your teacher'],
+ tips:['Narrow your question so you can analyse closely, e.g. one feature in one context.','Use language levels and research to frame your analysis.','Your original writing must be in one of the set forms and show influence from your style model.','In the commentary, link specific choices to audience and purpose with terminology.']}});
+Object.assign(EVID_T,{englang:'Key theorists and studies'});Object.assign(EVID_I,{englang:'The researchers examiners expect, with their main idea and where to use it.'});
+EVID.englang=[
+['Chomsky','Children have an innate Language Acquisition Device; universal grammar explains virtuous errors and fast acquisition.','Child language','Nativist theory'],
+['Skinner','Language is learned through imitation and operant conditioning (reinforcement).','Child language','Behaviourist theory'],
+['Bruner','Caregivers provide a Language Acquisition Support System through routines and scaffolding.','Child language','Social interactionist theory'],
+['Piaget','Language follows cognitive development, e.g. object permanence before naming.','Child language','Cognitive theory'],
+['Halliday','Seven functions of children’s language: instrumental, regulatory, interactional, personal, heuristic, imaginative, representational.','Child language','Functions of language'],
+['Berko (1958)','The “wug test” showed children apply plural rules to new words, so they learn rules, not just copies.','Child language','Grammatical development'],
+['Lakoff (1975)','Deficit model: women use more hedges, tag questions and empty adjectives, signalling uncertainty.','Diversity','Language and gender'],
+['Zimmerman & West (1975)','Dominance model: men interrupted women far more in mixed-sex conversations.','Diversity','Language and gender'],
+['Tannen (1990)','Difference model: men tend to use report talk, women rapport talk.','Diversity','Language and gender'],
+['Cameron','Diversity view: gender differences are exaggerated; context and role matter more.','Diversity','Language and gender'],
+['Labov (1966)','New York department stores: use of post-vocalic /r/ rose with the store’s social status.','Diversity','Accent and social class'],
+['Trudgill (1974)','Norwich: men used more non-standard forms for covert prestige; women over-reported standard forms.','Diversity','Accent, class and gender'],
+['Giles','Communication accommodation: speakers converge or diverge to show closeness or distance.','Diversity','Accent and identity'],
+['Kachru','Three circles of English: inner, outer and expanding.','Diversity','Global Englishes'],
+['Aitchison','Change is natural; she describes common fears as the damp spoon, crumbling castle and infectious disease.','Change','Attitudes to change'],
+['Crystal','Descriptivist: text speak shows creativity and doesn’t harm literacy.','Change','Attitudes to change; digital language'],
+['Brown & Levinson','Politeness theory: positive and negative face and face-threatening acts.','Language levels','Pragmatics'],
+['Grice','The cooperative principle and four maxims; breaking them creates implicature.','Language levels','Pragmatics']];
+EXS.englang=[
+ {id:'el30',t:'30-mark essay',m:'30 marks · Paper 1 Section B and Paper 2 Section A',steps:[['Argue','Answer the question with a clear line of argument about the issue.'],['Theory','Use theories and research accurately, naming them and explaining their ideas.'],['Evidence','Support points with examples of language data, from the question or your own.'],['Evaluate','Weigh up theories against each other and against the evidence.']],
+  levels:[['Level 5 · 25–30','A sophisticated, evaluative argument with accurate concepts, terminology and well-chosen examples.'],['Level 4 · 19–24','A clear argument that applies theory and evidence well.'],['Level 3 · 13–18','A developed answer with some relevant concepts and examples.'],['Levels 1–2 · 1–12','Descriptive knowledge with little argument or evaluation.']],
+  tips:['Use examples: language data is the evidence examiners look for.','Evaluate theories, don’t just list them.','Use linguistic terms precisely.'],
+  ex:{q:'Evaluate the idea that children learn language mainly through imitation.',plan:['Thesis: imitation plays a part but cannot explain everything.','Skinner: imitation and reinforcement, e.g. naming objects.','Against: virtuous errors such as “goed” are never heard (Chomsky, Berko).','Bruner: interaction and child-directed speech support learning.','Judgement: a combination of innate ability and interaction is most convincing.']},
+  boxes:['Thesis','Theory and evidence for','Theory and evidence against','Judgement']},
+ {id:'el25',t:'Text analysis',m:'25 marks · Paper 1 Section A',steps:[['Context','Identify mode, genre, audience and purpose.'],['Language levels','Analyse lexis, grammar, pragmatics, discourse and graphology.'],['Representation','Explain how the text represents people, places or ideas.'],['Effect','Link every feature to meaning and effect.']],
+  levels:[['Level 5 · 21–25','Perceptive analysis of how language creates meaning, using precise terminology.'],['Level 3 · 11–15','Clear analysis of some features linked to context.'],['Level 1 · 1–5','Feature-spotting with little explanation.']],
+  tips:['Avoid feature-spotting: always say why the choice matters.','Cover a range of language levels.'],
+  ex:{q:'Analyse how language is used in a travel blog about Rome.',plan:['Context: online, informal, entertaining a general audience.','Lexis: positive adjectives, Italian borrowings to create authenticity.','Grammar: present tense for immediacy, direct address.','Pragmatics: humour builds rapport with readers.','Representation: Rome as romantic but chaotic.']},
+  boxes:['Context','Lexis and grammar','Pragmatics and discourse','Representation']}];
+PRAC.englang=[
+ {q:'Explain how children develop the ability to form negatives.',m:6,pts:[['Bellugi’s stages',['bellugi']],['Stage 1: “no” at the start or end',['no at','stage 1','start']],['Stage 2: “no” or “don’t” inside the sentence',['inside','stage 2','don’t','dont']],['Stage 3: auxiliary verbs used correctly',['auxiliary','stage 3','can’t','isn’t']],['Example from data',['e.g.','for example','“']]]},
+ {q:'Explain the difference model of language and gender.',m:5,pts:[['Tannen',['tannen']],['Men use report talk',['report']],['Women use rapport talk',['rapport']],['Differences come from socialisation, not power',['socialis','culture']],['Criticism: ignores context (Cameron)',['cameron','context','diversity']]]},
+ {q:'Explain two processes of semantic change.',m:4,pts:[['Broadening: meaning becomes wider',['broaden']],['Narrowing: meaning becomes more specific',['narrow']],['Amelioration or pejoration',['amelior','pejor']],['Examples, e.g. “nice”, “meat”, “silly”',['nice','meat','silly','e.g.']]]}];
+
+Object.assign(PP,{
+matqa:[['Paper 1','Pure mathematics',100,120],['Paper 2','Pure mathematics and mechanics',100,120],['Paper 3','Pure mathematics and statistics',100,120]],
+ecoedx:[['Paper 1','Markets and business behaviour',100,120],['Paper 2','The national and global economy',100,120],['Paper 3','Microeconomics and macroeconomics',100,120]],
+csaqa:[['Paper 1','On-screen exam: programming and theory',100,150],['Paper 2','Written exam: theory',100,150]],
+englang:[['Paper 1','Language, the individual and society',100,150],['Paper 2','Language diversity and change',100,150]]});
+{const gb=(p,x)=>Object.assign({p,all:p[0].map((_,i)=>p.reduce((t,r)=>t+r[i],0))},x||{});
+Object.assign(GB,{
+matqa:{p:[[86,71,58,46,34,22],[86,72,59,46,34,22],[88,76,64,52,40,28]],all:[260,219,182,145,108,72]},
+ecoedx:gb([[85,78,67,57,47,37],[87,80,69,59,49,39],[86,79,68,57,47,37]]),
+csaqa:gb([[82,66,54,42,30,18],[81,63,53,43,33,23]],{nea:1}),
+englang:gb([[84,76,66,56,46,37],[87,80,69,59,49,39]],{nea:1})})}
+{const PEA='https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html';Object.assign(BOARD,{matqa:['AQA',AQA_FIND],csaqa:['AQA',AQA_FIND],englang:['AQA',AQA_FIND],ecoedx:['Pearson',PEA]})}
+{const all=f=>({'June 2018':f,'June 2019':f,'November 2020':f,'November 2021':f,'June 2022':f,'June 2023':f});
+Object.assign(AQN,{matqa:{c:['73571','73572','73573'],s:all(['qm','qm','qm'])},
+ englang:{c:['77021','77022'],s:{'November 2020':['qmi','qm'],'November 2021':['qmi','qmi'],'June 2022':['qm','qm'],'June 2023':['qm','qm']}},
+ csaqa:{c:['75171','75172'],s:{'November 2020':['qm','qm'],'November 2021':['qmi','qm'],'June 2022':['qm','qm'],'June 2023':['m','qm']}}})}
+{const pq=b=>[['Question paper',b+'QP/{s} QP.pdf','q'],['Mark scheme',b+'MS/{s} MS.pdf','m']],nm=(b,n,l)=>[['Question paper',`${b}Paper-${n}/{s} QP - Paper ${n} ${l} A-level.pdf`,'q'],['Mark scheme',`${b}Paper-${n}/{s} MS - Paper ${n} ${l} A-level.pdf`,'m']];
+Object.assign(PMTPP,{matqa:{ju:1,p:[1,2,3].map(n=>pq(`Maths/A-level/Papers/AQA/Paper-${n}/`))},
+ ecoedx:{ju:1,p:[1,2,3].map(n=>nm('Economics/A-level/Past-Papers/Edexcel-A/',n,'Edexcel (A) Economics'))},
+ csaqa:{ju:1,p:[1,2].map(n=>nm('Computer-Science/A-level/Past-Papers/AQA/',n,'AQA Computer Science'))}})}
+Object.assign(EXAMS27,{matqa:['2027-05-26','2027-06-09','2027-06-16'],ecoedx:['2027-05-10','2027-05-17','2027-06-07'],csaqa:['2027-06-07','2027-06-15'],englang:['2027-05-10','2027-05-17']});
+
+/* ---------- more economics diagrams ---------- */
+const DG2=(()=>{
+ const X=q=>40+q*3,Y=p=>262-p*2.4,f=n=>(+n).toFixed(1),r0=n=>Math.round(n),P=(q,p)=>`${f(X(q))},${f(Y(p))}`;
+ const ax=(yl,xl)=>`<path d="M40 10 V262 H350" class="dg-ax"/><text x="14" y="16" class="dg-l">${yl}</text><text x="350" y="282" text-anchor="end" class="dg-l">${xl}</text>`;
+ const curve=(fn,cls,a=0,b=100,s=.5)=>{const pts=[];for(let q=a;q<=b+1e-9;q+=s){const p=fn(q);if(p>=0&&p<=100)pts.push(P(q,p))}return pts.length>1?`<polyline class="${cls}" fill="none" points="${pts.join(' ')}"/>`:''};
+ const path=(arr,cls)=>`<polyline class="${cls}" fill="none" points="${arr.map(([q,p])=>P(q,p)).join(' ')}"/>`;
+ const poly=(arr,cls)=>`<polygon class="${cls}" points="${arr.map(([q,p])=>P(q,p)).join(' ')}"/>`;
+ const ln=(q1,p1,q2,p2,cls)=>`<line x1="${f(X(q1))}" y1="${f(Y(p1))}" x2="${f(X(q2))}" y2="${f(Y(p2))}" class="${cls}"/>`;
+ const tx=(q,p,s,cls='',a='start',dx=0,dy=0)=>`<text x="${f(X(q)+dx)}" y="${f(Y(p)+dy)}" text-anchor="${a}" class="dg-l ${cls}">${s}</text>`;
+ const dot=(q,p)=>`<circle cx="${f(X(q))}" cy="${f(Y(p))}" r="4" class="dg-pt"/>`;
+ const dsh=(q,p,pl,ql)=>`<path d="M40 ${f(Y(p))} H${f(X(q))} V262" class="dg-dash"/>${pl?tx(0,p,pl,'','end',-6,4):''}${ql?tx(q,0,ql,'','middle',0,14):''}`;
+ const hl=(p,pl)=>`<path d="M40 ${f(Y(p))} H340" class="dg-dash"/>${tx(0,p,pl,'','end',-6,4)}`;
+ /* label at the top/right end of a curve */
+ const end=(fn,s,cls)=>{let q=100;while(q>0&&!(fn(q)>=3&&fn(q)<=97))q-=.5;const p=fn(q),up=fn(q)>fn(q-1);return X(q)>290?tx(q,p,s,cls,'end',-6,up?-4:-8):tx(q,p,s,cls,'start',5,up?2:-6)};
+ const AC=(F,q)=>F/q+10+.4*q,MC=q=>10+.8*q,dP=q=>90-.8*q,sP=q=>10+.8*q;
+ return{
+ ppf:{n:'PPF',t:'Production possibility frontier',
+  c:[{k:'pt',l:'Show',o:[['on','A point on the PPF'],['in','A point inside'],['out','A point outside'],['oc','Opportunity cost (A to B)']],d:'on'},{k:'g',l:'Economic growth',min:0,max:25,step:1,d:0,fm:v=>v?'+'+v+'%':'none'}],
+  tip:'Label both axes with the two goods, label the curve PPF (PPF₂ after a shift), and use arrows to show any shift or movement.',
+  draw(v){const R=62*(1+v.g/100),pt=(r,a)=>[r*1.05*Math.cos(a*Math.PI/180),r*1.1*Math.sin(a*Math.PI/180)],arc=r=>{const a=[];for(let t=0;t<=90;t+=3)a.push(pt(r,t));return a};
+   let o=ax('Capital goods','Consumer goods')+(v.g?path(arc(62),'dg-old'):'')+path(arc(R),'dg-d'),[lq,lp]=pt(R,78);o+=tx(lq,lp,v.g?'PPF₂':'PPF','dg-dl','start',6,-2);let info='';
+   if(v.pt==='on'){const[a,b]=pt(R,45);o+=dot(a,b)+tx(a,b,'A','','start',7,-6);info='A is on the PPF: all resources are fully and efficiently used, so the economy is productively efficient.'}
+   if(v.pt==='in'){const[a,b]=pt(R*.62,45);o+=dot(a,b)+tx(a,b,'B','','start',7,-6);info='B is inside the PPF: some resources are unemployed or wasted. Output of both goods could rise with no opportunity cost.'}
+   if(v.pt==='out'){const rc=62*1.22,[a,b]=pt(rc,45),ok=rc<=R;o+=dot(a,b)+tx(a,b,'C','','start',7,-6);info=ok?'C used to be outside the PPF, but growth has shifted the PPF out far enough to make it reachable.':'C is outside the PPF: it cannot be reached with today’s resources and technology. Only economic growth can make it reachable.'}
+   if(v.pt==='oc'){const[a1,b1]=pt(R,62),[a2,b2]=pt(R,30);o+=dsh(a1,b1,'K₁','C₁')+dsh(a2,b2,'K₂','C₂')+dot(a1,b1)+dot(a2,b2)+tx(a1,b1,'A','','start',7,-6)+tx(a2,b2,'B','','start',7,-6);
+    info=`Moving from A to B gives ${r0(a2-a1)} more units of consumer goods but costs ${r0(b1-b2)} units of capital goods. That loss is the opportunity cost.`}
+   if(v.g)info+=' The PPF has shifted outward: economic growth from more or better resources, e.g. investment, new technology or a bigger workforce.';
+   return[o,info]}},
+ ext:{n:'Externalities',t:'Externalities and market failure',
+  c:[{k:'ty',l:'Type',o:[['neg','Negative production externality'],['pos','Positive consumption externality']],d:'neg'},{k:'e',l:'Size of the external cost or benefit',min:6,max:36,step:2,d:20,fm:v=>v}],
+  tip:'Label Qm (market) and Q* (social optimum). Shade the welfare loss triangle: it always points towards the social optimum.',
+  draw(v){const e=v.e,neg=v.ty==='neg';let o=ax('Price, costs and benefits','Quantity');
+   if(neg){const ms=q=>sP(q)+e,qs=(80-e)/1.6,ps=dP(qs);
+    o+=curve(dP,'dg-d')+curve(sP,'dg-s')+curve(ms,'dg-c3')+poly([[qs,ps],[50,50+e],[50,50]],'dg-aw')+dsh(50,50,'Pm','Qm')+dsh(qs,ps,'P*','Q*')+dot(50,50)+dot(qs,ps)+end(dP,'D = MPB = MSB','dg-dl')+end(sP,'S = MPC','dg-sl')+end(ms,'MSC','dg-l3');
+    return[o,`The market produces Qm = 50 where MPB = MPC, but the social optimum is Q* = ${r0(qs)} where MSB = MSC. Over-production of ${r0(50-qs)} units creates the welfare loss. A tax equal to the external cost (${e} per unit) would move output to Q*.`]}
+   const mb=q=>dP(q)+e,qs=(80+e)/1.6,ps=sP(qs);
+   o+=curve(dP,'dg-d')+curve(sP,'dg-s')+curve(mb,'dg-c3')+poly([[50,50],[qs,ps],[50,50+e]],'dg-aw')+dsh(50,50,'Pm','Qm')+dsh(qs,ps,'P*','Q*')+dot(50,50)+dot(qs,ps)+end(dP,'D = MPB','dg-dl')+end(sP,'S = MPC = MSC','dg-sl')+end(mb,'MSB','dg-l3');
+   return[o,`The market consumes Qm = 50 where MPB = MPC, but the social optimum is Q* = ${r0(qs)} where MSB = MSC. Under-consumption of ${r0(qs-50)} units creates the welfare loss. A subsidy of ${e} per unit, or free provision, would move consumption to Q*.`]}},
+ ped:{n:'Elasticity',t:'Price elasticity of demand and revenue',
+  c:[{k:'e',l:'PED (ignoring the minus sign)',min:.2,max:3,step:.1,d:.5,fm:v=>(+v).toFixed(1)}],
+  tip:'Draw inelastic demand steep and elastic demand shallow. Shade the revenue gained and the revenue lost when price changes.',
+  draw(v){const e=+v.e,d=q=>50*Math.pow(q/50,-1/e),q2=50*Math.pow(1.2,-e),r2=60*q2,ch=r2-2500;
+   let o=ax('Price','Quantity')+(q2<50?poly([[0,50],[q2,50],[q2,60],[0,60]],'dg-ag')+poly([[q2,0],[50,0],[50,50],[q2,50]],'dg-aw'):'')+curve(d,'dg-d',1,100,.25)+dsh(50,50,'P₁','')+dsh(q2,60,'P₂','')+tx(50,0,'Q₁','','start',2,14)+tx(q2,0,'Q₂','','end',-2,14)+dot(50,50)+dot(q2,60)+end(d,'D','dg-dl');
+   const kind=Math.abs(e-1)<.05?'unitary elastic':e<1?'price inelastic':'price elastic';
+   return[o,`Demand is ${kind} (PED = −${e.toFixed(1)}). A 20% price rise from 50 to 60 cuts quantity from 50 to ${f(q2)}, so total revenue ${Math.abs(ch)<5?'stays the same':ch>0?'rises':'falls'} from 2,500 to ${r0(r2).toLocaleString('en-GB')}. Green is revenue gained, red is revenue lost.`]}},
+ mono:{n:'Monopoly',t:'Monopoly: profit maximisation',
+  c:[{k:'F',l:'Average cost level',min:300,max:2000,step:50,d:700,fm:v=>v<1000?'low':v<1600?'medium':'high'}],
+  tip:'Find output where MC = MR first, go up to AR for the price, then shade the profit box between AR and AC.',
+  draw(v){const F=+v.F,qm=80/2.4,pm=dP(qm),ac=AC(F,qm),pr=(pm-ac)*qm,mr=q=>90-1.6*q,acf=q=>AC(F,q);
+   let o=ax('Costs and revenue','Quantity')+poly([[0,pm],[qm,pm],[qm,ac],[0,ac]],pr>=0?'dg-ag':'dg-aw')+curve(dP,'dg-d')+curve(mr,'dg-c3',0,56)+curve(MC,'dg-s')+curve(acf,'dg-c4',3)
+    +dsh(qm,pm,'P','Q')+hl(ac,'AC')+`<path d="M${f(X(qm))} ${f(Y(MC(qm)))} V262" class="dg-dash"/>`+dot(qm,MC(qm))+dot(qm,pm)+end(dP,'AR = D','dg-dl')+tx(55,mr(55),'MR','dg-l3','start',5,4)+end(MC,'MC','dg-sl')+tx(97,acf(97),'AC','dg-l4','end',0,16);
+   return[o,`Profit is maximised at Q = ${r0(qm)} where MC = MR, sold at price ${r0(pm)} (read from AR). Average cost there is ${r0(ac)}, so the firm makes ${Math.abs(pr)<20?'normal profit':pr>0?`supernormal profit of ${r0(pr)}`:`a loss of ${r0(-pr)}`}. Price is above MC, so it is allocatively inefficient, and it is not producing at minimum AC.`]}},
+ pcomp:{n:'Perfect competition',t:'Perfect competition: the firm',
+  c:[{k:'p',l:'Market price',min:24,max:70,step:1,d:55,fm:v=>v}],
+  tip:'The firm is a price taker, so draw P = AR = MR as one horizontal line. Output is where it crosses MC.',
+  draw(v){const p=+v.p,F=500,q=(p-10)/.8,ac=AC(F,q),pr=(p-ac)*q,acf=x=>AC(F,x),qmin=Math.sqrt(F/.4),amin=acf(qmin);
+   let o=ax('Costs and revenue','Firm’s output')+poly([[0,p],[q,p],[q,ac],[0,ac]],Math.abs(pr)<15?'dg-ab':pr>0?'dg-ag':'dg-aw')+ln(0,p,100,p,'dg-d')+curve(MC,'dg-s')+curve(acf,'dg-c4',4)+dsh(q,p,'P','Q')+hl(ac,'AC')+dot(q,p)
+    +tx(100,p,'P = AR = MR','dg-dl','end',0,-6)+end(MC,'MC','dg-sl')+tx(97,acf(97),'AC','dg-l4','end',0,16);
+   const lr=Math.abs(p-amin)<1.5?'This is the long-run equilibrium: price equals minimum AC, so firms are productively and allocatively efficient.':p>amin?'Supernormal profit attracts new firms in the long run, so industry supply shifts right and price falls until P = minimum AC ('+r0(amin)+').':'Losses make firms leave in the long run, so industry supply shifts left and price rises until P = minimum AC ('+r0(amin)+').';
+   return[o,`The firm produces where MC = MR: ${r0(q)} units. AC is ${r0(ac)}, so it makes ${Math.abs(pr)<15?'normal profit':pr>0?`supernormal profit of ${r0(pr)}`:`a loss of ${r0(-pr)}`}. ${lr}`]}},
+ lab:{n:'Labour market',t:'The labour market',
+  c:[{k:'ty',l:'Market',o:[['comp','Competitive market'],['mono','Monopsony employer']],d:'comp'},{k:'w',l:'National minimum wage',min:30,max:75,step:1,d:30,fm:v=>v<=30?'none':v}],
+  tip:'Label the axes Wage rate and Quantity of labour. In monopsony, employment is where MCL = MRP but the wage is read from ACL.',
+  draw(v){const W=+v.w;let o=ax('Wage rate','Quantity of labour');
+   if(v.ty==='comp'){const on=W>50,qd=(90-W)/.8,qs=(W-10)/.8;
+    o+=curve(dP,'dg-d')+curve(sP,'dg-s')+end(dP,'D = MRP','dg-dl')+end(sP,'S','dg-sl');
+    if(on)o+=ln(0,W,100,W,'dg-pc')+tx(100,W,'Minimum wage','','end',0,-6)+ln(qd,W-5,qs,W-5,'dg-gap')+tx((qd+qs)/2,W-5,'Unemployment','','middle',0,16)+dot(qd,W);else o+=dsh(50,50,'W','L')+dot(50,50);
+    return[o,on?`A minimum wage of ${W} is above the market wage of 50. Firms employ ${r0(qd)} workers but ${r0(qs)} want to work, so ${r0(qs-qd)} are unemployed.`:'The market clears at wage 50 and employment 50. Move the slider above 50 to see a minimum wage take effect.']}
+   const mcl=q=>10+1.6*q,qm=80/2.4,wm=sP(qm),on=W>wm,L=on?(W<=50?(W-10)/.8:(90-W)/.8):qm;
+   o+=curve(dP,'dg-d')+curve(sP,'dg-s')+curve(mcl,'dg-c3')+end(dP,'MRP = D','dg-dl')+end(sP,'ACL = S','dg-sl')+end(mcl,'MCL','dg-l3');
+   if(on)o+=ln(0,W,100,W,'dg-pc')+tx(100,W,'Minimum wage','','end',0,-6)+dsh(L,W,'','L')+dot(L,W);
+   else o+=dsh(qm,wm,'Wm','Lm')+`<path d="M${f(X(qm))} ${f(Y(wm))} V${f(Y(dP(qm)))}" class="dg-dash"/>`+dot(qm,dP(qm))+dot(qm,wm)+dot(50,50);
+   return[o,on?`With a minimum wage of ${W}, the monopsonist can no longer push wages down, so employment ${L>qm+.5?'rises':'falls'} from ${r0(qm)} to ${r0(L)}. ${W<=50?'A minimum wage up to the competitive level (50) raises both pay and jobs.':'Set above 50, it starts to cut jobs again.'}`:`The monopsonist hires ${r0(qm)} workers where MCL = MRP, and pays only ${r0(wm)} (read from ACL). A competitive market would pay 50 and hire 50. Raise the minimum wage to see what happens.`]}},
+ tar:{n:'Tariffs',t:'A tariff on imports',
+  c:[{k:'t',l:'Tariff per unit',min:0,max:22,step:1,d:12,fm:v=>v||'none'}],
+  tip:'Draw world supply as a horizontal line at the world price. Label imports before and after, the tariff revenue box and the two deadweight triangles.',
+  draw(v){const t=+v.t,pw=25,pt=pw+t,s1=(pw-10)/.8,d1=(90-pw)/.8,s2=(pt-10)/.8,d2=(90-pt)/.8;
+   let o=ax('Price','Quantity')+(t?poly([[s2,pw],[d2,pw],[d2,pt],[s2,pt]],'dg-ab')+poly([[s1,pw],[s2,pt],[s2,pw]],'dg-aw')+poly([[d2,pw],[d2,pt],[d1,pw]],'dg-aw'):'')
+    +curve(dP,'dg-d')+curve(sP,'dg-s')+ln(0,pw,100,pw,'dg-pc')+tx(0,pw,'Pw','','end',-6,4)+tx(4,pw,'World supply','','start',0,-5)+end(dP,'Domestic D','dg-dl')+end(sP,'Domestic S','dg-sl')
+    +(t?ln(0,pt,100,pt,'dg-pc')+tx(0,pt,'Pw+t','','end',-6,4)+tx(4,pt,'With tariff','','start',0,-5)+`<path d="M${f(X(s2))} ${f(Y(pt))} V262 M${f(X(d2))} ${f(Y(pt))} V262" class="dg-dash"/>`:'')+`<path d="M${f(X(s1))} ${f(Y(pw))} V262 M${f(X(d1))} ${f(Y(pw))} V262" class="dg-dash"/>`;
+   return[o,t?`The tariff raises the price from ${pw} to ${pt}. Imports fall from ${r0(d1-s1)} to ${r0(d2-s2)}, domestic producers supply ${r0(s2)} instead of ${r0(s1)}, and the government collects ${r0(t*(d2-s2))} in tariff revenue (blue). The red triangles are the deadweight loss.`:`With free trade the price is the world price (${pw}). Domestic firms supply ${r0(s1)}, consumers buy ${r0(d1)}, so ${r0(d1-s1)} are imported.`]}},
+ as:{n:'Keynesian and classical AS',t:'Long-run aggregate supply',
+  c:[{k:'ty',l:'Model',o:[['key','Keynesian AS'],['cla','Classical (vertical) LRAS']],d:'key'},{k:'ds',l:'AD shift',min:-40,max:30,step:2,d:0,fm:v=>v>0?'right':v<0?'left':'none'},{k:'ls',l:'LRAS shift',min:-10,max:14,step:2,d:0,fm:v=>v>0?'right':v<0?'left':'none'}],
+  tip:'Keynesian: flat, then curving, then vertical at full employment (Yfe). Classical: LRAS is vertical at full capacity, so AD only changes the price level in the long run.',
+  draw(v){const ds=+v.ds,ls=+v.ls,ad=a=>q=>110+a-q;let o=ax('Price level','Real GDP');
+   if(v.ty==='key'){const as=qf=>q=>q<=qf-40?30:q<qf?30+12*(q-(qf-40))/(qf-q):1e9,qf=80+ls,A=as(qf),eq=(a,g)=>{let lo=0,hi=qf-1e-6;for(let i=0;i<60;i++){const m=(lo+hi)/2;(ad(a)(m)-g(m)>0)?lo=m:hi=m}return lo};
+    const q0=eq(0,as(80)),q1=eq(ds,A),p1=ad(ds)(q1);
+    o+=(ds||ls?curve(ad(0),'dg-old')+dot(q0,ad(0)(q0)):'')+(ls?curve(as(80),'dg-old',0,79.9,.1):'')+curve(ad(ds),'dg-d')+curve(A,'dg-s',0,qf-.05,.1)+`<path d="M${f(X(qf))} ${f(Y(100))} V262" class="dg-dash"/>`+tx(qf,0,'Yfe','','middle',0,14)
+     +dsh(q1,p1,'P','')+dot(q1,p1)+end(ad(ds),ds?'AD₂':'AD','dg-dl')+tx(qf,96,'AS','dg-sl','end',-6,0);
+    const zone=q1<=qf-40+.5?'There is plenty of spare capacity, so higher AD raises output without raising the price level.':q1<qf-6?'The economy is nearing capacity, so higher AD raises both output and the price level.':'The economy is close to full employment, so higher AD mostly causes inflation.';
+    return[o,`Real GDP is ${r0(q1)} and the price level is ${r0(p1)}. ${zone}${ls?' Supply-side improvements shift the vertical section (Yfe) '+(ls>0?'right':'left')+'.':''}`]}
+   const qf=60+ls,p1=ad(ds)(qf),p0=50;
+   o+=(ds?curve(ad(0),'dg-old'):'')+(ls?ln(60,0,60,100,'dg-old'):'')+(ds||ls?dot(60,p0):'')+curve(ad(ds),'dg-d')+ln(qf,0,qf,100,'dg-s')+tx(qf,96,'LRAS','dg-sl','start',6,0)+dsh(qf,p1,'P','Y')+dot(qf,p1)+end(ad(ds),ds?'AD₂':'AD','dg-dl');
+   return[o,`Long-run output is fixed by the economy’s capacity at ${r0(qf)}, so ${ds?`the AD shift only moves the price level from ${p0} to ${r0(p1)}. In the short run output can change, but wages and costs adjust and the economy returns to LRAS.`:ls?`the LRAS shift raises potential output and the price level changes from ${p0} to ${r0(p1)}.`:'only supply-side policies that shift LRAS can raise output in the long run.'}`]}},
+ phil:{n:'Phillips curve',t:'The Phillips curve',
+  c:[{k:'u',l:'Unemployment rate',min:2,max:10,step:.5,d:5,fm:v=>(+v).toFixed(1)+'%'},{k:'pe',l:'Expected inflation',min:0,max:6,step:.5,d:2,fm:v=>(+v).toFixed(1)+'%'}],
+  tip:'Label axes Inflation (%) and Unemployment (%). The long-run Phillips curve is vertical at the natural rate of unemployment.',
+  draw(v){const u=+v.u,pe=+v.pe,N=5,Q=x=>x*8,Pp=i=>(i+2)*8,sr=e=>x=>e+12/x-12/N,cur=e=>{const a=[];for(let x=1.4;x<=12;x+=.1){const i=sr(e)(x);if(i>=-2&&i<=10)a.push([Q(x),Pp(i)])}return a},i=sr(pe)(u);
+   let o=ax('Inflation (%)','Unemployment (%)')+[0,5,10].map(n=>tx(0,Pp(n),n,'','end',-6,4)).join('')+[5].map(n=>tx(Q(n),0,n,'','middle',0,14)).join('')+`<path d="M40 ${f(Y(Pp(0)))} H340" class="dg-dash"/>`
+    +(pe!==2?path(cur(2),'dg-old'):'')+path(cur(pe),'dg-d')+ln(Q(N),0,Q(N),100,'dg-s')+tx(Q(N),97,'LRPC','dg-sl','start',6,0)+tx(Q(11.5),Pp(sr(pe)(11.5)),pe!==2?'SRPC₂':'SRPC','dg-dl','end',0,-8);
+   if(i>=-2&&i<=10)o+=`<path d="M40 ${f(Y(Pp(i)))} H${f(X(Q(u)))} V262" class="dg-dash"/>`+dot(Q(u),Pp(i));
+   const s=u<N?`Unemployment of ${u}% is below the natural rate (${N}%), so inflation (${f(i)}%) runs above the expected ${pe}%. Workers raise their expectations, the SRPC shifts up, and in the long run unemployment returns to ${N}% at higher inflation.`:u>N?`Unemployment of ${u}% is above the natural rate (${N}%), so inflation (${f(i)}%) is below the expected ${pe}%. Expectations fall, the SRPC shifts down, and unemployment returns to ${N}% at lower inflation.`:`At the natural rate (${N}%) inflation equals what people expect (${pe}%), so there is no pressure for it to change.`;
+   return[o,s+' There is no long-run trade-off: the LRPC is vertical.']}},
+ lor:{n:'Lorenz curve',t:'Lorenz curve and Gini coefficient',
+  c:[{k:'a',l:'Inequality',min:1,max:4,step:.1,d:2,fm:v=>v<1.05?'none':v<1.8?'low':v<2.8?'medium':'high'}],
+  tip:'Draw the 45° line of equality. Gini = area A ÷ (area A + area B), where A is between the line and the Lorenz curve.',
+  draw(v){const a=+v.a,g=(a-1)/(a+1),L=[];for(let x=0;x<=100;x+=2)L.push([x,100*Math.pow(x/100,a)]);
+   const o=ax('Cumulative % of income','Cumulative % of households')+poly([...L,[100,100]].concat([[0,0]]),'dg-ab')+poly([[0,0],[100,0],[100,100],...L.slice().reverse()],'dg-ag')+ln(0,0,100,100,'dg-s')+path(L,'dg-d')
+    +tx(30,40,'Line of equality','dg-sl','end',-4,-6)+tx(70,100*Math.pow(.7,a),'Lorenz curve','dg-dl','start',8,10)+(a>1.1?tx(55,(55+100*Math.pow(.55,a))/2,'A','','middle',0,4):'')+tx(85,12,'B','','middle',0,0);
+   const b=L[25][1];
+   return[o,`The bottom 50% of households receive ${r0(b)}% of income. Gini coefficient ≈ ${g.toFixed(2)} (0 = perfect equality, 1 = one household has everything). ${a<1.05?'The Lorenz curve sits on the line of equality.':'The further the curve bows from the line, the more unequal the distribution. Progressive taxes and benefits pull it back towards the line.'}`]}}
+ }})();
+function dgChips(D){return`<div class="sk-tabs dg-tabs" role="group" aria-label="Choose a diagram"><button class="chip" data-dm="m" aria-pressed="${D.m==='m'}">Supply and demand</button><button class="chip" data-dm="a" aria-pressed="${D.m==='a'}">AD and AS</button>${Object.entries(DG2).map(([m,x])=>`<button class="chip" data-dm="${m}" aria-pressed="${D.m===m}">${x.n}</button>`).join('')}</div>`}
+function dg2Tab(k,pane,D){const G=DG2[D.m],V=(D.v||(D.v={}))[D.m]||(D.v[D.m]={});G.c.forEach(c=>{if(V[c.k]==null)V[c.k]=c.d});
+ const chart=()=>{const[b,info]=G.draw(V);return`<svg viewBox="0 0 360 290" class="dg" role="img" aria-label="${esc(G.t)}. ${esc(info)}">${b}</svg><p class="dg-info" role="status">${esc(info)}</p>`};
+ pane.innerHTML=`${dgChips(D)}<div class="sk-g"><div class="panel"><h3>${esc(G.t)}</h3><div id="dg-chart">${chart()}</div></div>
+ <div class="panel"><h3>Change the diagram</h3>${G.c.map(c=>c.o?`<label class="fl">${esc(c.l)}<select data-k="${c.k}">${c.o.map(([a,b])=>`<option value="${a}" ${V[c.k]===a?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`
+  :`<label class="fl"><span>${esc(c.l)}: <b id="d2-${c.k}">${esc(String(c.fm(V[c.k])))}</b></span><input type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${V[c.k]}" data-k="${c.k}"></label>`).join('')}
+ <div class="btns"><button id="dg-reset">Reset</button></div><h4>Exam tip</h4><p class="small">${esc(G.tip)}</p></div></div>`;
+ const re=()=>diagramTab(k,pane);
+ pane.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{Object.assign(D,{m:b.dataset.dm,ds:0,ss:0,sc:'free',task:null,res:''});re()});
+ pane.querySelectorAll('select[data-k]').forEach(s=>s.onchange=()=>{V[s.dataset.k]=s.value;re()});
+ pane.querySelectorAll('input[data-k]').forEach(s=>s.oninput=()=>{const c=G.c.find(x=>x.k===s.dataset.k);V[c.k]=+s.value;document.getElementById('d2-'+c.k).textContent=c.fm(V[c.k]);document.getElementById('dg-chart').innerHTML=chart()});
+ document.getElementById('dg-reset').onclick=()=>{D.v[D.m]={};re()}}
 
 function math(el){if(window.renderMathInElement){try{renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],macros:{'\\frac':'\\dfrac'},throwOnError:false})}catch(e){}}}
 
@@ -6160,6 +6645,7 @@ function route(){
  const h=(location.hash||'#home').slice(1);
  if(st.ws&&h!==st.view)closeWS();
  applySubj();app.onclick=app.onchange=null;
+ if(h.startsWith('share/')){renderNav('home');sharePage(h.slice(6));st.view=h;return}
  if(h==='settings'){renderNav('settings');settings();st.view=h;return}
  if(h==='study'){renderNav('study');studyPage();st.view=h;return}
  const pg={plan:planPage,weak:weakPage,search:searchPage,progress:progressPage,battle:battlePage}[h];if(pg){renderNav(h);pg();st.view=h;return}
