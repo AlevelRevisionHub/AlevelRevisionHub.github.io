@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Revision Hub">
-<script>try{var t=localStorage.getItem('revhub_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('revhub_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var a=JSON.parse(localStorage.getItem('revhub_a11y')||'{}'),r=document.documentElement;if(a.hc)r.classList.add('hc');if(a.df){r.classList.add('df');var l=document.createElement('link');l.id='lexend';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap';document.head.appendChild(l)}}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Revision Hub">
 <meta property="og:title" content="A-level Revision Hub">
@@ -577,7 +577,148 @@ button.linkish:hover,button.linkish:active{transform:none}
 @media(max-width:900px){.reader{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:none;overflow:visible;padding:0}.toc-list{flex-direction:row;overflow-x:auto;padding:2px 2px 8px}.tc{flex:none;width:210px}}
 @media(max-width:600px){.brand span{display:none}nav.top a.tab{padding:8px 10px}.cover .vol{display:none}.cpct{padding-right:0}body{font-size:16px}.pt{gap:8px;padding:4px 12px}.rag button{width:38px}.topic-h{flex-direction:column;gap:8px}.cap{font-size:12px;margin-top:30px}.cap .cl,.cap .cq,.cover .board{display:none}.cover h3{font-size:calc(var(--bw)*.15)}.stat{font-size:26px}}
 @media(prefers-reduced-motion:reduce){button,.btn{transition:none}}
+/* ---------- reading options: high contrast and easy-read font ---------- */
+:root.hc{--bg:light-dark(#fff,#000);--card:light-dark(#fff,#0d0d0d);--line:light-dark(#1a1a1a,#e8e8e8);--ink:light-dark(#000,#fff);--mute:light-dark(#262626,#e2e2e2);--acc:light-dark(#9a3b00,#ffb072)}
+:root.hc .panel,:root.hc button,:root.hc .btn{border-width:2px}
+:root.hc a{text-decoration-thickness:2px}
+:root.hc .seg [aria-checked=true],:root.hc .btn-p,:root.hc .gear[aria-current],:root.hc .gear.fr.on{color:light-dark(#fff,#000)!important}
+:root.df body,:root.df button,:root.df .btn,:root.df input,:root.df select,:root.df textarea,:root.df h1,:root.df h2,:root.df h3,:root.df .lede{font-family:Lexend,Verdana,sans-serif!important}
+:root.df body{letter-spacing:.02em;word-spacing:.08em;line-height:1.75}
+:root.df h1,:root.df h2{letter-spacing:0;line-height:1.15}
+.ttog svg{width:22px;height:22px}
+.opt-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-top:1.5px solid var(--line)}
+.opt-row:first-of-type{border-top:0}
+.opt-row b{display:block}.opt-row small{color:var(--mute);font-size:14px}
+.sw{position:relative;width:52px;min-width:52px;min-height:30px;height:30px;padding:0;border-radius:99px;box-shadow:none;background:var(--line)}
+.sw::after{content:'';position:absolute;left:4px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--card);transition:left .15s}
+.sw[aria-checked=true]{background:var(--acc);border-color:var(--acc)}.sw[aria-checked=true]::after{left:26px}
+.sw:hover,.sw:active{transform:none;box-shadow:none}
+
+/* ---------- shelf: mastered seal, cover finishes, decorations, arranging ---------- */
+.bk{--b:var(--b0)}
+.seal{position:absolute;right:7%;bottom:21%;width:30%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;transform:rotate(-14deg);z-index:3;
+ background:radial-gradient(circle at 35% 30%,#d9534a,#8f1f1a 70%);box-shadow:0 2px 4px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.18),inset 0 0 0 calc(var(--bw)*.02) #8f1f1a;
+ font:900 calc(var(--bw)*.045)/1 Nunito,sans-serif;color:#fde8d8;letter-spacing:.04em;text-align:center;text-transform:uppercase}
+.seal::before{content:'★';display:block;font-size:calc(var(--bw)*.07);margin-bottom:1px}
+.minibook .seal{display:none}
+.fin-midnight .bk{--b:color-mix(in srgb,var(--b0) 38%,#0f1530)}
+.fin-leather .bk{--b:color-mix(in srgb,var(--b0) 45%,#5a3519)}
+.fin-leather .cover{background-image:radial-gradient(rgba(0,0,0,.18) 1px,transparent 1.6px),radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.8px)!important;background-size:5px 5px,7px 7px!important;background-color:var(--b)!important}
+.fin-pastel .bk{--b:color-mix(in srgb,var(--b0) 72%,#fff)}
+.fin-pastel .cover h3{text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.fin-gilded .bk{--gd:#f6d77a}
+.fin-gilded .cover{box-shadow:inset 0 0 0 calc(var(--bw)*.025) #e9c46a,inset 0 0 0 calc(var(--bw)*.035) rgba(0,0,0,.25)}
+.books.has-deco{--bw:clamp(50px,12.8vw,160px);gap:clamp(6px,2vw,32px)}
+.deco{width:calc(var(--bw)*.4);height:calc(var(--bw)*1.5);flex:none;display:flex;align-items:flex-end;justify-content:center;font-size:calc(var(--bw)*.36);line-height:1;pointer-events:none;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35));position:relative;z-index:1}
+.deco-e{visibility:hidden}
+.shelf-tools{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.books.arr .book{cursor:grab;animation:wob 1.6s ease-in-out infinite}
+.books.arr .bcol:nth-child(2n) .book{animation-delay:-.8s}
+@keyframes wob{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+.books.arr .book:hover .cover{transform:none}
+.books.arr .bcol.drag{opacity:.4}
+.books.arr .bcol.over .book{outline:3px dashed var(--acc);outline-offset:6px}
+.arr-b{display:flex;gap:6px;justify-content:center;margin-top:30px}
+.arr-b button{min-height:34px;min-width:34px;padding:0 8px;font-size:14px}
+.books.arr .cap{display:none}
+.cust{margin-top:18px}
+.cust h4{margin:16px 0 8px}
+.fin-l,.deco-l2{display:flex;flex-wrap:wrap;gap:8px}
+.fin-l button,.deco-l2 button{flex-direction:column;align-items:flex-start;gap:0;padding:8px 14px;min-height:54px;text-align:left}
+.fin-l button small,.deco-l2 button small{font-weight:600;font-size:12px;color:var(--mute)}
+.fin-l button[aria-pressed=true],.deco-l2 button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.fin-l button:disabled,.deco-l2 button:disabled{opacity:.55}
+.sw-swatch{display:inline-block;width:42px;height:12px;border-radius:4px;margin-bottom:4px;background:linear-gradient(90deg,var(--s1) 0 33%,var(--s2) 33% 66%,var(--s3) 66%)}
+.rw-next{font-size:14px;color:var(--mute);margin:10px 0 0}
+
+/* ---------- mistake log ---------- */
+.ml-stats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.ml-stats .stat{flex:1;min-width:110px}
+.ml-l{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ml-l li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px}
+.ml-l li.due{border-color:color-mix(in srgb,var(--r) 70%,var(--line))}
+.ml-q{font-weight:600;line-height:1.45}
+.ml-m{grid-column:1;font-size:13px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ml-dots{display:inline-flex;gap:3px}.ml-dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--g)}.ml-dots i.on{background:var(--g)}
+.ml-x{grid-row:1/3;grid-column:2}
+.ml-tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--r) 18%,transparent);color:var(--ink)}
+.ml-tag.w{background:color-mix(in srgb,var(--a) 20%,transparent)}
+
+/* ---------- revision groups ---------- */
+.gp-l{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.gp-l li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;flex-wrap:wrap}
+.gp-l .gp-n{flex:1;min-width:150px}
+.gp-l .gp-n b{display:block}.gp-l small{color:var(--mute);font-size:13px}
+.gp-lock{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;border:1.5px solid var(--line);white-space:nowrap}
+.gp-code{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;width:100%}
+.gp-code .fl{flex:1;margin:0}
+.gp-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.gp-key{font:800 20px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;padding:8px 12px;border-radius:10px;border:1.5px dashed var(--acc)}
+.gm-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.gm{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px;position:relative}
+.gm.me{border-color:var(--acc)}
+.gm-top{display:flex;align-items:center;gap:10px}
+.gm-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--sc,var(--mute));flex:none;position:relative}
+.gm-av::after{content:'';position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;border:2px solid var(--card);background:#9a9a9a}
+.gm.rev .gm-av::after{background:#3fbf6a}.gm.brk .gm-av::after{background:#e8b13a}
+.gm-who{flex:1;line-height:1.25}.gm-who small{display:block;color:var(--mute);font-size:13px}
+.gm-st{font-size:14px;font-weight:700}
+.gm.rev .gm-st{color:color-mix(in srgb,#3fbf6a 75%,var(--ink))}.gm.brk .gm-st{color:color-mix(in srgb,#e8b13a 70%,var(--ink))}
+.gm-big{font:800 28px/1.1 ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.gm-sub{font-size:13px;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap}
+.gm-sub b{color:var(--ink);font-variant-numeric:tabular-nums}
+.gm-k{position:absolute;top:8px;right:8px}
+.glb li{grid-template-columns:30px 1fr auto}
+.glb .lb-t{font-variant-numeric:tabular-nums}
+.glb .medal{font-size:20px;text-align:center}
+.dg-gh{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin:12px 0 6px}.dg-gh:first-child{margin-top:0}
+.gp-empty{padding:16px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mute);text-align:center}
+
+/* shop + planks */
+.books{--pk:linear-gradient(#b27c4a 0 5px,#8a5a33 5px 100%)}
+.books::before{background:var(--pk);box-shadow:var(--pks,0 14px 22px -8px rgba(0,0,0,.55))}
+.pl-pine{--pk:linear-gradient(#ecd0a2 0 5px,#c99d63 5px 100%)}
+.pl-walnut{--pk:linear-gradient(#7d4d2c 0 5px,#4b2a16 5px 100%)}
+.pl-marble{--pk:repeating-linear-gradient(115deg,transparent 0 22px,rgba(110,100,92,.28) 22px 23px,transparent 23px 37px),linear-gradient(#fbf9f5 0 5px,#d8d2c8 5px 100%)}
+.pl-neon{--pk:linear-gradient(#ff6fd8 0 3px,#22123c 3px calc(100% - 3px),#3ad1ff calc(100% - 3px));--pks:0 0 14px rgba(255,95,210,.7),0 6px 26px rgba(58,209,255,.45)}
+.pl-gold{--pk:linear-gradient(#fff3b8 0 4px,#e5b941 4px 55%,#b4842a 100%);--pks:0 0 12px rgba(245,190,60,.5),0 14px 22px -8px rgba(0,0,0,.55)}
+.pl-star{--pk:radial-gradient(circle at 12% 50%,#fff 0 1px,transparent 2px),radial-gradient(circle at 47% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 78% 65%,#fff 0 1px,transparent 2px),linear-gradient(90deg,#ff4fa3,#7b5cff,#2ec5ff,#7b5cff,#ff4fa3);--pks:0 0 18px rgba(123,92,255,.65)}
+.books.pl-star::before,.pk-sw.pl-star{background-size:100% 100%,100% 100%,100% 100%,300% 100%;animation:pkmove 8s linear infinite}
+@keyframes pkmove{to{background-position:0 0,0 0,0 0,300% 0}}
+.pk-sw{display:block;width:112px;height:18px;border-radius:4px;background:var(--pk);box-shadow:var(--pks,0 8px 12px -6px rgba(0,0,0,.5))}
+.r-common{--rc:#8d949b}.r-uncommon{--rc:#3fae5a}.r-rare{--rc:#3b82f6}.r-epic{--rc:#a855f7}.r-legendary{--rc:#f59e0b}.r-mythic{--rc:#ff4f8b}
+.deco.r-legendary{filter:drop-shadow(0 0 6px rgba(245,158,11,.75))}
+.deco.r-mythic{filter:drop-shadow(0 0 7px #ff4fa3) drop-shadow(0 0 14px rgba(255,70,70,.55));animation:mfloat 3.2s ease-in-out infinite}
+@keyframes mfloat{50%{transform:translateY(-7px)}}
+.shop-h{margin:28px 0 12px}
+.shop-top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.coin-big{font-size:34px;font-weight:800;line-height:1.1}
+.shop-cdw{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.shop-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.shop-c{position:relative;background:var(--card);border:2px solid var(--rc);border-radius:16px;padding:14px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 4px 0 color-mix(in srgb,var(--rc) 45%,transparent)}
+.shop-c .rtag,.rar-l span{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:color-mix(in srgb,var(--rc) 78%,var(--ink))}
+.shop-ic{font-size:46px;line-height:1;height:62px;display:flex;align-items:center;justify-content:center}
+.shop-c .nm{font-weight:800;line-height:1.25}
+.shop-c .ty{font-size:12px;color:var(--mute)}
+.shop-c button{margin-top:auto;width:100%}
+.shop-c .nm+.ty{margin-bottom:8px}
+.shop-c button[aria-disabled=true]{opacity:.6}
+.shop-c.r-mythic{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#ff4fa3,#ff3b3b,#ffb347,#ff4fa3) border-box;animation:mglow 2.6s ease-in-out infinite}
+.shop-c.r-mythic .rtag{background:linear-gradient(90deg,#ff4fa3,#ff3b3b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shop-c.r-mythic .shop-ic span{animation:mfloat 3.2s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,79,163,.7))}
+.shop-c.r-legendary .shop-ic span{filter:drop-shadow(0 0 6px rgba(245,158,11,.6))}
+@keyframes mglow{50%{box-shadow:0 0 22px rgba(255,79,139,.55)}}
+.earn-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.earn-l div{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45}
+.rar-l{display:flex;flex-wrap:wrap;gap:8px}
+.rar-l span{border:1.5px solid var(--rc);border-radius:99px;padding:3px 10px}
+.pl-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
+.pl-row b{min-width:62px}
+.pl-row label{display:flex;gap:6px;align-items:center;font-size:14px}
+.pl-row select{min-height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px;font:inherit;font-size:14px;max-width:210px}
+@media (prefers-reduced-motion:reduce){.deco.r-mythic,.shop-c.r-mythic,.shop-c.r-mythic .shop-ic span,.books.pl-star::before,.pk-sw.pl-star{animation:none}}
 </style>
+
 <!-- ===== Firebase settings: replace this block with the config from your Firebase project (see SETUP.md) ===== -->
 <script>
 window.FIREBASE_CONFIG = {
@@ -4525,7 +4666,7 @@ function quiz(k,pane){
  const wire=()=>{const s=document.getElementById('qtopic');s.onchange=()=>{st.qzt={k,t:s.value};qStart(k,s.value);quiz(k,pane)}};
  if(!Z.list.length){pane.innerHTML=bar+`<div class="quiz empty"><h2>Nothing to redo</h2><p class="mute">You’ve cleared every question you got wrong. Pick a topic above.</p></div>`;wire();pane.onclick=null;return}
  if(Z.i>=Z.list.length){const n=Z.list.length,pct=Math.round(100*Z.score/n),left=qWeak(k).length;
-  if(!Z.saved){Z.saved=true;if(Z.tp!=='__weak'&&Z.tp!=='__due'){S.qt=S.qt||{};if(Z.tp){const key=k+'|'+Z.tp;S.qt[key]=Math.max(pct,S.qt[key]||0)}S.quiz[k]={best:Math.max(qBest(k)||0,pct),last:pct,pct:true}}save()}
+  if(!Z.saved){Z.saved=true;if(Z.tp!=='__weak'&&Z.tp!=='__due'){S.qt=S.qt||{};if(Z.tp){const key=k+'|'+Z.tp;S.qt[key]=Math.max(pct,S.qt[key]||0)}S.quiz[k]={best:Math.max(qBest(k)||0,pct),last:pct,pct:true}}coinEarn(2*n+Z.score+(Z.score===n&&n>=5?10:0),Z.score===n&&n>=5?'full marks':'finishing the quiz');save()}
   pane.innerHTML=bar+`<div class="quiz empty"><h2>${Z.score} / ${n}</h2><p class="mute">${pct===100?'Full marks.':pct>=60?'Solid. Go back over the ones you missed.':(Z.tp&&Z.tp!=='__weak'?'Worth revisiting this topic. Read the notes, then try again.':'Worth revisiting these topics. Read the notes, then try again.')}${left?` You have ${left} question${left>1?'s':''} saved to redo.`:''}</p><div class="btns"><button class="btn-p" id="again">New quiz</button>${left?'<button id="redo">Redo wrong answers</button>':''}</div></div>`;
   wire();pane.onclick=e=>{if(e.target.closest('#again')){qStart(k,Z.tp==='__weak'||Z.tp==='__due'?'':Z.tp);quiz(k,pane)}if(e.target.closest('#redo')){st.qzt={k,t:'__weak'};qStart(k,'__weak');quiz(k,pane)}};return}
  const qi=Z.list[Z.i],q=qs[qi],ord=Z.ord[Z.i],a=Z.ans;
@@ -4534,7 +4675,7 @@ function quiz(k,pane){
  ${a!==null?`<div class="expl"><b>${a===q[2]?'Correct.':'Not quite.'}</b> ${esc(q[3])}</div><div class="btns" style="justify-content:flex-end"><button class="btn-p" id="next">${Z.i+1<Z.list.length?'Next question':'See score'}</button></div>`:''}</div>`;
  math(pane);wire();
  pane.onclick=e=>{const b=e.target.closest('button[data-o]');
-  if(b&&Z.ans===null){Z.ans=+b.dataset.o;S.qw=S.qw||{};const w=S.qw[k]||(S.qw[k]={});if(Z.ans===q[2]){Z.score++;if(w[qi]){w[qi]--;if(!w[qi])delete w[qi]}}else w[qi]=(w[qi]||0)+1;qsrMark(k,qi,Z.ans===q[2]);act('q');if(Z.ans===q[2])act('qc');save();quiz(k,pane);return}
+  if(b&&Z.ans===null){Z.ans=+b.dataset.o;S.qw=S.qw||{};const w=S.qw[k]||(S.qw[k]={});if(Z.ans===q[2]){Z.score++;if(w[qi]){w[qi]--;if(!w[qi])delete w[qi]}}else w[qi]=(w[qi]||0)+1;qsrMark(k,qi,Z.ans===q[2]);mlMark(k,qi,Z.ans===q[2]);mlInit();act('q');if(Z.ans===q[2])act('qc');save();quiz(k,pane);return}
   if(e.target.closest('#next')){Z.i++;Z.ans=null;quiz(k,pane)}};
 }
 
@@ -5016,7 +5157,7 @@ function battlePlay(from,id){const p=FR.prof[from],b=p&&(p.bt||[]).find(x=>x.id=
  st.bt={id,from,who:p.username,k:b.k,qs:b.qs.filter(i=>SUBJ[b.k]&&SUBJ[b.k].quiz[i]),their:b.score,i:0,score:0,ans:null,send:false};location.hash='battle'}
 function battlePage(){setTone(null);const B=st.bt;if(!B||!SUBJ[B.k]){location.hash='study';return}const qs=SUBJ[B.k].quiz;setTone(SUBJ[B.k].col);
  const head=`<section class="band hero"><div class="wrap"><p class="hand">Quiz battle · ${SUBJ[B.k].name}</p><h1>${B.link?(B.send?'Set a <em>challenge.</em>':`You vs <em>${esc(B.who)}</em>`):B.send?`You vs <em>@${esc(B.toName)}</em>`:`You vs <em>@${esc(B.who)}</em>`}</h1></div></section>`;
- if(B.i>=B.qs.length){if(B.link){if(!B.saved){B.saved=true;act('q',B.qs.length);act('qc',B.score);save()}return linkEnd(B,head)}if(!B.saved){B.saved=true;if(B.send){S.bts=[...(S.bts||[]),{id:B.id,to:B.to,toName:B.toName,k:B.k,qs:B.qs,score:B.score,at:Date.now()}].slice(-10)}else{S.btr=S.btr||{};S.btr[B.id]=B.score;const ks=Object.keys(S.btr);if(ks.length>30)delete S.btr[ks[0]]}save();pubProfile()}
+ if(B.i>=B.qs.length){if(B.link){if(!B.saved){B.saved=true;coinEarn(3*B.qs.length+B.score,'the battle');act('q',B.qs.length);act('qc',B.score);save()}return linkEnd(B,head)}if(!B.saved){B.saved=true;coinEarn(3*B.qs.length+B.score,'the battle');if(B.send){S.bts=[...(S.bts||[]),{id:B.id,to:B.to,toName:B.toName,k:B.k,qs:B.qs,score:B.score,at:Date.now()}].slice(-10)}else{S.btr=S.btr||{};S.btr[B.id]=B.score;const ks=Object.keys(S.btr);if(ks.length>30)delete S.btr[ks[0]]}save();pubProfile()}
   const res=B.send?`They’ll see your challenge next time they open the timer page. You’ll see the result here once they’ve played.`:B.score>B.their?`You beat @${esc(B.who)} (${B.their}/10). 🏆`:B.score<B.their?`@${esc(B.who)} wins this one with ${B.their}/10.`:`It’s a draw at ${B.score} each.`;
   app.innerHTML=head+`<section class="band" style="padding-top:0"><div class="wrap"><div class="quiz empty"><h2>${B.score} / ${B.qs.length}</h2><p class="mute">${res}</p><div class="btns"><a class="btn btn-p" href="#study">Back to friends</a></div></div></div></section>`;return}
  const q=qs[B.qs[B.i]],ord=B.ord||(B.ord=shuffle(q[1].map((o,j)=>j))),a=B.ans;
@@ -5102,7 +5243,7 @@ psychology:'<path d="M52 92 V70 C30 70 20 56 22 40 C24 20 40 8 58 8 C78 8 92 22 
 biology:'<path d="M34 6 C34 30 70 40 70 64 S34 98 34 98"/><path d="M70 6 C70 30 34 40 34 64 S70 98 70 98" opacity=".55"/><path d="M40 20 H64 M46 34 H58 M46 50 H58 M40 64 H64 M46 78 H58" opacity=".7"/>'};
 function book(k,small){const sj=SUBJ[k],s=stats(k),pct=Math.round(100*s.g/s.n);
  const n=KEYS.indexOf(k)+1,orn='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h7M2 2v7M5 5h4M5 5v4" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="3" r="1.3" fill="currentColor"/><circle cx="3" cy="12" r="1.3" fill="currentColor"/></svg>';
- return`<div class="bk" style="--b:var(${sj.col})"><div class="bk-pg" aria-hidden="true"><i></i>${small||typeof scribHTML!=='function'?'':scribHTML(k)}</div><div class="cover"><span class="hinge" aria-hidden="true"><b class="rb"></b><b class="rb"></b></span><span class="frame" aria-hidden="true">${[1,2,3,4].map(i=>`<b class="o o${i}">${orn}</b>`).join('')}</span><span class="cn ct" aria-hidden="true"></span><span class="cn cb" aria-hidden="true"></span><span class="shine" aria-hidden="true"></span><h3>${sj.name}</h3><span class="board">${sj.board}</span><span class="med"><svg class="motif" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">${MOTIF[k]}</svg></span>${small?'':`<div class="cprog"><i style="width:100%;background:linear-gradient(90deg,${grad(s.g,s.a,s.r,s.n)})"></i></div><span class="cpct">${pct}% secure</span>`}<span class="vol">Vol. ${n}</span></div>${small?'':`<span class="rib" style="--r:${['#b3262e','#d9b25a','#1f4e8c','#2f7a4f'][n%4]}" aria-hidden="true"></span>`}</div>`}
+ return`<div class="bk" style="--b0:var(${sj.col})"><div class="bk-pg" aria-hidden="true"><i></i>${small||typeof scribHTML!=='function'?'':scribHTML(k)}</div><div class="cover"><span class="hinge" aria-hidden="true"><b class="rb"></b><b class="rb"></b></span><span class="frame" aria-hidden="true">${[1,2,3,4].map(i=>`<b class="o o${i}">${orn}</b>`).join('')}</span><span class="cn ct" aria-hidden="true"></span><span class="cn cb" aria-hidden="true"></span><span class="shine" aria-hidden="true"></span><h3>${sj.name}</h3><span class="board">${sj.board}</span><span class="med"><svg class="motif" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">${MOTIF[k]}</svg></span>${small?'':`<div class="cprog"><i style="width:100%;background:linear-gradient(90deg,${grad(s.g,s.a,s.r,s.n)})"></i></div><span class="cpct">${pct}% secure</span>`}${!small&&pct>=100?'<span class="seal" aria-hidden="true">Mastered</span>':''}<span class="vol">Vol. ${n}</span></div>${small?'':`<span class="rib" style="--r:${['#b3262e','#d9b25a','#1f4e8c','#2f7a4f'][n%4]}" aria-hidden="true"></span>`}</div>`}
 const BRAND='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1.3 6-1.3 9 .5v13c-3-1.8-6-1.8-9-.5z"/><path d="M21 5.5c-3-1.3-6-1.3-9 .5v13c3-1.8 6-1.8 9-.5z"/></svg>';
 function renderNav(view){nav.innerHTML=`<a class="brand" href="#home" aria-label="Revision Hub home">${BRAND}<span>Revision Hub</span></a>`+KEYS.map(k=>`<a class="tab" href="#${k}" ${view.startsWith(k)?'aria-current="page"':''}><i style="background:var(${SUBJ[k].col})"></i>${SUBJ[k].name}</a>`).join('')+`<span class="nav-end"><a class="gear" href="#search" aria-label="Search everything (press /)" title="Search (/)" ${view==='search'?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a><a class="gear fr" id="tlink" href="#study" aria-label="Revision timer and friends" ${view==='study'?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg><span id="tpill" hidden></span><b class="fbadge" id="fbadge" hidden></b></a><a class="gear" href="#settings" aria-label="Settings and account" ${view==='settings'?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><i id="sync" data-s="${ACC.mode==='cloud'?ACC.status:'local'}"></i></a></span>`;badge();tmTick()}
 // The A-levels this student takes (S.subjects). Nothing chosen yet means every subject is shown.
@@ -5126,7 +5267,7 @@ function home(){
  <h1>Your cosy <em>revision shelf.</em></h1>
  <p class="lede">Pick a book to open it. Rate every topic, read the notes, learn the formulas, then test yourself with flashcards and quizzes.</p><div class="btns" style="margin-top:14px"><a class="btn btn-p" href="#plan">📅 Today’s plan</a><a class="btn" href="#weak">🎯 Weak spots</a><a class="btn" href="#progress">📈 Progress</a><a class="btn" href="#study">⏱ Timer &amp; friends</a><a class="btn" href="#search">🔍 Search</a></div>${streakHTML()}
  ${S.subjects&&S.subjects.length?'':`<div class="panel subj-first" id="subj-box"><h3>Which A-levels do you take?</h3><p class="mute small" style="margin-top:0">Tap the subjects you study. Only those will appear on your shelf, in your plan and in search. You can change this any time in Settings.</p>${subjPicker(true)}</div>`}
- ${(()=>{const per=Math.ceil(KEYS.length/Math.ceil(KEYS.length/5)),rows=[];for(let i=0;i<KEYS.length;i+=per)rows.push(KEYS.slice(i,i+per));return rows})().map(row=>`<div class="books">${row.map(k=>{const s=stats(k),sj=SUBJ[k];return`<div class="bcol"><a class="book" href="#${k}" aria-label="Open ${sj.name}">${book(k)}</a><div class="cap"><b>${s.due}</b> <span class="cl">cards </span>due<span class="cq"><br>${s.q?`best quiz <b>${qBest(k)}%</b>`:'quiz not taken'}</span></div></div>`}).join('')}</div>`).join('')}
+ ${(()=>{const SK=shelfKeys(),per=Math.ceil(KEYS.length/Math.ceil(KEYS.length/5)),rows=[];for(let i=0;i<KEYS.length;i+=per)rows.push(SK.slice(i,i+per));return rows})().map(row=>`<div class="books">${row.map(k=>{const s=stats(k),sj=SUBJ[k];return`<div class="bcol"><a class="book" href="#${k}" aria-label="Open ${sj.name}">${book(k)}</a><div class="cap"><b>${s.due}</b> <span class="cl">cards </span>due<span class="cq"><br>${s.q?`best quiz <b>${qBest(k)}%</b>`:'quiz not taken'}</span></div></div>`}).join('')}</div>`).join('')}
  </div></section>
  <section class="band"><div class="wrap grid3">
  <div class="panel"><h3>Today</h3><div class="big">${totalDue}</div><p class="mute" style="margin:6px 0 0">flashcards due across your books</p><div class="btns">${KEYS.map(k=>`<a class="btn" href="#${k}-cards"><span class="dot" style="background:var(${SUBJ[k].col})"></span>${SUBJ[k].name}</a>`).join('')}</div></div>
@@ -5517,7 +5658,7 @@ function grade(k,pane,r){const Q=st.queue;if(!Q||!Q.list.length)return;
  const i=Q.list.shift(),id=cid(k,i),x=S.cards[id]||{b:0};
  if(r==='0'){x.b=0;x.d=today();Q.list.push(i)}else if(r==='1'){x.d=addDays(Math.max(1,INT[x.b]))}else{x.b=Math.min(INT.length-1,x.b+1);x.d=addDays(INT[x.b])}
  S.ag=S.ag||{};if(r==='0')S.ag[id]=(S.ag[id]||0)+1;else if(r==='2'&&S.ag[id]){S.ag[id]--;if(!S.ag[id])delete S.ag[id]}
- S.cards[id]=x;act('c');save();st.flip=false;cards(k,pane)}
+ S.cards[id]=x;act('c');cardCoins(Q);save();st.flip=false;cards(k,pane)}
 
 
 /* ---------- account: sign up / log in ---------- */
@@ -7342,7 +7483,522 @@ law:[['actus reus + mens rea','R v Woollin','duty → breach → damage'],'<path
 englang:[['Chomsky: LAD','Halliday’s 7 functions','phonology / lexis'],'<path d="M10 16c0-6 6-10 14-10h30c8 0 14 4 14 10v12c0 6-6 10-14 10H32l-12 10 2-10c-8 0-12-4-12-10z"/><path d="M22 18h34M22 26h24" opacity=".6"/>']};
 function scribHTML(k){if(typeof SCRIB==='undefined')return'';const g=typeof sibOf==='function'&&sibOf(k),x=SCRIB[k]||(g&&SCRIB[g[0]]);if(!x)return'';const tilt=[-4,3,-2,5],ink=['#2a4f9c','#3a3a3a','#2a4f9c'];
  return`<div class="bk-notes" aria-hidden="true">${x[0].map((t,i)=>`<span style="transform:rotate(${tilt[i%4]}deg) translateX(${(i*7)%12}%);color:${ink[i%3]}">${esc(t)}</span>`).join('')}<svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(${tilt[(k.length)%4]}deg)">${x[1]}</svg></div>`}
-function math(el){if(window.renderMathInElement){try{renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],macros:{'\\frac':'\\dfrac'},throwOnError:false})}catch(e){}}}
+/* ---------- reading options: quick theme toggle, high contrast, easy-read font ---------- */
+function a11yApply(){const r=document.documentElement,a=S.a11y||{};r.classList.toggle('hc',!!a.hc);r.classList.toggle('df',!!a.df);
+ if(a.df&&!document.getElementById('lexend')){const l=document.createElement('link');l.id='lexend';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap';document.head.appendChild(l)}
+ try{localStorage.setItem('revhub_a11y',JSON.stringify({hc:!!a.hc,df:!!a.df}))}catch(e){}}
+const isDark=()=>{const t=S.theme||'system';return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)};
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+function ttogSet(){const b=document.querySelector('.ttog');if(!b)return;const d=isDark();b.innerHTML=d?SUN:MOON;b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=d?'Light mode':'Dark mode'}
+{const _rn=renderNav;renderNav=function(v){_rn(v);const e=nav.querySelector('.nav-end');if(e&&!e.querySelector('.ttog')){const b=document.createElement('button');b.type='button';b.className='gear ttog';
+  b.onclick=()=>{S.theme=isDark()?'light':'dark';applyTheme(S.theme);save();ttogSet();app.querySelectorAll('[data-theme-set]').forEach(x=>x.setAttribute('aria-checked',String(x.dataset.themeSet===S.theme)))};e.prepend(b);ttogSet()}}}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',ttogSet)}catch(e){}
+{const _ar=applyRemote;applyRemote=function(){_ar();a11yApply();ttogSet()}}
+{const _set=settings;settings=function(){_set();const seg=app.querySelector('[data-theme-set]');if(!seg)return;const p=seg.closest('.panel'),a=S.a11y||{};
+ p.querySelectorAll('[data-theme-set]').forEach(b=>b.addEventListener('click',()=>setTimeout(ttogSet)));
+ p.insertAdjacentHTML('beforeend',`<h4 class="fr-h">Reading</h4>
+ <div class="opt-row"><span><b>High contrast</b><small>Stronger text and borders on a plain black or white background.</small></span><button type="button" class="sw" role="switch" data-a11y="hc" aria-checked="${!!a.hc}" aria-label="High contrast"></button></div>
+ <div class="opt-row"><span><b>Easy-read font</b><small>Lexend, a font made to be easier to read, with extra spacing. Can help with dyslexia.</small></span><button type="button" class="sw" role="switch" data-a11y="df" aria-checked="${!!a.df}" aria-label="Easy-read font"></button></div>`);
+ p.querySelectorAll('[data-a11y]').forEach(b=>b.onclick=()=>{S.a11y=Object.assign({},S.a11y);const k=b.dataset.a11y;S.a11y[k]=!S.a11y[k];b.setAttribute('aria-checked',String(S.a11y[k]));a11yApply();save()})}}
+
+/* ---------- shelf: custom order, cover styles and decorations unlocked by streaks ---------- */
+function shelfKeys(){const o=(S.shelf||[]).filter(k=>KEYS.includes(k));return[...o,...KEYS.filter(k=>!o.includes(k))]}
+// [id, name, best streak needed, description]
+const FIN=[['classic','Classic',0,'Each subject’s own colour'],['midnight','Midnight',5,'Deep navy covers'],['leather','Leather',10,'Grained brown leather'],['pastel','Pastel',21,'Soft, light colours'],['gilded','Gilded',45,'Gold trim and corners']];
+const DECO={plant:{i:'🪴',n:'Plant',d:3},candle:{i:'🕯️',n:'Candle',d:7},owl:{i:'🦉',n:'Owl',d:14},trophy:{i:'🏆',n:'Trophy',d:30},globe:{i:'🌍',n:'Globe',d:60}};
+const RW=[...FIN.filter(f=>f[2]).map(f=>({n:f[1]+' covers',d:f[2]})),...Object.values(DECO).map(x=>({n:'the '+x.n.toLowerCase(),d:x.d}))].sort((a,b)=>a.d-b.d);
+function rwState(){const b=bestStreak(),c=S.cos||{},f=FIN.find(x=>x[0]===c.fin&&(b>=x[2]||isVip()));return{b,fin:f?f[0]:'classic',deco:(c.deco||[]).filter(k=>DECO[k]&&b>=DECO[k].d).slice(0,2)}}
+function rwCheck(){const b=bestStreak(),got=RW.filter(r=>b>=r.d);if(S.cosSeen==null){S.cosSeen=got.length;return}
+ if(got.length>S.cosSeen){const nw=got.slice(S.cosSeen);S.cosSeen=got.length;save();toast(`🎁 Streak reward unlocked: ${nw.map(r=>r.n).join(', ')}! Open “Customise shelf” to use it.`)}}
+const finCol=(f,c)=>f==='midnight'?`color-mix(in srgb,var(${c}) 38%,#0f1530)`:f==='leather'?`color-mix(in srgb,var(${c}) 45%,#5a3519)`:f==='pastel'?`color-mix(in srgb,var(${c}) 72%,#fff)`:`var(${c})`;
+function custHTML(R,nr){const nx=RW.find(r=>R.b<r.d),av=availItems(),P=S.place||{},pks=(S.inv||[]).filter(id=>SHOP[id]&&SHOP[id].t==='p'),opt=s=>`<option value="">— Empty —</option>${av.map(id=>{const it=ITEM(id);return`<option value="${id}"${P[s]===id?' selected':''}>${it.i} ${esc(it.n)} · ${it.r==='streak'?'streak reward':RARN[it.r]}</option>`}).join('')}`;
+ return`<div class="panel cust" id="cust"><h3>Customise your shelf</h3><p class="mute small" style="margin:4px 0 0">Cover styles unlock with your revision streak. Shelf items come from the shop, bought with coins, or from streak rewards. Best streak: <b>${R.b} day${R.b===1?'':'s'}</b> · Coins: <b>🪙 ${coinTxt()}</b></p>
+ <h4>Cover style</h4><div class="fin-l">${FIN.map(([id,n,d,ds])=>{const ok=R.b>=d||isVip();return`<button type="button" data-fin="${id}" aria-pressed="${R.fin===id}" ${ok?'':'disabled'}><span class="sw-swatch" style="--s1:${finCol(id,'--phy')};--s2:${finCol(id,'--eco')};--s3:${finCol(id,'--mat')}"></span>${ok?'':'🔒 '}${n}<small>${ok?ds:`Unlocks at a ${d}-day streak`}</small></button>`}).join('')}</div>
+ <h4>Shelf items <small class="mute">(choose what sits at the left and right end of each shelf)</small></h4>${av.length?Array.from({length:nr},(_,i)=>`<div class="pl-row"><b>Shelf ${i+1}</b><label>◀ Left <select data-slot="${i}L">${opt(i+'L')}</select></label><label>Right ▶ <select data-slot="${i}R">${opt(i+'R')}</select></label></div>`).join(''):`<p class="mute small">You don’t have any shelf items yet. Earn coins from quizzes, flashcards and battles, then pick something in the shop.</p>`}
+ <h4>Shelf plank</h4><div class="pl-row"><select id="plank-sel" aria-label="Shelf plank"><option value="">Classic oak</option>${pks.map(id=>`<option value="${id}"${S.plank===id?' selected':''}>${esc(SHOP[id].n)} · ${RARN[SHOP[id].r]}</option>`).join('')}</select>${pks.length?'':'<span class="mute small">Buy planks in the shop.</span>'}</div>
+ <div class="btns" style="margin-top:12px"><a class="btn btn-p" href="#shop">🛒 Visit the shop · 🪙 ${coinTxt()}</a></div>
+ <p class="rw-next">${nx?`Next reward: <b>${nx.n}</b> at a ${nx.d}-day streak.`:'You’ve unlocked everything. What a streak!'}</p></div>`}
+function shelfDeck(){const rows=[...app.querySelectorAll('.books')];if(!rows.length)return;const R=rwState();placeInit();const P=S.place||{},slot=(i,s)=>{const id=P[i+s];return id&&ITEM(id)&&owns(id)?id:''},pk=S.plank&&SHOP[S.plank]&&owns(S.plank)?S.plank:'';if(pk)rows.forEach(r=>r.classList.add('pl-'+pk));
+ rows.forEach(r=>{r.classList.toggle('arr',!!st.arr);if(R.fin!=='classic')r.classList.add('fin-'+R.fin)});
+ if(!st.arr&&rows.some((r,i)=>slot(i,'L')||slot(i,'R'))){const sp=id=>{const it=id&&ITEM(id);return`<span class="deco${it?' r-'+it.r:' deco-e'}" aria-hidden="true"${it?` title="${esc(it.n)}"`:''}>${it?it.i:''}</span>`};rows.forEach((r,i)=>{r.classList.add('has-deco');r.insertAdjacentHTML('afterbegin',sp(slot(i,'L')));r.insertAdjacentHTML('beforeend',sp(slot(i,'R')))})}
+ rows[rows.length-1].insertAdjacentHTML('afterend',`<div id="shelf-x"><div class="shelf-tools">${st.arr?`<button class="btn-p" type="button" id="arr-done">Done arranging</button><button type="button" id="arr-reset">Reset order</button>`:`<button type="button" id="arr-go">↔ Arrange books</button><button type="button" id="cust-go" aria-expanded="${!!st.cust}">🎨 Customise shelf</button>`}</div>${st.arr?'<p class="mute small" style="text-align:center">Drag the books, or use the arrows under each one.</p>':''}${st.cust&&!st.arr?custHTML(R,rows.length):''}</div>`);
+ const X=document.getElementById('shelf-x'),re=()=>{const y=scrollY;home();scrollTo(0,y)},order=()=>shelfKeys();
+ const move=(k,to)=>{const o=order().filter(x=>x!==k);o.splice(Math.max(0,Math.min(o.length,to)),0,k);S.shelf=o;save();re()};
+ if(st.arr)app.querySelectorAll('.books .bcol').forEach(c=>{const a=c.querySelector('.book');if(!a)return;const k=a.getAttribute('href').slice(1),nm=SUBJ[k].name,i=order().indexOf(k),n=order().length;
+  a.onclick=e=>e.preventDefault();a.draggable=true;a.setAttribute('aria-label',`${nm}. Use the arrow buttons below it to move it.`);
+  c.insertAdjacentHTML('beforeend',`<div class="arr-b"><button type="button" data-mv="-1" aria-label="Move ${nm} left" ${i?'':'disabled'}>◀</button><button type="button" data-mv="1" aria-label="Move ${nm} right" ${i<n-1?'':'disabled'}>▶</button></div>`);
+  c.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{move(k,i+(+b.dataset.mv));setTimeout(()=>{const nb=[...app.querySelectorAll('.bcol')].find(x=>x.querySelector(`.book[href="#${k}"]`));const f=nb&&nb.querySelector(`[data-mv="${b.dataset.mv}"]:not(:disabled)`)||nb&&nb.querySelector('[data-mv]:not(:disabled)');if(f)f.focus()})});
+  a.ondragstart=e=>{st.dragK=k;c.classList.add('drag');try{e.dataTransfer.setData('text/plain',k);e.dataTransfer.effectAllowed='move'}catch(x){}};
+  a.ondragend=()=>{c.classList.remove('drag');app.querySelectorAll('.bcol.over').forEach(x=>x.classList.remove('over'))};
+  c.ondragover=e=>{if(!st.dragK)return;e.preventDefault();app.querySelectorAll('.bcol.over').forEach(x=>x!==c&&x.classList.remove('over'));c.classList.add('over')};
+  c.ondrop=e=>{e.preventDefault();const d=st.dragK;st.dragK=null;if(!d||d===k)return re();const o=order();move(d,o.indexOf(k))}});
+ X.onchange=e=>{const s=e.target.closest('select');if(!s)return;if(s.dataset.slot){const P=Object.assign({},S.place),v=s.value,sl=s.dataset.slot;if(v)Object.keys(P).forEach(k=>{if(P[k]===v)delete P[k]});if(v)P[sl]=v;else delete P[sl];S.place=P;save();re();setTimeout(()=>{const n=document.querySelector(`#cust select[data-slot="${sl}"]`);if(n)n.focus()})}else if(s.id==='plank-sel'){S.plank=s.value;save();re();setTimeout(()=>{const n=document.getElementById('plank-sel');if(n)n.focus()})}};
+ X.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='arr-go'){st.arr=true;st.cust=false;re();return}if(b.id==='arr-done'){st.arr=false;re();toast('Shelf order saved.');return}if(b.id==='arr-reset'){S.shelf=[];save();re();return}
+  if(b.id==='cust-go'){st.cust=!st.cust;re();if(st.cust)setTimeout(()=>{const c=document.getElementById('cust');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})});return}
+  if(b.dataset.fin){S.cos=Object.assign({},S.cos,{fin:b.dataset.fin});save();re();return}
+  if(b.dataset.deco){const c=Object.assign({},S.cos),d=(c.deco||[]).filter(x=>DECO[x]&&bestStreak()>=DECO[x].d),id=b.dataset.deco;c.deco=d.includes(id)?d.filter(x=>x!==id):[...d,id].slice(-2);S.cos=c;save();re()}}}
+
+/* ---------- mistake log: wrong quiz answers come back until you get them right twice ---------- */
+const mlKey=(k,i)=>k+'|'+i;
+function mlInit(){if(S.mlInit)return;S.mlInit=1;S.ml=S.ml||{};const t=today();
+ Object.entries(S.qw||{}).forEach(([k,o])=>Object.keys(o||{}).forEach(i=>{if(SUBJ[k]&&SUBJ[k].quiz&&SUBJ[k].quiz[+i]&&!S.ml[mlKey(k,i)])S.ml[mlKey(k,i)]={w:o[i]||1,ok:0,due:t,at:t}}));save()}
+// Wrong: back in 2 days. Right when due: once more in 3 days, then it's cleared.
+function mlMark(k,i,ok){S.ml=S.ml||{};const id=mlKey(k,i),e=S.ml[id],t=today();
+ if(!ok){S.ml[id]={w:((e&&e.w)||0)+1,ok:0,due:addDays(2),at:(e&&e.at)||t};return'wrong'}
+ if(!e||e.due>t)return'';e.ok=(e.ok||0)+1;if(e.ok>=2){delete S.ml[id];S.mlc=(S.mlc||0)+1;return'cleared'}e.due=addDays(3);return'again'}
+const mlItems=()=>Object.entries(S.ml||{}).map(([id,e])=>{const p=id.lastIndexOf('|'),k=id.slice(0,p),i=+id.slice(p+1);return Object.assign({id,k,i},e)}).filter(x=>KEYS.includes(x.k)&&SUBJ[x.k].quiz&&SUBJ[x.k].quiz[x.i]);
+const mlDue=()=>mlItems().filter(x=>x.due<=today());
+const backIn=d=>{const n=daysTo(d);return n<=0?'today':n===1?'tomorrow':`in ${n} days`};
+function mistakesPage(){setTone(null);mlInit();if(st.mlq)return mlQuiz();
+ const t=today(),all=mlItems(),due=all.filter(x=>x.due<=t),wait=all.filter(x=>x.due>t),nxt=wait.map(x=>x.due).sort()[0];
+ const by=KEYS.map(k=>[k,all.filter(x=>x.k===k).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:b.w-a.w)]).filter(x=>x[1].length);
+ app.innerHTML=`<section class="band hero"><div class="wrap"><p class="hand">Mistake log</p><h1>Redo, <em>don’t repeat.</em></h1><p class="lede">Every quiz question you get wrong lands here. It comes back two days later, and once you get it right twice in a row it leaves the pile for good.</p></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap"><div class="panel"><div class="tm-stats ml-stats"><div class="stat">${due.length}<small>due now</small></div><div class="stat">${wait.length}<small>waiting to come back</small></div><div class="stat">${S.mlc||0}<small>cleared for good</small></div></div>
+ <div class="btns">${due.length?`<button class="btn-p" id="ml-go">Redo ${due.length>20?'20 of your '+due.length:due.length} due mistake${due.length>1?'s':''}</button>`:`<span class="mute">Nothing due right now.${nxt?` The next one comes back ${backIn(nxt)}.`:''}</span>`}</div></div>
+ ${by.length?`<div class="sgrid" style="margin-top:18px">${by.map(([k,l])=>`<div class="panel"><h3><span class="dot" style="background:var(${SUBJ[k].col})"></span> ${SUBJ[k].name} <span class="mute small">· ${l.length}</span></h3><ul class="ml-l">${l.map(x=>`<li class="${x.due<=t?'due':''}"><span class="ml-q">${esc(SUBJ[k].quiz[x.i][0])}</span><button type="button" class="small-btn ml-x" data-mlx="${esc(x.id)}" aria-label="Remove this question from the mistake log" title="Remove">✕</button><span class="ml-m">${x.due<=t?'<span class="ml-tag">Due now</span>':`<span class="ml-tag w">Back ${backIn(x.due)}</span>`}<span class="ml-dots" title="Right ${x.ok||0} of the 2 times needed"><i class="${(x.ok||0)>=1?'on':''}"></i><i></i></span><span>wrong ${x.w}×</span></span></li>`).join('')}</ul></div>`).join('')}</div>`
+ :`<div class="panel" style="margin-top:18px"><h3>Your mistake log is empty</h3><p class="mute" style="margin:0">Take a quiz in any book. Questions you get wrong will appear here so you can redo them a few days later.</p></div>`}</div></section>`;
+ math(app);
+ app.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ml-go'){const l=shuffle(mlDue().map(x=>x.id)).slice(0,20);st.mlq={list:l,i:0,score:0,ans:null,res:'',cleared:0,ord:l.map(id=>{const p=id.lastIndexOf('|');return shuffle(SUBJ[id.slice(0,p)].quiz[+id.slice(p+1)][1].map((o,j)=>j))})};mlQuiz();scrollTo(0,0);return}
+  if(b.dataset.mlx){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Remove?';b.classList.add('danger');return}delete S.ml[b.dataset.mlx];save();mistakesPage()}}}
+function mlQuiz(){const Z=st.mlq,head=`<section class="band hero" style="padding-bottom:0"><div class="wrap"><p class="hand">Mistake log</p><h1>Redo <em>round.</em></h1></div></section>`;
+ if(Z.i>=Z.list.length){if(!Z.paid){Z.paid=1;coinEarn(2*Z.list.length+Z.score,'your redo round');save()}app.innerHTML=head+`<section class="band"><div class="wrap"><div class="panel quiz empty"><h2>${Z.score} / ${Z.list.length}</h2><p class="mute">${Z.cleared?`${Z.cleared} question${Z.cleared>1?'s':''} cleared from your log for good. `:''}Ones you got right come back once more in 3 days to make sure they stick. Ones you got wrong come back in 2 days.</p><div class="btns"><button class="btn-p" id="ml-back">Back to the mistake log</button></div></div></div></section>`;
+  app.onclick=e=>{if(e.target.closest('#ml-back')){st.mlq=null;mistakesPage()}};return}
+ const id=Z.list[Z.i],p=id.lastIndexOf('|'),k=id.slice(0,p),qi=+id.slice(p+1),q=SUBJ[k]&&SUBJ[k].quiz&&SUBJ[k].quiz[qi];if(!q){Z.i++;return mlQuiz()}
+ const ord=Z.ord[Z.i],a=Z.ans,ok=a===q[2];
+ app.innerHTML=head+`<section class="band"><div class="wrap"><div class="panel quiz"><div class="prog"><i style="width:${100*Z.i/Z.list.length}%"></i></div><p class="mute"><span class="dot" style="background:var(${SUBJ[k].col})"></span> ${SUBJ[k].name}${q[4]?' · '+esc(q[4]):''} · question ${Z.i+1} of ${Z.list.length}</p><h2 style="font-family:Nunito;font-weight:700;font-size:20px;line-height:1.5">${esc(q[0])}</h2>
+ <div class="opts">${ord.map(o=>`<button data-o="${o}" class="${a===null?'':o===q[2]?'ok':o===a?'no':''}" ${a!==null?'disabled':''}>${esc(q[1][o])}</button>`).join('')}</div>
+ ${a!==null?`<div class="expl"><b>${ok?(Z.res==='cleared'?'Correct, and cleared from your log!':'Correct. It comes back once more in 3 days.'):'Not quite. It comes back in 2 days.'}</b> ${esc(q[3])}</div><div class="btns" style="justify-content:flex-end"><button class="btn-p" id="ml-next">${Z.i+1<Z.list.length?'Next question':'See score'}</button></div>`:''}
+ <p style="margin:16px 0 0"><button class="linkish" id="ml-quit">Stop and go back to the log</button></p></div></div></section>`;
+ math(app);
+ app.onclick=e=>{const b=e.target.closest('button[data-o]');
+  if(b&&Z.ans===null){Z.ans=+b.dataset.o;const r=Z.ans===q[2];Z.res=mlMark(k,qi,r);if(r){Z.score++;if(Z.res==='cleared')Z.cleared++}
+   S.qw=S.qw||{};const w=S.qw[k]||(S.qw[k]={});if(r){if(w[qi]){w[qi]--;if(!w[qi])delete w[qi]}}else w[qi]=(w[qi]||0)+1;
+   try{qsrMark(k,qi,r)}catch(x){}act('q');if(r)act('qc');save();mlQuiz();return}
+  if(e.target.closest('#ml-next')){Z.i++;Z.ans=null;Z.res='';mlQuiz();scrollTo(0,0)}
+  if(e.target.closest('#ml-quit')){st.mlq=null;mistakesPage()}}}
+
+/* ---------- home: new buttons, shelf extras, reward check ---------- */
+{const _home=home;home=function(){_home();
+ const w=app.querySelector('.hero .btns a[href="#weak"]');if(w){const n=(S.mlInit?mlDue():[]).length;w.insertAdjacentHTML('afterend',`<a class="btn" href="#mistakes">🔁 Mistake log${n?` · ${n} due`:''}</a>`)}
+ const t=app.querySelector('.hero .btns a[href="#study"]');if(t)t.insertAdjacentHTML('afterend',`<a class="btn" href="#groups">👥 Groups</a>`);
+ shelfDeck();rwCheck()}}
+{const _sp=studyPage;studyPage=function(){_sp();const f=document.getElementById('fr-panel');if(f&&!document.getElementById('gp-link'))f.insertAdjacentHTML('afterend',`<div class="panel" id="gp-link"><h3>Revision groups</h3><p class="mute small" style="margin-top:0">Join a group to see who’s revising right now, how long they’ve been going, who’s on a break, and a leaderboard of time revised. Your timer here is what they see.</p><div class="btns"><a class="btn btn-p" href="#groups">👥 Open groups</a></div></div>`)}}
+
+/* ---------- revision groups ----------
+   groups/{id}            name, nameLower, kw (search prefixes), owner, ownerName, public, count, created
+   groups/{id}/members/{uid}  live status: st (rev | brk | off), session, today, week and break seconds as at "at"
+   groupcodes/{id}        code for a private group (rules check it when someone joins)                 */
+const GP={sub:null,gid:null,g:null,mem:[],skew:0,res:null,q:'',msg:'',err:'',lb:'d',priv:false,codeFor:null,lbHTML:''};
+const GS={get(){try{return JSON.parse(localStorage.getItem('revhub_gstat')||'null')||{}}catch(e){return{}}},set(v){try{localStorage.setItem('revhub_gstat',JSON.stringify(v))}catch(e){}}};
+const myGState=()=>{const v=TM.get();return!v?'off':v.run?'rev':'brk'};
+// Keeps a running total of today's break time (time with the timer paused or on a Pomodoro break).
+function brkTrack(){const s=myGState(),g=GS.get(),n=Date.now(),t=today();
+ if(g.d!==t){g.d=t;g.brk=0;if(g.bs)g.bs=Math.max(g.bs,new Date().setHours(0,0,0,0))}
+ if(g.bs&&g.ls&&n-g.ls>5*60e3){g.brk=(g.brk||0)+Math.max(0,Math.floor((g.ls-g.bs)/1000));g.bs=n}
+ if(s==='brk'&&!g.bs)g.bs=n;
+ if(s!=='brk'&&g.bs){g.brk=(g.brk||0)+Math.floor((n-g.bs)/1000);g.bs=null}
+ g.ls=n;g.st=s;GS.set(g);return{s,g}}
+function gSnap(){const v=TM.get(),n=Date.now(),{s,g}=brkTrack(),unc=v&&v.run?Math.max(0,Math.floor((n-v.t0)/1000)):0,bc=g.bs?Math.floor((n-g.bs)/1000):0;
+ return{uid:ACC.uid,username:S.username||'',name:(S.profile&&S.profile.name)||'',st:s,subj:v?v.subj:'',subjN:v?(SUBJ[v.subj]?SUBJ[v.subj].name:'Other'):'',
+  sess:s==='off'?0:tmElapsed(),today:studyDay(today())+unc,week:weekSecs(monday())+unc,brk:(g.brk||0)+bc,bcur:bc,day:today(),wk:monday(),lt:n,at:firebase.firestore.FieldValue.serverTimestamp()}}
+const gCol=()=>ACC.db.collection('groups');
+function gForget(id){if(!(S.groups||[]).some(x=>x.id===id))return;S.groups=S.groups.filter(x=>x.id!==id);save()}
+let gLastPub=0,gLastSt=null;
+function gPubAll(){if(ACC.mode!=='cloud'||!S.username||!(S.groups||[]).length)return;const d=gSnap();gLastPub=Date.now();gLastSt=d.st;
+ S.groups.forEach(x=>{const doc=Object.assign({},d);if(x.code)doc.code=x.code;
+  gCol().doc(x.id).collection('members').doc(ACC.uid).update(doc).catch(e=>{if(e&&(e.code==='not-found'||e.code==='permission-denied')){gForget(x.id);toast(`You’re no longer in the group “${x.name}”.`)}})})}
+setInterval(()=>{const{s}=brkTrack(),n=Date.now();
+ if(s!==gLastSt||(s!=='off'&&n-gLastPub>60e3))gPubAll();
+ if(GP.sub&&!location.hash.startsWith('#group/')){GP.sub();GP.sub=null;GP.gid=null}
+ if(GP.gid)gTick()},1000);
+const p2=n=>String(n).padStart(2,'0');
+const clk=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${p2(m)}:${p2(x)}`:`${m}:${p2(x)}`};
+const hmsT=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}h ${p2(m)}m ${p2(x)}s`:m?`${m}m ${p2(x)}s`:`${x}s`};
+const ago=s=>s<120?'a minute ago':s<3600?`${Math.round(s/60)} min ago`:s<86400?`${Math.round(s/3600)} h ago`:'a while ago';
+// A member's numbers right now, worked out from their last update. No update for 2½ minutes while revising or on a break means they've gone away.
+function gLive(m){const n=Date.now()+GP.skew,at=m.at&&m.at.toMillis?m.at.toMillis():(m.lt||n),dt=Math.max(0,Math.floor((n-at)/1000)),t=today(),stale=m.st!=='off'&&dt>150,st=stale?'away':(m.st||'off'),e=stale?0:dt,isT=m.day===t;
+ return{st,dt,sess:(m.sess||0)+(st==='rev'?e:0),today:(isT?m.today||0:0)+(st==='rev'&&isT?e:0),week:(m.wk===monday()?m.week||0:0)+(st==='rev'?e:0),brk:(isT?m.brk||0:0)+(st==='brk'&&isT?e:0),bcur:(m.bcur||0)+(st==='brk'?e:0)}}
+const gName=m=>m.id===ACC.uid?'You':(m.name||'@'+m.username);
+function gmFill(el,m){const L=gLive(m),f=k=>el.querySelector(`[data-f="${k}"]`);el.className=`gm ${L.st}${m.id===ACC.uid?' me':''}`;
+ f('st').textContent=L.st==='rev'?`Revising ${m.subjN||''}`:L.st==='brk'?'On a break':L.st==='away'?`Away · last seen ${ago(L.dt)}`:'Not revising right now';
+ f('big').textContent=L.st==='rev'?clk(L.sess):L.st==='brk'?clk(L.bcur):clk(L.today);
+ f('bl').textContent=L.st==='rev'?'revising this session':L.st==='brk'?`this break · ${clk(L.sess)} revised this session`:'revised today';
+ f('td').textContent=hmsT(L.today);f('bk').textContent=hmsT(L.brk)}
+function gmHTML(m,own){const sc=SUBJ[m.subj]?`var(${SUBJ[m.subj].col})`:'var(--mute)',nm=gName(m);
+ return`<div class="gm" data-uid="${esc(m.id)}" style="--sc:${sc}"><div class="gm-top"><span class="gm-av" aria-hidden="true">${esc((m.name||m.username||'?').slice(0,1).toUpperCase())}</span><span class="gm-who"><b>${esc(nm)}</b><small>@${esc(m.username||'')}${GP.g&&m.id===GP.g.owner?' · owner':''}</small></span></div>
+ <div class="gm-st" data-f="st"></div><div><div class="gm-big" data-f="big"></div><small class="mute" data-f="bl"></small></div><div class="gm-sub"><span>Today <b data-f="td"></b></span><span>Breaks today <b data-f="bk"></b></span></div>${own&&m.id!==ACC.uid?`<button type="button" class="small-btn gm-k" data-kick="${esc(m.id)}" aria-label="Remove ${esc(nm)} from the group" title="Remove from group">✕</button>`:''}</div>`}
+function glbHTML(){const key=GP.lb==='w'?'week':'today',rows=GP.mem.map(m=>({m,v:gLive(m)[key]})).sort((a,b)=>b.v-a.v),top=Math.max(60,...rows.map(r=>r.v));
+ if(!rows.length)return'';return rows.map((r,i)=>`<li class="${r.m.id===ACC.uid?'me':''}"><span class="medal">${r.v>0&&i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="lb-who"><b>${esc(gName(r.m))}</b><span class="lb-bar"><i style="width:${(100*r.v/top).toFixed(1)}%"></i></span></span><span class="lb-t">${hmsT(r.v)}</span></li>`).join('')}
+const gOrder=()=>GP.mem.slice().sort((a,b)=>{const A=gLive(a),B=gLive(b),r={rev:0,brk:1,away:2,off:3};return r[A.st]-r[B.st]||B.today-A.today});
+function gTick(){const l=document.getElementById('gm-l');if(!l)return;GP.mem.forEach(m=>{const el=l.querySelector(`.gm[data-uid="${CSS.escape(m.id)}"]`);if(el)gmFill(el,m)});
+ const b=document.getElementById('glb');if(b){const h=glbHTML();if(h!==GP.lbHTML){GP.lbHTML=h;b.innerHTML=h}}}
+function groupPage(id){setTone(null);
+ if(ACC.mode!=='cloud'){app.innerHTML=`<section class="band hero"><div class="wrap"><a class="back" href="#groups">← All groups</a><p class="lede">${ACC.mode==='loading'?'Loading your account…':'Log in to see this group.'}</p></div></section>`;return}
+ if(GP.gid!==id){if(GP.sub)GP.sub();Object.assign(GP,{gid:id,g:null,mem:[],err:'',lbHTML:''});
+  gCol().doc(id).get().then(s=>{if(GP.gid!==id)return;if(!s.exists){GP.err='gone';gForget(id)}else GP.g=Object.assign({id},s.data());gRender()}).catch(()=>{if(GP.gid===id){GP.err='net';gRender()}});
+  GP.sub=gCol().doc(id).collection('members').onSnapshot(s=>{if(GP.gid!==id)return;GP.mem=s.docs.map(d=>Object.assign({id:d.id},d.data({serverTimestamps:'estimate'})));
+   const me=GP.mem.find(m=>m.id===ACC.uid);if(me&&me.at&&me.lt&&!s.metadata.hasPendingWrites)GP.skew=me.at.toMillis()-me.lt;if(GP.err==='net')GP.err='';gRender()},
+   e=>{if(GP.gid!==id)return;GP.err=e&&e.code==='permission-denied'?'notin':'net';if(GP.err==='notin')gForget(id);gRender()})}
+ gRender()}
+function gRender(){if(!GP.gid||location.hash!=='#group/'+GP.gid)return;const id=GP.gid,g=GP.g,my=(S.groups||[]).find(x=>x.id===id);
+ const top=h=>`<section class="band hero"><div class="wrap"><a class="back" href="#groups">← All groups</a>${h}</div></section>`;
+ if(GP.err==='gone'){app.innerHTML=top(`<h1 style="margin-top:14px">Group not found</h1><p class="lede">This group has been deleted.</p>`);return}
+ if(GP.err==='notin'){app.innerHTML=top(`<h1 style="margin-top:14px">${g?esc(g.name):'Revision group'}</h1><p class="lede">You’re not in this group. Search for it on the groups page to join.</p><div class="btns"><a class="btn btn-p" href="#groups">Find a group</a></div>`);return}
+ if(!g){app.innerHTML=top(`<p class="lede">${GP.err==='net'?'Couldn’t load this group. Check your connection and try again.':'Loading the group…'}</p>`);return}
+ const own=g.owner===ACC.uid,code=my&&my.code;
+ app.innerHTML=top(`<p class="hand" style="margin-top:14px">Revision group</p><h1>${esc(g.name)}</h1><div class="gp-head"><span class="gp-lock">${g.public?'🔓 Public':'🔒 Private'}</span><span class="mute">${GP.mem.length} member${GP.mem.length===1?'':'s'}</span>${!g.public&&code?`<span class="mute small">Code to join:</span><span class="gp-key">${esc(code)}</span><button type="button" class="small-btn" id="gp-cp">Copy code</button>`:''}</div>${GP.err==='net'?'<p class="small">Connection lost. This page will update again when you’re back online.</p>':''}`)+
+ `<section class="band" style="padding-top:0"><div class="wrap"><div class="panel"><h3>Who’s revising</h3><p class="mute small" style="margin-top:0">Live from each member’s revision timer. Start yours on the <a href="#study">timer page</a> and it shows here. Pausing the timer counts as a break.</p><div class="gm-l" id="gm-l">${GP.mem.length?gOrder().map(m=>gmHTML(m,own)).join(''):'<p class="gp-empty">No one here yet.</p>'}</div></div>
+ <div class="panel" style="margin-top:18px"><div class="lb-h" style="margin-top:0"><h3>Leaderboard</h3><span class="seg seg-s" role="radiogroup" aria-label="Leaderboard period"><button type="button" role="radio" data-glb="d" aria-checked="${GP.lb==='d'}">Today</button><button type="button" role="radio" data-glb="w" aria-checked="${GP.lb==='w'}">This week</button></span></div><p class="mute small">Ranked by time revised${GP.lb==='w'?' since Monday':' today'}. Breaks don’t count.</p><ol class="lb glb" id="glb"></ol></div>
+ <div class="btns" style="margin-top:18px">${own?`<button type="button" class="danger" id="gp-del">Delete group</button>`:`<button type="button" id="gp-leave">Leave group</button>`}</div><p class="small" id="gp-am" role="status"></p></div></section>`;
+ GP.lbHTML='';gTick();
+ app.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const m=document.getElementById('gp-am');
+  if(b.dataset.glb){GP.lb=b.dataset.glb;gRender();return}
+  if(b.id==='gp-cp'){try{await navigator.clipboard.writeText(code);toast('Code copied. Send it to friends so they can join.')}catch(x){toast('Couldn’t copy. The code is '+code)}return}
+  const sure=t=>{if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent=t;b.classList.add('danger');return false};
+  try{if(b.id==='gp-leave'){if(!sure('Tap again to leave'))return;b.disabled=true;await gLeave(id);toast(`You left “${g.name}”.`);location.hash='#groups'}
+   else if(b.id==='gp-del'){if(!sure('Tap again to delete it for everyone'))return;b.disabled=true;await gDelete(id);toast(`“${g.name}” was deleted.`);location.hash='#groups'}
+   else if(b.dataset.kick){if(!sure('Remove?'))return;b.disabled=true;await gCol().doc(id).collection('members').doc(b.dataset.kick).delete();try{await gCol().doc(id).update({count:firebase.firestore.FieldValue.increment(-1)})}catch(x){}}}
+  catch(x){b.disabled=false;if(m)m.textContent='Something went wrong. Check your connection and try again.'}}}
+async function gLeave(id){const r=gCol().doc(id);await r.collection('members').doc(ACC.uid).delete();try{await r.update({count:firebase.firestore.FieldValue.increment(-1)})}catch(e){}gForget(id)}
+async function gDelete(id){const r=gCol().doc(id),ms=await r.collection('members').get();await Promise.all(ms.docs.filter(d=>d.id!==ACC.uid).map(d=>d.ref.delete()));
+ await r.collection('members').doc(ACC.uid).delete();try{await ACC.db.collection('groupcodes').doc(id).delete()}catch(e){}await r.delete();gForget(id)}
+const kwOf=s=>{const o=new Set();s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).forEach(w=>{for(let i=1;i<=Math.min(w.length,15);i++)o.add(w.slice(0,i))});return[...o].slice(0,150)};
+const gCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint32Array(6));return[...r].map(x=>a[x%a.length]).join('')};
+async function gJoin(id,code){const ref=gCol().doc(id),s=await ref.get();if(!s.exists)throw uerr('That group no longer exists.');const d=s.data();
+ let already=false;try{already=(await ref.collection('members').doc(ACC.uid).get()).exists}catch(e){}
+ if(!already&&(d.count||0)>=50)throw uerr('That group is full (50 members).');
+ const doc=gSnap();if(!d.public){code=String(code||'').trim().toUpperCase().replace(/\s/g,'');if(!code)throw uerr('Enter the group code.');doc.code=code}
+ try{await ref.collection('members').doc(ACC.uid).set(doc)}catch(e){if(e&&e.code==='permission-denied')throw uerr(d.public?'Couldn’t join that group.':'That code isn’t right. Ask someone in the group for it.');throw e}
+ if(!already)try{await ref.update({count:firebase.firestore.FieldValue.increment(1)})}catch(e){}
+ S.groups=(S.groups||[]).filter(x=>x.id!==id);S.groups.push({id,name:d.name,code:d.public?'':code});save();gLastSt=null;gLastPub=Date.now()}
+async function gCreate(name,priv){name=String(name||'').trim().replace(/\s+/g,' ');if(name.length<3||name.length>30)throw uerr('Give the group a name of 3–30 characters.');
+ const ref=gCol().doc();await ref.set({name,nameLower:name.toLowerCase(),kw:kwOf(name),owner:ACC.uid,ownerName:S.username,public:!priv,count:0,created:Date.now()});
+ let code='';if(priv){code=gCode();await ACC.db.collection('groupcodes').doc(ref.id).set({code})}
+ await gJoin(ref.id,code);return ref.id}
+async function gSearch(q){q=String(q||'').trim();GP.q=q;GP.res=null;GP.codeFor=null;gRes();const w=q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)[0];
+ try{const s=w?await gCol().where('kw','array-contains',w.slice(0,15)).limit(40).get():await gCol().orderBy('created','desc').limit(10).get();
+  const ql=q.toLowerCase();GP.res=s.docs.map(d=>Object.assign({id:d.id},d.data())).filter(g=>!w||(g.nameLower||'').includes(ql)||ql.split(/[^a-z0-9]+/).filter(Boolean).every(x=>(g.kw||[]).includes(x.slice(0,15)))).slice(0,20);GP.msg=''}
+ catch(e){GP.res=[];GP.msg='Couldn’t search groups. Check your connection and try again.'}gRes()}
+function gResHTML(){const r=GP.res;if(!r)return'<p class="mute small">Searching…</p>';
+ if(!r.length)return`<p class="gp-empty">${GP.q?'No groups found with that name. Check the spelling, or start one yourself.':'No groups yet. Start the first one!'}</p>`;
+ return`${GP.q?'':'<p class="mute small" style="margin-top:0">Newest groups</p>'}<ul class="gp-l">${r.map(g=>{const inG=(S.groups||[]).some(x=>x.id===g.id),c=g.count||0;
+  return`<li><span class="gp-n"><b>${esc(g.name)}</b><small>${c} member${c===1?'':'s'} · started by @${esc(g.ownerName||'?')}</small></span><span class="gp-lock">${g.public?'🔓 Public':'🔒 Private'}</span>${inG?`<a class="btn small-btn" href="#group/${esc(g.id)}">Open</a>`:`<button type="button" class="small-btn btn-p" data-join="${esc(g.id)}">Join</button>`}
+  ${!inG&&!g.public&&GP.codeFor===g.id?`<form class="gp-code" data-cf="${esc(g.id)}" novalidate><label class="fl">Group code (ask someone in the group)<input class="gp-ci" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. K7QM2X"></label><button class="btn-p">Join</button></form>`:''}</li>`}).join('')}</ul>`}
+function gRes(){const el=document.getElementById('gp-res');if(el)el.innerHTML=gResHTML();const m=document.getElementById('gp-m');if(m)m.textContent=GP.msg}
+function groupsPage(){setTone(null);
+ const hero=`<section class="band hero"><div class="wrap"><p class="hand">Revision groups</p><h1>Revise <em>together.</em></h1><p class="lede">Join a group to see who’s revising right now and for how long, to the second, who’s on a break, and a leaderboard of who’s revised the most.</p></div></section>`;
+ const one=h=>{app.innerHTML=hero+`<section class="band" style="padding-top:0"><div class="wrap"><div class="panel">${h}</div></div></section>`};
+ if(ACC.mode==='loading')return one('<p class="mute" style="margin:0">Loading your account…</p>');
+ if(ACC.mode!=='cloud')return one(`<h3>Log in to use groups</h3><p class="mute">Groups share your live revision time with other members, so you need an account.</p><div class="btns"><a class="btn btn-p" href="#settings">Log in or create an account</a></div>`);
+ if(!S.username)return one(`<h3>Pick a username first</h3><p class="mute">Other members see you by your username. Choose one on the timer page, then come back.</p><div class="btns"><a class="btn btn-p" href="#study">Choose a username</a></div>`);
+ const mine=S.groups||[];
+ app.innerHTML=hero+`<section class="band" style="padding-top:0"><div class="wrap sgrid">
+ <div class="panel"><h3>Your groups</h3>${mine.length?`<ul class="gp-l">${mine.map(g=>`<li><span class="gp-n"><b>${esc(g.name)}</b><small>${g.code?'🔒 Private':'🔓 Public'}</small></span><a class="btn small-btn btn-p" href="#group/${esc(g.id)}">Open</a></li>`).join('')}</ul>`:'<p class="mute small" style="margin:0">You’re not in any groups yet. Find one below or start your own.</p>'}</div>
+ <div class="panel"><h3>Find a group</h3><form id="gp-sf" class="inline" role="search" novalidate><label class="fl" style="flex:1">Lobby name<input id="gp-q" maxlength="30" autocomplete="off" placeholder="e.g. Year 13 Physics" value="${esc(GP.q)}"></label><button>Search</button></form><p class="small" id="gp-m" role="status">${esc(GP.msg)}</p><div id="gp-res">${gResHTML()}</div></div>
+ <div class="panel"><h3>Start a group</h3><form id="gp-nf" novalidate><label class="fl">Lobby name<input id="gp-n" maxlength="30" autocomplete="off" placeholder="3–30 characters"></label><p class="fl" style="margin-bottom:6px">Who can join</p><div class="seg" role="radiogroup" aria-label="Who can join"><button type="button" role="radio" data-pv="0" aria-checked="${!GP.priv}">🔓 Public: anyone</button><button type="button" role="radio" data-pv="1" aria-checked="${GP.priv}">🔒 Private: needs a code</button></div><p class="mute small">${GP.priv?'You’ll get a 6-character code to send to people you want in the group.':'Anyone who finds it by name can join.'}</p><div class="btns"><button class="btn-p">Create group</button></div><p class="small" id="gp-cm" role="status"></p></form></div>
+ </div></section>`;
+ const $=x=>document.getElementById(x),fail=(el,x)=>{if(el)el.textContent=x&&x.mine?x.message:'Something went wrong. Check your connection and try again.'};
+ $('gp-sf').onsubmit=e=>{e.preventDefault();gSearch($('gp-q').value)};
+ $('gp-nf').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button.btn-p'),m=$('gp-cm');b.disabled=true;m.textContent='Creating…';
+  try{const id=await gCreate($('gp-n').value,GP.priv);location.hash='#group/'+id}catch(x){fail(m,x);b.disabled=false}};
+ const res=$('gp-res');
+ res.onsubmit=async e=>{e.preventDefault();const f=e.target.closest('form[data-cf]');if(!f)return;const b=f.querySelector('button'),m=$('gp-m');b.disabled=true;m.textContent='Joining…';
+  try{await gJoin(f.dataset.cf,f.querySelector('input').value);location.hash='#group/'+f.dataset.cf}catch(x){fail(m,x);b.disabled=false}};
+ app.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pv){GP.priv=b.dataset.pv==='1';const n=$('gp-n').value;groupsPage();$('gp-n').value=n;return}
+  if(b.dataset.join){const g=(GP.res||[]).find(x=>x.id===b.dataset.join);if(!g)return;
+   if(!g.public){GP.codeFor=g.id;gRes();const i=res.querySelector('.gp-ci');if(i)i.focus();return}
+   const m=$('gp-m');b.disabled=true;m.textContent='Joining…';try{await gJoin(g.id);location.hash='#group/'+g.id}catch(x){fail(m,x);b.disabled=false}}};
+ if(GP.res===null||!GP.q)gSearch(GP.q)}
+// Deleting an account also leaves (or deletes, if you started them) your groups.
+{const _ds=dropSocial;dropSocial=async function(){for(const g of(S.groups||[]).slice()){try{const s=await gCol().doc(g.id).get();if(s.exists&&s.data().owner===ACC.uid)await gDelete(g.id);else await gLeave(g.id)}catch(e){}}return _ds()}}
+addEventListener('DOMContentLoaded',()=>{a11yApply();ttogSet()});
+/* ---------- more economics diagrams (gaps filled from the diagram resource pack), each with shifts and movements ---------- */
+(()=>{
+ const X=q=>40+q*3,Y=p=>262-p*2.4,f=n=>(+n).toFixed(1),r0=n=>Math.round(n),P=(q,p)=>`${f(X(q))},${f(Y(p))}`,gb=n=>r0(n).toLocaleString('en-GB');
+ const ax=(yl,xl)=>`<path d="M40 10 V262 H350" class="dg-ax"/><text x="14" y="16" class="dg-l">${yl}</text><text x="350" y="282" text-anchor="end" class="dg-l">${xl}</text>`;
+ const curve=(fn,cls,a=0,b=100,s=.5)=>{const pts=[];for(let q=a;q<=b+1e-9;q+=s){const p=fn(q);if(p>=0&&p<=100)pts.push(P(q,p))}return pts.length>1?`<polyline class="${cls}" fill="none" points="${pts.join(' ')}"/>`:''};
+ const path=(arr,cls)=>`<polyline class="${cls}" fill="none" points="${arr.map(([q,p])=>P(q,p)).join(' ')}"/>`;
+ const poly=(arr,cls)=>`<polygon class="${cls}" points="${arr.map(([q,p])=>P(q,p)).join(' ')}"/>`;
+ const ln=(q1,p1,q2,p2,cls)=>`<line x1="${f(X(q1))}" y1="${f(Y(p1))}" x2="${f(X(q2))}" y2="${f(Y(p2))}" class="${cls}"/>`;
+ const tx=(q,p,s,cls='',a='start',dx=0,dy=0)=>`<text x="${f(X(q)+dx)}" y="${f(Y(p)+dy)}" text-anchor="${a}" class="dg-l ${cls}">${s}</text>`;
+ const dot=(q,p)=>`<circle cx="${f(X(q))}" cy="${f(Y(p))}" r="4" class="dg-pt"/>`;
+ const dsh=(q,p,pl,ql)=>`<path d="M40 ${f(Y(p))} H${f(X(q))} V262" class="dg-dash"/>${pl?tx(0,p,pl,'','end',-6,4):''}${ql?tx(q,0,ql,'','middle',0,14):''}`;
+ const hl=(p,pl)=>`<path d="M40 ${f(Y(p))} H340" class="dg-dash"/>${tx(0,p,pl,'','end',-6,4)}`;
+ const vl=(q,p1,p2=0)=>`<path d="M${f(X(q))} ${f(Y(p1))} V${f(Y(p2))}" class="dg-dash"/>`;
+ const end=(fn,s,cls)=>{let q=100;while(q>0&&!(fn(q)>=3&&fn(q)<=97))q-=.5;const p=fn(q),up=fn(q)>fn(q-1);return X(q)>290?tx(q,p,s,cls,'end',-6,up?-4:-8):tx(q,p,s,cls,'start',5,up?2:-6)};
+ const dP=q=>90-.8*q,sP=q=>10+.8*q,sh=v=>v>0?'right':v<0?'left':'none',rise=(a,b,w)=>Math.abs(a-b)<.5?`${w} stays about the same`:`${w} ${a>b?'rises':'falls'} from ${gb(b)} to ${gb(a)}`;
+ const integ=(g,a,b,s=.25)=>{let t=0;for(let q=a;q<b;q+=s)t+=g(Math.min(q+s/2,b))*Math.min(s,b-q);return t};
+ const A={
+ ppf:{n:'PPF',t:'Production possibility frontier',
+  c:[{k:'pt',l:'Show',o:[['on','A point on the PPF'],['in','A point inside'],['out','A point outside'],['oc','Opportunity cost (A to B)']],d:'on'},{k:'shape',l:'Shape',o:[['bow','Bowed out (increasing opportunity cost)'],['lin','Straight line (constant opportunity cost)']],d:'bow'},
+   {k:'sh',l:'Type of shift',o:[['out','Outward: economic growth'],['in','Inward: e.g. war or natural disaster'],['cap','Pivot: new technology for capital goods only'],['con','Pivot: new technology for consumer goods only']],d:'out'},{k:'g',l:'Size of shift',min:0,max:25,step:1,d:0,fm:v=>v?v+'%':'none'}],
+  tip:'Label both axes with the two goods and the curve PPF (PPF₂ after a shift). A pivot only moves the end of the curve on the axis of the good whose technology improved.',
+  draw(v){const g=+v.g/100,lin=v.shape==='lin',kx=g?(v.sh==='out'?1+g:v.sh==='in'?1-g:v.sh==='con'?1+g:1):1,ky=g?(v.sh==='out'?1+g:v.sh==='in'?1-g:v.sh==='cap'?1+g:1):1,RX=65,RY=68;
+   const fr=(a,b)=>{if(lin)return[[0,RY*b],[RX*a,0]];const o=[];for(let t=0;t<=90;t+=3)o.push([RX*a*Math.cos(t*Math.PI/180),RY*b*Math.sin(t*Math.PI/180)]);return o};
+   const on=(a,b,t)=>lin?[RX*a*(1-t/90),RY*b*t/90]:[RX*a*Math.cos(t*Math.PI/180),RY*b*Math.sin(t*Math.PI/180)];
+   const inside=(x,y)=>lin?x/(RX*kx)+y/(RY*ky)<=1+1e-9:(x/(RX*kx))**2+(y/(RY*ky))**2<=1+1e-9;
+   let o=ax('Capital goods','Consumer goods')+(g?path(fr(1,1),'dg-old'):'')+path(fr(kx,ky),'dg-d'),[lq,lp]=on(kx,ky,lin?70:78);o+=tx(lq,lp,g?'PPF₂':'PPF','dg-dl','start',6,-2);let info='';
+   if(g)o+=tx(...on(1,1,lin?30:25),'PPF₁','mute','end',-4,-4);
+   if(v.pt==='on'){const[a,b]=on(kx,ky,45);o+=dot(a,b)+tx(a,b,'A','','start',7,-6);info='A is on the PPF: all resources are fully and efficiently used, so the economy is productively efficient.'}
+   if(v.pt==='in'){const[a,b]=on(kx*.62,ky*.62,45);o+=dot(a,b)+tx(a,b,'B','','start',7,-6);info='B is inside the PPF: some resources are unemployed or wasted. Output of both goods could rise with no opportunity cost.'}
+   if(v.pt==='out'){const[a,b]=on(1.22,1.22,45),ok=inside(a,b);o+=dot(a,b)+tx(a,b,'C','','start',7,-6);info=ok?'C used to be outside the PPF, but the shift has made it reachable.':'C is outside the PPF: it can’t be reached with today’s resources and technology.'}
+   if(v.pt==='oc'){const[a1,b1]=on(kx,ky,62),[a2,b2]=on(kx,ky,30);o+=dsh(a1,b1,'K₁','C₁')+dsh(a2,b2,'K₂','C₂')+dot(a1,b1)+dot(a2,b2)+tx(a1,b1,'A','','start',7,-6)+tx(a2,b2,'B','','start',7,-6);
+    info=`Moving from A to B gives ${r0(a2-a1)} more units of consumer goods but costs ${r0(b1-b2)} units of capital goods. That loss is the opportunity cost.`}
+   info+=lin?' The PPF is a straight line, so the opportunity cost is constant: resources are equally good at making both goods.':' The PPF bows outward because resources aren’t equally suited to both goods, so the opportunity cost rises as you make more of one.';
+   if(g)info+={out:' The PPF has shifted outward: economic growth from more or better resources, e.g. investment, new technology, education or a bigger workforce.',in:' The PPF has shifted inward: productive capacity has fallen, e.g. capital destroyed by war or a natural disaster, or workers emigrating.',cap:' The PPF has pivoted up the capital goods axis: technology improved for capital goods only, so the most consumer goods the economy can make is unchanged.',con:' The PPF has pivoted out along the consumer goods axis: technology improved for consumer goods only, so the most capital goods is unchanged.'}[v.sh];
+   return[o,info]}},
+ surp:{n:'Consumer & producer surplus',t:'Consumer and producer surplus',
+  c:[{k:'ds',l:'Demand shift',min:-30,max:30,step:2,d:0,fm:sh},{k:'ss',l:'Supply shift',min:-30,max:30,step:2,d:0,fm:sh}],
+  tip:'Consumer surplus is the area under demand and above the price. Producer surplus is the area above supply and below the price. Label the corners so you can name each area, e.g. “area APE”.',
+  draw(v){const ds=+v.ds,ss=+v.ss,D=q=>90-.8*(q-ds),S=q=>10+.8*(q-ss),qe=(80+.8*ds+.8*ss)/1.6,pe=D(qe),moved=ds||ss;
+   const cP=[[0,pe]],pP=[[0,pe]];for(let q=0;q<=qe+1e-9;q+=.5){cP.push([q,Math.min(100,D(q))]);pP.push([q,Math.max(0,S(q))])}cP.push([qe,pe]);pP.push([qe,pe]);
+   const CS=integ(q=>Math.min(100,D(q))-pe,0,qe),PS=integ(q=>pe-Math.max(0,S(q)),0,qe),qa=qe*.28;
+   let o=ax('Price','Quantity')+poly(cP,'dg-ag')+poly(pP,'dg-ab')+(moved?curve(dP,'dg-old')+curve(sP,'dg-old'):'')+curve(D,'dg-d')+curve(S,'dg-s')+dsh(qe,pe,moved?'P₂':'P',moved?'Q₂':'Q')+dot(qe,pe)
+    +end(D,moved&&ds?'D₂':'D','dg-dl')+end(S,moved&&ss?'S₂':'S','dg-sl')+(CS>150?tx(qa,(pe+Math.min(100,D(qa)))/2,'CS','','middle',0,4):'')+(PS>150?tx(qa,(pe+Math.max(0,S(qa)))/2,'PS','','middle',0,4):'');
+   return[o,`Consumer surplus (green) is ${gb(CS)} and producer surplus (blue) is ${gb(PS)}, so total welfare is ${gb(CS+PS)}. ${moved?`Before the shift each was 1,000. ${rise(CS,1000,'Consumer surplus')}, and ${rise(PS,1000,'producer surplus')}.`:'Shift demand or supply to see how the areas change. A higher price moves surplus from consumers to producers.'}`]}},
+ tax:{n:'Tax & subsidy',t:'Indirect taxes and subsidies: who pays and who gains',
+  c:[{k:'ty',l:'Policy',o:[['tax','Specific (per-unit) indirect tax'],['sub','Per-unit subsidy to producers']],d:'tax'},{k:'t',l:'Amount per unit',min:4,max:30,step:1,d:16,fm:v=>v},{k:'el',l:'Price elasticity of demand',o:[['in','Inelastic (steep)'],['mid','In between'],['el','Elastic (shallow)']],d:'mid'}],
+  tip:'The vertical gap between the two supply curves is the tax (or subsidy) per unit. Shade the consumer and producer shares of the tax, and the deadweight loss triangle.',
+  draw(v){const t=+v.t,b=v.el==='in'?1.6:v.el==='el'?.4:.8,a=50+50*b,D=q=>a-b*q,S=sP;let o=ax('Price','Quantity');
+   if(v.ty==='tax'){const St=q=>S(q)+t,q1=(a-10-t)/(b+.8),pc=D(q1),pp=pc-t,R=t*q1,cs=(pc-50)*q1,ps=(50-pp)*q1;
+    o+=poly([[0,50],[q1,50],[q1,pc],[0,pc]],'dg-ab')+poly([[0,pp],[q1,pp],[q1,50],[0,50]],'dg-ag')+poly([[q1,pc],[50,50],[q1,pp]],'dg-aw')+curve(D,'dg-d')+curve(S,'dg-s')+curve(St,'dg-c3')
+     +dsh(q1,pc,'Pc','Q₂')+hl(pp,'Pp')+`<path d="M40 ${f(Y(50))} H${f(X(50))} V262" class="dg-dash"/>`+tx(0,50,'P₁','','end',-6,4)+tx(50,0,'Q₁','','middle',0,14)+dot(50,50)+dot(q1,pc)+end(D,'D','dg-dl')+end(S,'S','dg-sl')+end(St,'S + tax','dg-l3');
+    return[o,`A tax of ${t} per unit shifts supply up by ${t}. Consumers now pay ${r0(pc)} (was 50) and producers keep ${r0(pp)}. Quantity falls from 50 to ${r0(q1)}. Tax revenue is ${gb(R)}: consumers pay ${gb(cs)} of it (blue) and producers ${gb(ps)} (green). ${b>.8?'Demand is inelastic, so consumers pay most of the tax and quantity hardly falls.':b<.8?'Demand is elastic, so producers pay most of the tax and quantity falls a lot.':'Demand and supply are about equally elastic, so the burden is shared.'} The red triangle is the deadweight loss.`]}
+   const Ss=q=>S(q)-t,q1=(a-10+t)/(b+.8),pc=D(q1),pp=pc+t,cost=t*q1,cg=(50-pc)*(50+q1)/2,pg=(pp-50)*(50+q1)/2;
+   o+=poly([[0,50],[Math.min(50,q1),50],[q1,pc],[0,pc]],'dg-ab')+poly([[0,pp],[q1,pp],[50,50],[0,50]],'dg-ag')+poly([[50,50],[q1,pp],[q1,pc]],'dg-aw')+curve(D,'dg-d')+curve(S,'dg-s')+curve(Ss,'dg-c3')
+    +dsh(q1,pp,'Pp','Q₂')+hl(pc,'Pc')+`<path d="M40 ${f(Y(50))} H${f(X(50))} V262" class="dg-dash"/>`+tx(0,50,'P₁','','end',-6,4)+tx(50,0,'Q₁','','middle',0,14)+dot(50,50)+dot(q1,pc)+end(D,'D','dg-dl')+end(S,'S','dg-sl')+end(Ss,'S − subsidy','dg-l3');
+   return[o,`A subsidy of ${t} per unit shifts supply down by ${t}. Consumers now pay ${r0(pc)} (was 50) and producers receive ${r0(pp)} including the subsidy. Quantity rises from 50 to ${r0(q1)}. It costs the government ${gb(cost)}: consumers gain ${gb(cg)} (blue), producers gain ${gb(pg)} (green), and the red triangle is the deadweight loss. ${b>.8?'Demand is inelastic, so most of the subsidy goes to consumers as a lower price.':b<.8?'Demand is elastic, so most of the subsidy goes to producers.':''}`]}},
+ ped:{n:'Elasticity',t:'Price elasticity of demand and supply',
+  c:[{k:'ty',l:'Curve',o:[['d','Demand (PED) and total revenue'],['s','Supply (PES)']],d:'d'},{k:'e',l:'Elasticity (ignoring any minus sign)',min:.2,max:3,step:.1,d:.5,fm:v=>(+v).toFixed(1)}],
+  tip:'Draw inelastic curves steep and elastic curves shallow. For PED, shade the revenue gained and lost when price changes.',
+  draw(v){const e=+v.e,kind=Math.abs(e-1)<.05?'unitary elastic':e<1?'price inelastic':'price elastic';
+   if(v.ty==='s'){const s=q=>50*Math.pow(q/50,1/e),q2=50*Math.pow(1.2,e);
+    const o=ax('Price','Quantity')+curve(s,'dg-s',1,100,.25)+dsh(50,50,'P₁','')+dsh(q2,60,'P₂','')+tx(50,0,'Q₁','',q2>50?'end':'start',q2>50?-2:2,14)+tx(q2,0,'Q₂','',q2>50?'start':'end',q2>50?2:-2,14)+dot(50,50)+dot(q2,60)+end(s,'S','dg-sl');
+    return[o,`Supply is ${kind} (PES = ${e.toFixed(1)}). A 20% price rise from 50 to 60 raises quantity supplied from 50 to ${f(q2)} (${r0(100*(q2-50)/50)}%). Supply is more elastic with spare capacity, stocks, mobile factors of production and a longer time period.`]}
+   const d=q=>50*Math.pow(q/50,-1/e),q2=50*Math.pow(1.2,-e),r2=60*q2,ch=r2-2500;
+   const o=ax('Price','Quantity')+(q2<50?poly([[0,50],[q2,50],[q2,60],[0,60]],'dg-ag')+poly([[q2,0],[50,0],[50,50],[q2,50]],'dg-aw'):'')+curve(d,'dg-d',1,100,.25)+dsh(50,50,'P₁','')+dsh(q2,60,'P₂','')+tx(50,0,'Q₁','','start',2,14)+tx(q2,0,'Q₂','','end',-2,14)+dot(50,50)+dot(q2,60)+end(d,'D','dg-dl');
+   return[o,`Demand is ${kind} (PED = −${e.toFixed(1)}). A 20% price rise from 50 to 60 cuts quantity from 50 to ${f(q2)}, so total revenue ${Math.abs(ch)<5?'stays the same':ch>0?'rises':'falls'} from 2,500 to ${gb(r2)}. Green is revenue gained, red is revenue lost.`]}},
+ ext:{n:'Externalities',t:'Externalities and market failure',
+  c:[{k:'ty',l:'Type',o:[['np','Negative production (e.g. pollution)'],['nc','Negative consumption (e.g. smoking)'],['pp','Positive production (e.g. training)'],['pc','Positive consumption (e.g. vaccines)']],d:'np'},{k:'e',l:'Size of the external cost or benefit',min:6,max:36,step:2,d:20,fm:v=>v},{k:'pol',l:'Government policy',o:[['no','None'],['yes','Tax or subsidy equal to the externality']],d:'no'}],
+  tip:'Label Qm (market) and Q* (social optimum). The welfare loss triangle always points towards the social optimum. Costs: MPC/MSC. Benefits: MPB/MSB.',
+  draw(v){const e=+v.e,pol=v.pol==='yes',ty=v.ty;let o=ax('Price, costs and benefits','Quantity'),info='';
+   if(ty==='np'){const ms=q=>sP(q)+e,qs=(80-e)/1.6,ps=dP(qs);
+    o+=(pol?'':poly([[qs,ps],[50,50+e],[50,50]],'dg-aw'))+curve(dP,'dg-d')+curve(pol?q=>sP(q):sP,pol?'dg-old':'dg-s')+curve(ms,'dg-c3')+(pol?'':dsh(50,50,'Pm','Qm')+dot(50,50))+dsh(qs,ps,'P*','Q*')+dot(qs,ps)+end(dP,'D = MPB = MSB','dg-dl')+end(sP,'MPC','dg-sl')+end(ms,pol?'MSC = MPC + tax':'MSC','dg-l3');
+    info=pol?`A tax of ${e} per unit makes producers pay the external cost, so their costs rise to MSC and output falls to the social optimum Q* = ${r0(qs)}. The externality is internalised and the welfare loss is gone. (In practice the external cost is hard to measure.)`:`The market produces Qm = 50 where MPB = MPC, but the social optimum is Q* = ${r0(qs)} where MSB = MSC. Over-production of ${r0(50-qs)} units creates the red welfare loss.`}
+   if(ty==='nc'){const mb=q=>dP(q)-e,qs=(80-e)/1.6,ps=sP(qs),st=q=>sP(q)+e;
+    o+=(pol?'':poly([[qs,ps],[50,50],[50,50-e]],'dg-aw'))+curve(dP,'dg-d')+curve(sP,'dg-s')+curve(mb,'dg-c3')+(pol?curve(st,'dg-c4')+end(st,'S + tax','dg-l4'):'')+(pol?'':dsh(50,50,'Pm','Qm')+dot(50,50))+dsh(qs,pol?dP(qs):ps,pol?'P₂':'P*','Q*')+dot(qs,pol?dP(qs):ps)+end(dP,'D = MPB','dg-dl')+end(sP,'S = MPC = MSC','dg-sl')+end(mb,'MSB','dg-l3');
+    info=pol?`A tax of ${e} per unit raises the price consumers pay, so consumption falls to the social optimum Q* = ${r0(qs)}. Other options: banning it, regulation, or information campaigns to correct the information failure.`:`Consumers buy Qm = 50 where MPB = MPC, but the harm to others means MSB is below MPB. The social optimum is Q* = ${r0(qs)} where MSB = MSC. Over-consumption of ${r0(50-qs)} units creates the red welfare loss.`}
+   if(ty==='pp'){const mc=q=>sP(q)-e,qs=(80+e)/1.6,ps=dP(qs);
+    o+=(pol?'':poly([[50,50],[qs,ps],[50,50-e]],'dg-aw'))+curve(dP,'dg-d')+curve(sP,pol?'dg-old':'dg-s')+curve(mc,'dg-c3')+(pol?'':dsh(50,50,'Pm','Qm')+dot(50,50))+dsh(qs,ps,'P*','Q*')+dot(qs,ps)+end(dP,'D = MPB = MSB','dg-dl')+end(sP,'MPC','dg-sl')+end(mc,pol?'MSC = MPC − subsidy':'MSC','dg-l3');
+    info=pol?`A subsidy of ${e} per unit lowers producers’ costs to MSC, so output rises to the social optimum Q* = ${r0(qs)} and the welfare loss is gone.`:`Firms produce Qm = 50 where MPB = MPC, but their production also benefits others, so MSC is below MPC. The social optimum is Q* = ${r0(qs)}. Under-production of ${r0(qs-50)} units creates the red welfare loss.`}
+   if(ty==='pc'){const mb=q=>dP(q)+e,qs=(80+e)/1.6,ps=sP(qs),sb=q=>sP(q)-e;
+    o+=(pol?'':poly([[50,50],[qs,ps],[50,50+e]],'dg-aw'))+curve(dP,'dg-d')+curve(sP,'dg-s')+curve(mb,'dg-c3')+(pol?curve(sb,'dg-c4')+end(sb,'S − subsidy','dg-l4'):'')+(pol?'':dsh(50,50,'Pm','Qm')+dot(50,50))+dsh(qs,pol?dP(qs):ps,pol?'P₂':'P*','Q*')+dot(qs,pol?dP(qs):ps)+end(dP,'D = MPB','dg-dl')+end(sP,'S = MPC = MSC','dg-sl')+end(mb,'MSB','dg-l3');
+    info=pol?`A subsidy of ${e} per unit lowers the price, so consumption rises to the social optimum Q* = ${r0(qs)}. Free provision (e.g. free vaccines) or information campaigns are other options.`:`People consume Qm = 50 where MPB = MPC, but their consumption also benefits others, so MSB is above MPB. The social optimum is Q* = ${r0(qs)}. Under-consumption of ${r0(qs-50)} units creates the red welfare loss.`}
+   return[o,info]}},
+ cost:{n:'Cost curves',t:'Cost curves',
+  c:[{k:'v',l:'Show',o:[['sr','Short run: AFC, AVC, ATC and MC'],['lr','Long run: LRAC and economies of scale']],d:'sr'},{k:'F',l:'Fixed costs (short run)',min:300,max:1200,step:50,d:600,fm:v=>v<600?'lower':v>600?'higher':'starting level'},{k:'vc',l:'Variable costs, e.g. wages (short run)',min:-30,max:30,step:5,d:0,fm:v=>v?(v>0?'+':'')+v+'%':'starting level'},{k:'x',l:'External economies of scale (long run)',min:0,max:16,step:2,d:0,fm:v=>v?'LRAC down '+v:'none'}],
+  tip:'MC always cuts AVC and ATC at their lowest points. In the long run, draw LRAC as the envelope of the short-run AC curves and mark the minimum efficient scale (MES).',
+  draw(v){
+   if(v.v==='lr'){const x=+v.x,L0=q=>q<30?30+.04*(30-q)**2:q<=65?30:30+.05*(q-65)**2,L=q=>L0(q)-x,dL=q=>q<30?-.08*(30-q):q<=65?0:.1*(q-65);
+    let o=ax('Costs','Output')+(x?curve(L0,'dg-old'):'');[12,22,47,76,86].forEach(qi=>{o+=curve(q=>L(qi)+dL(qi)*(q-qi)+.07*(q-qi)**2,'dg-c4',Math.max(1,qi-15),qi+15)});
+    o+=curve(L,'dg-d')+vl(30,L(30))+tx(30,0,'MES','','middle',0,14)+end(L,x?'LRAC₂':'LRAC','dg-dl')+tx(13,L(13)+12,'Economies','','middle',0,0)+tx(47,L(47)+10,'Constant returns','','middle',0,0)+tx(80,L(80)+12,'Diseconomies','','end',0,0);
+    return[o,`Average costs fall up to the minimum efficient scale (output 30) because of internal economies of scale, e.g. bulk buying, specialisation and cheaper finance. Between 30 and 65 there are constant returns. Beyond 65, diseconomies (e.g. poor communication and motivation) push LRAC up. Each green curve is a short-run AC for one size of firm.${x?` External economies of scale (e.g. a better local skilled workforce or suppliers) shift the whole LRAC down by ${x}.`:' Internal economies are a movement along LRAC; external economies shift it down.'}`]}
+   const F=+v.F,m=1+v.vc/100,AVC=q=>m*(36-.9*q+.012*q*q),MC=q=>m*(36-1.8*q+.036*q*q),AFC=q=>F/q,ATC=q=>AFC(q)+AVC(q),ch=F!==600||v.vc!=0;
+   let qa=5,amin=1e9;for(let q=5;q<=100;q+=.25)if(ATC(q)<amin){amin=ATC(q);qa=q}
+   let o=ax('Costs','Output')+(ch?curve(q=>600/q+36-.9*q+.012*q*q,'dg-old',4):'')+(v.vc!=0?curve(q=>36-1.8*q+.036*q*q,'dg-old'):'')+curve(AFC,'dg-c4',4)+curve(AVC,'dg-c3',1)+curve(ATC,'dg-d',4)+curve(MC,'dg-s',1)
+    +dot(37.5,AVC(37.5))+dot(qa,amin)+vl(qa,amin)+tx(qa,0,'Q','','middle',0,14)+tx(97,AFC(97),'AFC','dg-l4','end',0,-6)+tx(97,AVC(97),'AVC','dg-l3','end',0,16)+tx(97,ATC(97),'ATC','dg-dl','end',0,-6)+end(MC,'MC','dg-sl');
+   return[o,`MC cuts AVC (at output 38) and ATC (at output ${r0(qa)}) at their lowest points. ATC is lowest at ${r0(amin)}. AFC keeps falling as fixed costs are spread over more output.${F!==600?` ${F>600?'Higher':'Lower'} fixed costs shift AFC and ATC ${F>600?'up':'down'} but leave MC and AVC unchanged, so the profit-maximising output doesn’t change.`:''}${v.vc!=0?` ${v.vc>0?'Higher':'Lower'} variable costs shift MC, AVC and ATC ${v.vc>0?'up':'down'}.`:''}`]}},
+ rev:{n:'Revenue curves',t:'Revenue curves',
+  c:[{k:'ty',l:'Firm',o:[['mk','Price maker (downward-sloping demand)'],['tk','Price taker (perfect competition)']],d:'mk'},{k:'ds',l:'Change in demand',min:-20,max:20,step:2,d:0,fm:v=>v>0?'increase':v<0?'decrease':'none'}],
+  tip:'For a price maker, MR falls twice as steeply as AR and cuts the quantity axis halfway along. Total revenue is greatest where MR = 0.',
+  draw(v){const ds=+v.ds;
+   if(v.ty==='tk'){const p=50+ds;const o=ax('Costs and revenue','Output')+(ds?ln(0,50,100,50,'dg-old'):'')+ln(0,p,100,p,'dg-d')+tx(100,p,'P = D = AR = MR','dg-dl','end',0,-6)+tx(0,p,'P','','end',-6,4);
+    return[o,`A price taker sells any amount at the market price of ${p}, so AR = MR = ${p} and total revenue rises in a straight line (TR = ${p} × Q).${ds?` A ${ds>0?'rise':'fall'} in market demand changes the market price, which shifts the firm’s AR = MR line ${ds>0?'up':'down'}.`:' Only a change in market demand or supply can change the price it gets.'}`]}
+   const a=90+ds,AR=q=>a-.9*q,MR=q=>a-1.8*q,qu=a/1.8,pu=AR(qu);
+   const o=ax('Costs and revenue','Output')+(ds?curve(q=>90-.9*q,'dg-old')+curve(q=>90-1.8*q,'dg-old'):'')+curve(AR,'dg-d')+curve(MR,'dg-c3')+vl(qu,pu)+dot(qu,pu)+tx(qu,0,'Q','','middle',0,14)
+    +tx(qu*.45,AR(qu*.45),'Elastic','','start',6,-8)+tx(qu,pu,'PED = −1','','start',8,-8)+tx(Math.min(qu*1.5,95),AR(Math.min(qu*1.5,95)),'Inelastic','','start',6,-8)+end(AR,'AR = D','dg-dl')+tx(qu*.75,MR(qu*.75),'MR','dg-l3','end',-6,4);
+   return[o,`A price maker must cut its price to sell more, so MR falls twice as fast as AR. Where MR is positive, demand is elastic and a price cut raises total revenue. At output ${r0(qu)}, MR = 0, PED = −1 and total revenue is at its maximum (${gb(qu*pu)}). Beyond that, demand is inelastic and a price cut lowers revenue.${ds?` The ${ds>0?'rise':'fall'} in demand shifts AR and MR ${ds>0?'right':'left'}.`:''}`]}},
+ mono:{n:'Monopoly',t:'Monopoly: objectives and efficiency',
+  c:[{k:'show',l:'Show',o:[['pm','Profit maximisation (MC = MR)'],['dwl','Welfare loss compared with perfect competition'],['rm','Revenue maximisation (MR = 0)'],['sm','Sales maximisation (AC = AR)']],d:'pm'},{k:'F',l:'Average cost level',min:300,max:2000,step:50,d:700,fm:v=>v<1000?'low':v<1600?'medium':'high'},{k:'ds',l:'Change in demand',min:-16,max:16,step:2,d:0,fm:v=>v>0?'increase':v<0?'decrease':'none'}],
+  tip:'Find output where MC = MR first, go up to AR for the price, then shade the profit box between AR and AC.',
+  draw(v){const F=+v.F,a=90+(+v.ds),AR=q=>a-.8*q,MR=q=>a-1.6*q,MC=q=>10+.8*q,AC=q=>F/q+10+.4*q,qm=(a-10)/2.4,pm=AR(qm);
+   let o=ax('Costs and revenue','Quantity');const base=()=>(+v.ds?curve(q=>90-.8*q,'dg-old'):'')+curve(AR,'dg-d')+curve(MR,'dg-c3',0,a/1.6)+curve(MC,'dg-s')+curve(AC,'dg-c4',3)+end(AR,'AR = D','dg-dl')+tx(a/1.6*.9,MR(a/1.6*.9),'MR','dg-l3','end',-6,4)+end(MC,'MC','dg-sl')+tx(97,AC(97),'AC','dg-l4','end',0,16);
+   const box=(q,p,lab)=>{const c=AC(q),pr=(p-c)*q;return[poly([[0,p],[q,p],[q,c],[0,c]],pr>=-20?'dg-ag':'dg-aw')+dsh(q,p,'P',lab)+hl(c,'AC'),pr]};
+   const ptxt=pr=>Math.abs(pr)<20?'normal profit':pr>0?`supernormal profit of ${gb(pr)}`:`a loss of ${gb(-pr)}`;
+   if(v.show==='dwl'){const qc=(a-10)/1.6,pc=AR(qc);o+=poly([[qm,pm],[qc,pc],[qm,MC(qm)]],'dg-aw')+base()+dsh(qm,pm,'Pm','Qm')+dsh(qc,pc,'Pc','Qc')+dot(qm,pm)+dot(qc,pc)+dot(qm,MC(qm));
+    return[o,`The monopolist restricts output to Qm = ${r0(qm)} and charges ${r0(pm)}. A competitive industry with the same costs would produce where P = MC: Qc = ${r0(qc)} at ${r0(pc)}. The red triangle is the deadweight welfare loss from this misallocation of resources (P > MC, so allocatively inefficient). Economies of scale could mean the monopolist’s costs are lower than this, though.`]}
+   if(v.show==='rm'){const qr=a/1.6,pr0=AR(qr),[b,pr]=box(qr,pr0,'Qr');o+=b+base()+vl(qm,pm)+tx(qm,0,'Qπ','','middle',0,14)+dot(qr,pr0);
+    return[o,`A revenue maximiser produces where MR = 0: output ${r0(qr)} at price ${r0(pr0)}, more than the profit-maximising ${r0(qm)}. It makes ${ptxt(pr)}. Managers may aim for this if their pay is linked to sales (a principal–agent problem).`]}
+   if(v.show==='sm'){let qs=0;for(let q=99;q>=1;q-=.1)if(AR(q)>=AC(q)){qs=q;break}
+    if(!qs){o+=base();return[o,'Average cost is above average revenue at every output, so the firm can’t cover its costs. Lower the cost level.']}
+    o+=base()+dsh(qs,AR(qs),'P','Qs')+dot(qs,AR(qs))+vl(qm,pm)+tx(qm,0,'Qπ','','middle',0,14);
+    return[o,`A sales maximiser produces as much as it can without making a loss: where AC = AR, at output ${r0(qs)} and price ${r0(AR(qs))}. It earns only normal profit. Firms may do this to grow market share or deter new entrants.`]}
+   const[b,pr]=box(qm,pm,'Q');o+=b+base()+`<path d="M${f(X(qm))} ${f(Y(MC(qm)))} V262" class="dg-dash"/>`+dot(qm,MC(qm))+dot(qm,pm);
+   return[o,`Profit is maximised at Q = ${r0(qm)} where MC = MR, sold at price ${r0(pm)} (read from AR). Average cost there is ${r0(AC(qm))}, so the firm makes ${ptxt(pr)}. Price is above MC, so it is allocatively inefficient, and it isn’t producing at minimum AC.${+v.ds?` The ${+v.ds>0?'rise':'fall'} in demand shifts AR and MR ${+v.ds>0?'right, raising price, output and profit':'left, cutting price, output and profit'}.`:''}`]}},
+ monoc:{n:'Monopolistic competition',t:'Monopolistic competition: short run to long run',
+  c:[{k:'t',l:'Time (new firms entering)',min:0,max:100,step:5,d:0,fm:v=>v<=0?'short run':v>=100?'long run':v+'% of the way'}],
+  tip:'In the long run, draw AR just touching (tangent to) AC at the profit-maximising output, so price = AC and profit is normal. Output is below the minimum of AC: excess capacity.',
+  draw(v){const t=+v.t/100,F=700,a=90-17.4*t,b=.8+.2*t,AR=q=>a-b*q,MR=q=>a-2*b*q,MC=q=>10+.8*q,AC=q=>F/q+10+.4*q,q1=(a-10)/(2*b+.8),p1=AR(q1),c1=AC(q1),pr=(p1-c1)*q1,qmin=Math.sqrt(F/.4);
+   const o=ax('Costs and revenue','Output')+(t?curve(q=>90-.8*q,'dg-old'):'')+poly([[0,p1],[q1,p1],[q1,c1],[0,c1]],Math.abs(pr)<20?'dg-ab':'dg-ag')+curve(AR,'dg-d')+curve(MR,'dg-c3',0,a/(2*b))+curve(MC,'dg-s')+curve(AC,'dg-c4',3)
+    +dsh(q1,p1,'P','Q')+(pr>20?hl(c1,'AC'):'')+`<path d="M${f(X(q1))} ${f(Y(MC(q1)))} V262" class="dg-dash"/>`+dot(q1,p1)+dot(q1,MC(q1))+(t>.9?vl(qmin,AC(qmin))+tx(qmin,0,'Min AC','','middle',0,14)+ln(q1,1.5,qmin,1.5,'dg-gap'):'')
+    +end(AR,t?'AR₂ = D₂':'AR = D','dg-dl')+tx(a/(2*b)*.85,MR(a/(2*b)*.85),'MR','dg-l3','end',-6,4)+end(MC,'MC','dg-sl')+tx(97,AC(97),'AC','dg-l4','end',0,16);
+   return[o,Math.abs(pr)<20?`Long run: new firms have entered until each firm’s demand has fallen and become more elastic, so AR just touches AC. Price (${r0(p1)}) = AC, so only normal profit is made. Output (${r0(q1)}) is below the lowest point of AC (${r0(qmin)}), so there is excess capacity and the firm isn’t productively efficient; P > MC, so it isn’t allocatively efficient either.`
+    :`Short run: the firm produces where MC = MR (${r0(q1)} units at ${r0(p1)}) and makes supernormal profit of ${gb(pr)} (green). Low barriers to entry mean new firms join, taking customers, so each firm’s demand shifts left. Move the slider to the long run.`]}},
+ kink:{n:'Kinked demand',t:'Oligopoly: the kinked demand curve',
+  c:[{k:'mc',l:'Change in marginal cost',min:-16,max:20,step:2,d:0,fm:v=>v?(v>0?'+':'')+v:'none'}],
+  tip:'Rivals match price cuts but not price rises, so demand is elastic above the kink and inelastic below. Draw the gap in MR directly under the kink.',
+  draw(v){const mc=+v.mc,ARu=q=>65-.3*q,ARl=q=>85-.7*q,MRu=q=>65-.6*q,MRl=q=>85-1.4*q,MC=q=>mc+.6*q-5,m50=25+mc;let q=50,p=50;
+   if(m50>35){q=(70-mc)/1.2;p=ARu(q)}else if(m50<15){q=(90-mc)/2;p=ARl(q)}
+   const o=ax('Costs and revenue','Output')+curve(ARu,'dg-d',0,50)+curve(ARl,'dg-d',50,100)+curve(MRu,'dg-c3',0,50)+curve(MRl,'dg-c3',50,61)+`<path d="M${f(X(50))} ${f(Y(35))} V${f(Y(15))}" class="dg-c3" stroke-dasharray="4 4"/>`
+    +(mc?curve(q=>.6*q-5,'dg-old',8):'')+curve(MC,'dg-s')+dsh(q,p,'P','Q')+dot(q,p)+tx(100,ARl(100),'AR = D','dg-dl','end',0,-8)+tx(30,MRu(30),'MR','dg-l3','start',4,14)+end(MC,mc?'MC₂':'MC','dg-sl')+tx(12,ARu(12),'Elastic','','start',0,-8)+tx(72,ARl(72),'Inelastic','','start',6,-6);
+   return[o,m50>=15&&m50<=35?`MC = MR inside the gap in MR (between 15 and 35), so the firm keeps its price at 50 and output at 50.${mc?' Even though costs have changed, price stays the same: prices in oligopoly are sticky.':' Change MC: as long as it stays in the gap, price doesn’t move.'} Firms compete on non-price factors instead, such as advertising and quality.`
+    :`MC has moved outside the gap, so the firm finally changes its price, to ${r0(p)}, with output ${r0(q)}. Only big cost changes shift prices in oligopoly.`]}},
+ pd:{n:'Price discrimination',t:'Third-degree price discrimination',
+  c:[{k:'mc',l:'Marginal cost (constant)',min:6,max:40,step:1,d:20,fm:v=>v}],
+  tip:'Draw the two markets side by side with the same MC. In each market output is where MR = MC. The less elastic market pays the higher price.',
+  draw(v){const mc=+v.mc,XL=q=>40+q*2.4,XR=q=>200+q*1.4,pl=(Xf,fn,a,b,cls)=>{const pts=[];for(let q=a;q<=b+1e-9;q+=.5){const p=fn(q);if(p>=0&&p<=100)pts.push(`${f(Xf(q))},${f(Y(p))}`)}return`<polyline class="${cls}" fill="none" points="${pts.join(' ')}"/>`};
+   const t=(x,y,s,cls='',a='start')=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" class="dg-l ${cls}">${s}</text>`;
+   const qa=Math.max(0,(90-mc)/3.2),pa=90-1.6*qa,qb=Math.max(0,50-mc),pb=50-.5*qb,rect=(Xf,q,p)=>`<polygon class="dg-ag" points="${f(Xf(0))},${f(Y(p))} ${f(Xf(q))},${f(Y(p))} ${f(Xf(q))},${f(Y(mc))} ${f(Xf(0))},${f(Y(mc))}"/>`,dd=(Xf,q,p,lab)=>`<path d="M${f(Xf(0))} ${f(Y(p))} H${f(Xf(q))} V262" class="dg-dash"/>${t(Xf(0)-4,Y(p)+4,lab,'','end')}<circle cx="${f(Xf(q))}" cy="${f(Y(p))}" r="4" class="dg-pt"/>`;
+   const o=`<path d="M40 10 V262 H175 M200 10 V262 H345" class="dg-ax"/>${t(14,16,'Price')}${t(108,282,'Market A: inelastic','','middle')}${t(272,282,'Market B: elastic','','middle')}`
+    +rect(XL,qa,pa)+rect(XR,qb,pb)+pl(XL,q=>90-1.6*q,0,56,'dg-d')+pl(XL,q=>90-3.2*q,0,28,'dg-c3')+pl(XR,q=>50-.5*q,0,100,'dg-d')+pl(XR,q=>50-q,0,50,'dg-c3')
+    +`<line x1="40" x2="175" y1="${f(Y(mc))}" y2="${f(Y(mc))}" class="dg-s"/><line x1="200" x2="345" y1="${f(Y(mc))}" y2="${f(Y(mc))}" class="dg-s"/>`+t(172,Y(mc)-5,'MC','dg-sl','end')+t(342,Y(mc)-5,'MC','dg-sl','end')
+    +dd(XL,qa,pa,'Pa')+dd(XR,qb,pb,'Pb')+t(XL(32)+6,Y(90-1.6*32),'AR','dg-dl')+t(XL(12)+6,Y(90-3.2*12)+4,'MR','dg-l3')+t(XR(80),Y(50-40)-6,'AR','dg-dl')+t(XR(36),Y(14)+14,'MR','dg-l3');
+   return[o,`The firm splits buyers into two markets and sets MR = MC in each. Market A has inelastic demand (e.g. peak-time or business travellers), so it pays ${r0(pa)}; market B is more price elastic (e.g. students or off-peak), so it pays ${r0(pb)}. Profit (green) is ${gb((pa-mc)*qa+(pb-mc)*qb)}, more than one price would give. It needs market power, different PEDs and a way to stop resale between markets.`]}},
+ lab:{n:'Labour market',t:'The labour market',
+  c:[{k:'ty',l:'Market',o:[['comp','Competitive market'],['mono','Monopsony employer']],d:'comp'},{k:'dl',l:'Labour demand shift (competitive)',min:-24,max:24,step:2,d:0,fm:sh},{k:'sl',l:'Labour supply shift (competitive)',min:-24,max:24,step:2,d:0,fm:sh},{k:'w',l:'National minimum wage or union wage',min:30,max:75,step:1,d:30,fm:v=>v<=30?'none':v}],
+  tip:'Label the axes Wage rate and Quantity of labour. In monopsony, employment is where MCL = MRP, but the wage is read from ACL.',
+  draw(v){const W=+v.w;let o=ax('Wage rate','Quantity of labour');
+   if(v.ty==='comp'){const dl=+v.dl,sl=+v.sl,D=q=>90-.8*(q-dl),S=q=>10+.8*(q-sl),qe=(80+.8*dl+.8*sl)/1.6,we=D(qe),on=W>we+.5,qd=dl+(90-W)/.8,qs=sl+(W-10)/.8,mv=dl||sl;
+    o+=(mv?curve(dP,'dg-old')+curve(sP,'dg-old'):'')+curve(D,'dg-d')+curve(S,'dg-s')+end(D,dl?'D₂ = MRP₂':'D = MRP','dg-dl')+end(S,sl?'S₂':'S','dg-sl');
+    if(on)o+=ln(0,W,100,W,'dg-pc')+tx(100,W,'Minimum wage','','end',0,-6)+ln(Math.max(0,qd),W-5,Math.min(100,qs),W-5,'dg-gap')+tx((qd+qs)/2,W-5,'Unemployment','','middle',0,16)+dot(qd,W);else o+=dsh(qe,we,'W','L')+dot(qe,we);
+    const why=(dl?` Labour demand ${dl>0?'rose':'fell'} (e.g. ${dl>0?'higher productivity or a higher price for the product raises MRP':'lower productivity or falling demand for the product'}).`:'')+(sl?` Labour supply ${sl>0?'rose':'fell'} (e.g. ${sl>0?'immigration, more training or lower benefits':'emigration, longer training or better pay elsewhere'}).`:'');
+    return[o,on?`A minimum (or union) wage of ${W} is above the market wage of ${r0(we)}. Firms employ ${r0(qd)} workers but ${r0(qs)} want to work, so ${r0(qs-qd)} are unemployed.${why}`:`The market clears at wage ${r0(we)} with ${r0(qe)} employed.${mv?` It was 50 and 50.${why}`:' Shift demand or supply, or set a minimum wage above the market wage.'}`]}
+   const mcl=q=>10+1.6*q,qm=80/2.4,wm=sP(qm),on=W>wm,L=on?(W<=50?(W-10)/.8:(90-W)/.8):qm;
+   o+=curve(dP,'dg-d')+curve(sP,'dg-s')+curve(mcl,'dg-c3')+end(dP,'MRP = D','dg-dl')+end(sP,'ACL = S','dg-sl')+end(mcl,'MCL','dg-l3');
+   if(on)o+=ln(0,W,100,W,'dg-pc')+tx(100,W,'Minimum wage','','end',0,-6)+dsh(L,W,'','L')+dot(L,W);
+   else o+=dsh(qm,wm,'Wm','Lm')+`<path d="M${f(X(qm))} ${f(Y(wm))} V${f(Y(dP(qm)))}" class="dg-dash"/>`+dot(qm,dP(qm))+dot(qm,wm)+dot(50,50);
+   return[o,on?`With a minimum wage of ${W}, the monopsonist can no longer push wages down, so employment ${L>qm+.5?'rises':'falls'} from ${r0(qm)} to ${r0(L)}. ${W<=50?'A minimum wage up to the competitive level (50) raises both pay and jobs.':'Set above 50, it starts to cut jobs again.'}`:`The monopsonist hires ${r0(qm)} workers where MCL = MRP, and pays only ${r0(wm)} (read from ACL). A competitive market would pay 50 and hire 50. Raise the minimum wage to see what happens.`]}},
+ cad:{n:'Comparative advantage',t:'Absolute and comparative advantage',
+  c:[{k:'fb',l:'Country B: most food it can make',min:20,max:90,step:5,d:40,fm:v=>v},{k:'cb',l:'Country B: most cloth it can make',min:20,max:90,step:5,d:80,fm:v=>v}],
+  tip:'Work out the opportunity cost of one unit of each good in each country. The country with the lower opportunity cost has the comparative advantage and should specialise in that good.',
+  draw(v){const fa=80,ca=60,fb=+v.fb,cb=+v.cb,oa=ca/fa,ob=cb/fb;
+   const o=ax('Cloth','Food')+ln(0,ca,fa,0,'dg-d')+ln(0,cb,fb,0,'dg-s')+tx(fa*.55,ca*.45,'Country A','dg-dl','start',6,-4)+tx(fb*.35,cb*.65,'Country B','dg-sl','start',6,-4)+tx(0,ca,ca,'','end',-6,4)+tx(0,cb,cb,'','end',-6,4)+tx(fa,0,fa,'','middle',0,14)+tx(fb,0,fb,'','middle',0,14);
+   const abs=`Absolute advantage: ${fa>fb?'A':fa<fb?'B':'neither country'} in food and ${ca>cb?'A':ca<cb?'B':'neither country'} in cloth.`;
+   if(Math.abs(oa-ob)<.005)return[o,`${abs} One unit of food costs the same (${oa.toFixed(2)} cloth) in both countries, so there’s no comparative advantage and no gain from specialising and trading.`];
+   const fA=oa<ob;return[o,`${abs} One unit of food costs ${oa.toFixed(2)} cloth in A and ${ob.toFixed(2)} cloth in B, so ${fA?'A':'B'} has the comparative advantage in food and ${fA?'B':'A'} in cloth. If each specialises and they trade at between ${Math.min(oa,ob).toFixed(2)} and ${Math.max(oa,ob).toFixed(2)} cloth per unit of food, both can consume beyond their own PPF.`]}},
+ cycle:{n:'Economic cycle',t:'The economic cycle and trend growth',
+  c:[{k:'amp',l:'Size of the swings',min:3,max:16,step:1,d:11,fm:v=>v},{k:'tr',l:'Productive potential',o:[['same','Unchanged'],['up','Increases halfway (trend gets steeper)']],d:'same'}],
+  tip:'Draw a straight trend line and actual GDP waving around it. Label boom, recession, slump (trough) and recovery, and the positive and negative output gaps.',
+  draw(v){const a=+v.amp,up=v.tr==='up',T=q=>24+.36*q+(up&&q>55?.3*(q-55):0),A=q=>T(q)+a*Math.sin(2*Math.PI*q/40);
+   let o=ax('Real GDP','Time');const pos=[],neg=[];
+   for(let q=0;q<100;q+=10){const sg=Math.sin(2*Math.PI*(q+5)/40)>0,pts=[];for(let x=q;x<=q+10+1e-9;x+=.5)pts.push([x,A(x)]);for(let x=q+10;x>=q-1e-9;x-=.5)pts.push([x,T(x)]);(sg?pos:neg).push(poly(pts,sg?'dg-ab':'dg-aw'))}
+   o+=pos.join('')+neg.join('')+(up?curve(q=>24+.36*q,'dg-old',55,100):'')+curve(T,'dg-s',0,100,.5)+curve(A,'dg-d',0,100,.5)+tx(10,A(10),'Boom','','middle',0,-8)+tx(22,A(22),'Recession','','start',8,4)+tx(30,A(30),'Slump','','middle',0,16)+tx(40,A(40),'Recovery','','end',-8,-6)
+    +tx(100,T(100),up?'New trend':'Trend growth','dg-sl','end',0,18)+tx(97,A(97),'Actual GDP','dg-dl','end',0,-8);
+   return[o,`Actual GDP swings around the trend (the long-run growth rate). Blue shows positive output gaps: actual GDP is above potential, so firms run at full stretch and inflation rises. Red shows negative output gaps: spare capacity and rising unemployment.${up?' Halfway along, productive potential grows faster (e.g. new technology, investment or a more skilled workforce), so the trend line gets steeper.':''}`]}},
+ mon:{n:'Money market',t:'The money market and loanable funds',
+  c:[{k:'ty',l:'Diagram',o:[['mm','Money market (money supply fixed by the central bank)'],['lf','Loanable funds (crowding out)']],d:'mm'},{k:'ds',l:'Demand shift',min:-30,max:30,step:2,d:0,fm:sh},{k:'ss',l:'Supply shift',min:-30,max:30,step:2,d:0,fm:sh}],
+  tip:'Label the axes Interest rate and Quantity of money (or loanable funds). The money supply is drawn vertical because the central bank sets it.',
+  draw(v){const ds=+v.ds,ss=+v.ss,D=q=>90-.8*(q-ds);let o=ax('Interest rate','Quantity of money');
+   if(v.ty==='mm'){const qs=50+ss,r=D(qs);o+=(ds?curve(dP,'dg-old'):'')+(ss?ln(50,0,50,100,'dg-old'):'')+curve(D,'dg-d')+ln(qs,0,qs,100,'dg-s')+tx(qs,96,ss?'Ms₂':'Ms','dg-sl','start',6,0)+end(D,ds?'Md₂':'Md','dg-dl')+dsh(qs,r,ds||ss?'r₂':'r','')+dot(qs,r);
+    return[o,`The interest rate is ${r0(r)}${ds||ss?' (was 50)':''}. ${ss>0?'A bigger money supply (e.g. quantitative easing) lowers interest rates. ':ss<0?'A smaller money supply raises interest rates. ':''}${ds>0?'Higher demand for money (e.g. more transactions as incomes rise) pushes interest rates up.':ds<0?'Lower demand for money lets interest rates fall.':''}${!ds&&!ss?'Shift money demand or the money supply to see the interest rate change.':''}`]}
+   o=ax('Interest rate','Quantity of loanable funds');const S=q=>10+.8*(q-ss),qe=(80+.8*ds+.8*ss)/1.6,r=D(qe),qp=(90-r)/.8;
+   o+=(ds||ss?curve(dP,'dg-old')+curve(sP,'dg-old'):'')+curve(D,'dg-d')+curve(S,'dg-s')+end(D,ds?'D₂':'D','dg-dl')+end(S,ss?'S₂ (saving)':'S (saving)','dg-sl')+dsh(qe,r,ds||ss?'r₂':'r','')+dot(qe,r)
+    +(ds>0&&qp<50?ln(qp,1.5,50,1.5,'dg-gap')+tx((qp+50)/2,0,'Crowded out','','middle',0,14):'');
+   return[o,ds>0?`Extra government borrowing raises the demand for loanable funds, pushing the interest rate up to ${r0(r)}. At that rate firms only want to borrow ${r0(qp)} (was 50), so ${r0(50-qp)} of private investment is crowded out. Keynesians argue this is small when there is spare capacity.`:`The interest rate is ${r0(r)}${ds||ss?' (was 50)':''}, where the demand for loanable funds equals saving.${ss>0?' More saving lowers interest rates and encourages investment.':ss<0?' Less saving raises interest rates.':''}${ds<0?' Lower borrowing demand lets interest rates fall.':''}`]}},
+ fx:{n:'Exchange rates',t:'The foreign exchange market',
+  c:[{k:'ds',l:'Demand for the pound',min:-30,max:30,step:2,d:0,fm:sh},{k:'ss',l:'Supply of the pound',min:-30,max:30,step:2,d:0,fm:sh},{k:'pg',l:'Exchange rate system',o:[['fl','Floating'],['hi','Fixed above the market rate'],['lo','Fixed below the market rate']],d:'fl'}],
+  tip:'Label the axes Price of £ (exchange rate) and Quantity of £. Demand for £ comes from foreigners buying UK exports and assets; supply comes from UK buyers of imports and foreign assets.',
+  draw(v){const ds=+v.ds,ss=+v.ss,D=q=>90-.8*(q-ds),S=q=>10+.8*(q-ss),qe=(80+.8*ds+.8*ss)/1.6,e=D(qe),mv=ds||ss;let o=ax('Price of £','Quantity of £')+(mv?curve(dP,'dg-old')+curve(sP,'dg-old'):'')+curve(D,'dg-d')+curve(S,'dg-s')+end(D,ds?'D₂ of £':'D of £','dg-dl')+end(S,ss?'S₂ of £':'S of £','dg-sl');
+   if(v.pg!=='fl'){const pe=v.pg==='hi'?e+12:e-12,qd=ds+(90-pe)/.8,qs=ss+(pe-10)/.8;o+=ln(0,pe,100,pe,'dg-pc')+tx(100,pe,'Fixed rate','','end',0,-6)+ln(Math.min(qd,qs),pe-5,Math.max(qd,qs),pe-5,'dg-gap')+tx((qd+qs)/2,pe-5,qs>qd?'Excess supply':'Excess demand','','middle',0,16)+dot(qe,e);
+    return[o,qs>qd?`At the fixed rate there is excess supply of £${r0(qs-qd)}. To hold the rate, the central bank must buy pounds using its foreign currency reserves, or raise interest rates to attract more demand for the pound.`:`At the fixed rate there is excess demand of £${r0(qd-qs)}. The central bank must sell pounds (building up foreign reserves), or cut interest rates, to stop the pound rising.`]}
+   o+=dsh(qe,e,mv?'E₂':'E',mv?'Q₂':'Q')+dot(qe,e);
+   const ch=e-50;return[o,`The exchange rate is ${r0(e)}${mv?` (was 50): the pound has ${Math.abs(ch)<.5?'not changed':ch>0?'appreciated':'depreciated'}`:''}. ${ds>0?'More demand for £ (e.g. higher UK interest rates attracting hot money, or more exports) ':ds<0?'Less demand for £ (e.g. lower interest rates or fewer exports) ':''}${ss>0?(ds?'and more supply of £ (e.g. more imports) ':'More supply of £ (e.g. more imports or UK investment abroad) '):ss<0?(ds?'and less supply of £ ':'Less supply of £ (e.g. fewer imports) '):''}${mv?'moved the rate.':'Shift demand or supply to see the pound appreciate or depreciate.'} A strong pound makes exports dearer and imports cheaper (SPICED).`]}},
+ laffer:{n:'Laffer curve',t:'The Laffer curve',
+  c:[{k:'t',l:'Tax rate',min:0,max:100,step:1,d:40,fm:v=>v+'%'},{k:'ts',l:'Rate that gives the most revenue (T*)',min:40,max:75,step:1,d:60,fm:v=>v+'%'}],
+  tip:'Draw revenue rising from 0% to a peak at T*, then falling to zero at 100%. Below T*, a tax cut lowers revenue; above T*, a tax cut raises it.',
+  draw(v){const t=+v.t,ts=+v.ts,a=100/ts-1,R0=x=>x<=0||x>=100?0:x*Math.pow(100-x,a),mx=R0(ts),R=x=>90*R0(x)/mx,r=R(t);
+   const o=ax('Tax revenue','Tax rate (%)')+curve(R,'dg-d',0,100,.5)+vl(ts,90)+tx(ts,0,'T*','','middle',0,14)+dsh(t,r,'','')+tx(t,0,t+'%','','middle',0,26)+dot(t,r)+tx(ts,90,'Most revenue','','middle',0,-8)+tx(0,0,'0','','end',-4,14)+tx(100,0,'100%','','middle',0,14);
+   return[o,`At a ${t}% rate, revenue is ${r0(r)} (the most is 90, at ${ts}%). ${Math.abs(t-ts)<1?'This is the revenue-maximising rate.':t<ts?'Below T*, cutting the rate would lower revenue, and raising it towards T* would raise revenue.':'Above T*, high rates discourage work and encourage avoidance, so cutting the rate would actually raise revenue.'} In reality nobody knows exactly where T* is.`]}}
+ };
+ Object.assign(DG2,A);
+ const MICRO=['ppf','surp','ped','tax','ext','cost','rev','pcomp','mono','monoc','kink','pd','lab','cad','tar'],MACRO=['as','cycle','phil','mon','fx','laffer','lor'];
+ [...MICRO,...MACRO].forEach(k=>{if(DG2[k]){const x=DG2[k];delete DG2[k];DG2[k]=x}});
+ dgChips=function(D){const g=(t,ks)=>`<p class="dg-gh">${t}</p><div class="sk-tabs dg-tabs" role="group" aria-label="${t} diagrams">${ks.filter(([m])=>m==='m'||m==='a'||DG2[m]).map(([m,n])=>`<button class="chip" data-dm="${m}" aria-pressed="${D.m===m}">${n}</button>`).join('')}</div>`;
+  return g('Microeconomics',[['m','Supply and demand'],...MICRO.map(k=>[k,DG2[k]&&DG2[k].n])])+g('Macroeconomics',[['a','AD and AS'],...MACRO.map(k=>[k,DG2[k]&&DG2[k].n])])};
+})();
+
+
+/* ---------- coins + shelf shop ---------- */
+const COIN_CAP=600;
+// Usernames listed here (lowercase, signed in) own every shelf item, plank, decoration and cover style, with unlimited coins.
+const VIP=['hugo'];
+const isVip=()=>!!(ACC&&ACC.uid&&S.username&&VIP.includes(String(S.username).toLowerCase()));
+const coinTxt=()=>isVip()?'∞':(S.coins||0).toLocaleString();
+function coinEarn(n,why,quiet){n=Math.round(n);if(!(n>0))return 0;const t=today(),d=S.coinDay&&S.coinDay.d===t?S.coinDay:{d:t,n:0},g=Math.max(0,Math.min(n,COIN_CAP-d.n));
+ if(!g){if(!quiet)toast(`🪙 You’ve reached today’s limit of ${COIN_CAP} coins. More tomorrow!`);return 0}
+ d.n+=g;S.coinDay=d;S.coins=(S.coins||0)+g;S.coinTot=(S.coinTot||0)+g;if(!quiet)toast(`🪙 +${g} coins${why?' for '+why:''}`);coinNav();return g}
+// Flashcards: 1 coin a card, +10 for clearing everything that was due.
+function cardCoins(Q){st.cc=(st.cc||0)+coinEarn(1,'',1);if(Q.list.length)return;const b=Q.cram?0:coinEarn(Math.min(10,st.cc),'',1),g=st.cc+b;st.cc=0;if(g)toast(`🪙 +${g} coins for finishing your cards${b?' (including a '+b+'-coin bonus)':''}`)}
+const RAR=[['common','Common',30],['uncommon','Uncommon',75],['rare','Rare',180],['epic','Epic',400],['legendary','Legendary',900],['mythic','Mythic',2000]];
+const RARN=Object.fromEntries(RAR.map(r=>[r[0],r[1]])),RARP=Object.fromEntries(RAR.map(r=>[r[0],r[2]])),RARI=Object.fromEntries(RAR.map((r,i)=>[r[0],i]));
+// id: [icon, name, rarity, d = shelf item | p = plank]
+const SHOP=Object.fromEntries(Object.entries({
+ cactus:['🌵','Cactus','common','d'],mug:['☕','Tea mug','common','d'],apple:['🍎','Apple for the teacher','common','d'],clock:['⏰','Alarm clock','common','d'],duck:['🦆','Rubber duck','common','d'],tulip:['🌷','Tulip','common','d'],pencil:['✏️','Pencil','common','d'],stack:['📚','Book stack','common','d'],pine:['','Pine plank','common','p'],
+ cat:['🐈','Shelf cat','uncommon','d'],phones:['🎧','Headphones','uncommon','d'],sunflower:['🌻','Sunflower','uncommon','d'],flask:['🧪','Test tube','uncommon','d'],dice:['🎲','Dice','uncommon','d'],bulb:['💡','Bright idea','uncommon','d'],tree:['🌳','Bonsai tree','uncommon','d'],walnut:['','Walnut plank','uncommon','p'],
+ fox:['🦊','Fox','rare','d'],planet:['🪐','Ringed planet','rare','d'],violin:['🎻','Violin','rare','d'],compass:['🧭','Compass','rare','d'],moai:['🗿','Stone head','rare','d'],scope:['🔭','Telescope','rare','d'],glass:['⏳','Hourglass','rare','d'],marble:['','Marble plank','rare','p'],
+ peacock:['🦚','Peacock','epic','d'],castle:['🏰','Castle','epic','d'],orb:['🔮','Crystal ball','epic','d'],rocket:['🚀','Rocket','epic','d'],dna:['🧬','DNA model','epic','d'],neon:['','Neon plank','epic','p'],
+ dragon:['🐉','Dragon','legendary','d'],unicorn:['🦄','Unicorn','legendary','d'],crown:['👑','Crown','legendary','d'],volcano:['🌋','Volcano','legendary','d'],gold:['','Gold plank','legendary','p'],
+ galaxy:['🌌','Pocket galaxy','mythic','d'],rainbow:['🌈','Rainbow','mythic','d'],comet:['☄️','Comet','mythic','d'],gem:['💎','Everlasting gem','mythic','d'],star:['','Starlight plank','mythic','p']
+}).map(([k,[i,n,r,t]])=>[k,{i,n,r,t}]));
+const SHOPIDS=Object.keys(SHOP);
+const ITEM=id=>DECO[id]?{i:DECO[id].i,n:DECO[id].n,r:'streak',t:'d'}:SHOP[id];
+const owns=id=>isVip()?!!(DECO[id]||SHOP[id]):DECO[id]?bestStreak()>=DECO[id].d:!!SHOP[id]&&(S.inv||[]).includes(id);
+const availItems=()=>[...Object.keys(DECO).filter(owns),...SHOPIDS.filter(id=>SHOP[id].t==='d'&&owns(id)).sort((a,b)=>RARI[SHOP[b].r]-RARI[SHOP[a].r])];
+function placeInit(){if(S.place)return;S.place={};const d=(S.cos&&S.cos.deco)||[];if(d[0])S.place['0L']=d[0];if(d[1])S.place['0R']=d[1]}
+function seedRng(s){let h=1779033703^s.length;for(const ch of s){h=Math.imul(h^ch.charCodeAt(0),3432918353);h=h<<13|h>>>19}
+ return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+// Every day: 2 common, 2 uncommon, 1 rare, 1 epic, 1 legendary, and a mythic on roughly 1 day in 3 (a second rare otherwise).
+function shopRot(t){const rng=seedRng('shop|'+t),m=rng()<.35,out=[];
+ ['common','common','uncommon','uncommon','rare','epic','legendary',m?'mythic':'rare'].forEach(r=>{const p=SHOPIDS.filter(id=>SHOP[id].r===r&&!out.includes(id));out.push(p[Math.floor(rng()*p.length)])});return out}
+function shopCd(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,Math.floor((m-n)/1000));return `${Math.floor(s/3600)}h ${String(Math.floor(s/60)%60).padStart(2,'0')}m ${String(s%60).padStart(2,'0')}s`}
+setInterval(()=>{const e=document.getElementById('shop-cd');if(!e)return;if(e.dataset.d!==today())return shopPage();e.textContent=shopCd()},1000);
+const itemArt=(id,big)=>{const it=SHOP[id];return it.t==='p'?`<span class="pk-sw pl-${id}" aria-hidden="true"></span>`:`<span aria-hidden="true">${it.i}</span>`};
+function shopCard(id,inRot){const it=SHOP[id],own=owns(id),p=RARP[it.r],c=S.coins||0,used=it.t==='p'?S.plank===id:Object.values(S.place||{}).includes(id);
+ return `<div class="shop-c r-${it.r}${own?' own':''}"><span class="rtag">${RARN[it.r]}</span><div class="shop-ic">${itemArt(id)}</div><div class="nm">${esc(it.n)}</div><div class="ty">${it.t==='p'?'Shelf plank':'Shelf item'}</div>
+ ${own?(it.t==='p'?`<button type="button" class="small-btn${used?'':' btn-p'}" data-use="${id}">${used?'✓ In use':'Use this plank'}</button>`:`<button type="button" class="small-btn${used?'':' btn-p'}" data-place="${id}">${used?'✓ On your shelf · move':'Place on shelf'}</button>`)
+ :inRot?`<button type="button" class="small-btn${c>=p?' btn-p':''}" data-buy="${id}"${c>=p?'':' aria-disabled="true"'}>🪙 ${p}</button>`:''}</div>`}
+function shopPage(){setTone(null);placeInit();const t=today(),rot=shopRot(t).sort((a,b)=>RARI[SHOP[a].r]-RARI[SHOP[b].r]),c=S.coins||0,dn=S.coinDay&&S.coinDay.d===t?S.coinDay.n:0,mine=SHOPIDS.filter(owns).sort((a,b)=>RARI[SHOP[b].r]-RARI[SHOP[a].r]);
+ app.innerHTML=`<section class="band hero"><div class="wrap"><p class="hand">Shelf shop</p><h1>Spend your <em>coins.</em></h1><p class="lede">Finish quizzes, flashcards and battles to earn coins, then buy items for your bookshelf. The stock changes every day at midnight, and rarer items cost more.</p></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap">
+ <div class="panel shop-top"><div><div class="coin-big">🪙 ${coinTxt()}</div><div class="mute small">${isVip()?'Unlimited coins · every item unlocked':dn+' of '+COIN_CAP+' coins earned today'}</div></div><div style="text-align:right"><div class="mute small">New stock in</div><div class="shop-cdw" id="shop-cd" data-d="${t}">${shopCd()}</div></div></div>
+ <h2 class="shop-h">Today’s stock</h2><div class="shop-g">${rot.map(id=>shopCard(id,1)).join('')}</div>
+ <div class="panel" style="margin-top:22px"><h3>How to earn coins</h3><p class="mute small" style="margin:4px 0 0">The more work something takes, the more it pays.</p><div class="earn-l">
+ <div><b>📝 Quiz</b><br>2 per question, +1 per correct answer, +10 for full marks</div><div><b>🃏 Flashcards</b><br>1 per card, +1 per card again (up to 10) for clearing everything due</div><div><b>⚔️ Battle</b><br>3 per question, +1 per correct answer</div><div><b>🔁 Mistake log</b><br>2 per question, +1 per correct answer</div></div>
+ <h4 style="margin:18px 0 8px">Rarities</h4><div class="rar-l">${RAR.map(([r,n,p])=>`<span class="r-${r}">${n} · 🪙 ${p}</span>`).join('')}</div>
+ <p class="mute small" style="margin:10px 0 0">Every day: 2 common, 2 uncommon, 1 rare, 1 epic and 1 legendary item, plus a mythic on about 1 day in 3.</p></div>
+ <h2 class="shop-h">Your collection <span class="mute small">· ${mine.length} of ${SHOPIDS.length}</span></h2>${mine.length?`<div class="shop-g">${mine.map(id=>shopCard(id,0)).join('')}</div>`:'<p class="mute">Nothing yet. Your first common item costs 30 coins, about one quiz.</p>'}
+ </div></section>`;
+ app.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.buy){const id=b.dataset.buy,p=RARP[SHOP[id].r];if(owns(id))return;if((S.coins||0)<p)return toast(`You need ${p-(S.coins||0)} more coins for that.`);
+   if(!b.dataset.sure){app.querySelectorAll('[data-sure]').forEach(x=>{delete x.dataset.sure;x.textContent='🪙 '+RARP[SHOP[x.dataset.buy].r]});b.dataset.sure=1;b.textContent=`Buy for 🪙 ${p}?`;return}
+   S.coins-=p;S.inv=[...(S.inv||[]),id];save();const y=scrollY;shopPage();scrollTo(0,y);toast(`${SHOP[id].t==='p'?'':SHOP[id].i+' '}${SHOP[id].n} is yours!`);return}
+  if(b.dataset.use){S.plank=S.plank===b.dataset.use?'':b.dataset.use;save();const y=scrollY;shopPage();scrollTo(0,y);return}
+  if(b.dataset.place){st.cust=true;st.arr=false;location.hash='home';setTimeout(()=>{const c=document.getElementById('cust');if(c)c.scrollIntoView({block:'center'});const s=c&&c.querySelector('select[data-slot]');if(s)s.focus()},60)}}}
+
+// Coin balance + shop link in the top bar, right of settings.
+function coinNav(){const e=nav&&nav.querySelector('.nav-end');if(!e)return;let a=e.querySelector('.coin-nav');
+ if(!a){a=document.createElement('a');a.className='gear fr coin-nav';a.href='#shop';e.append(a)}
+ const c=coinTxt();a.innerHTML=`<span aria-hidden="true">🪙</span><span>${c}</span><span class="cn-l">Shop</span>`;a.setAttribute('aria-label',`Shop, ${c} coins`);
+ if(location.hash==='#shop')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+{const _rn2=renderNav;renderNav=function(v){_rn2(v);coinNav()}}
+{const _sp=shopPage;shopPage=function(){_sp();coinNav()}}
+{const _ar2=applyRemote;applyRemote=function(){_ar2();coinNav()}}
+
+function math(el){
+if(window.renderMathInElement){try{renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],macros:{'\\frac':'\\dfrac'},throwOnError:false})}catch(e){}}}
 
 function route(){
  const h=(location.hash||'#home').slice(1);
@@ -7351,7 +8007,8 @@ function route(){
  if(h.startsWith('share/')){renderNav('home');sharePage(h.slice(6));st.view=h;return}
  if(h==='settings'){renderNav('settings');settings();st.view=h;return}
  if(h==='study'){renderNav('study');studyPage();st.view=h;return}
- const pg={plan:planPage,weak:weakPage,search:searchPage,progress:progressPage,battle:battlePage}[h];if(pg){renderNav(h);pg();st.view=h;return}
+ if(h.startsWith('group/')){renderNav('groups');groupPage(h.slice(6));st.view=h;return}
+ const pg={plan:planPage,weak:weakPage,search:searchPage,progress:progressPage,battle:battlePage,mistakes:()=>{if(st.view!=='mistakes')st.mlq=null;mistakesPage()},groups:groupsPage,shop:shopPage}[h];if(pg){renderNav(h);pg();st.view=h;return}
  const [k,tab='']=h.split('-');
  if(tab!=='papers')st.paper=null;
  if(KEYS.includes(k)&&TABS.some(t=>t[0]===tab&&tabOK(k,t))){if(st.view!==h){st.queue=null;st.flip=false;st.qz=null;st.blurt=null;if(!h.startsWith(st.view||'x'))st.filter='all'}renderNav(h);subject(k,tab)}
