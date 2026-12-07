@@ -3073,6 +3073,112 @@ NOTES.law=[
 `Justice theories: distributive and corrective justice (Aristotle), utilitarianism (Bentham, Mill), Marxist ideas, and Nozick’s entitlement theory. Evaluate how far the legal system achieves justice.`,
 `Fault means blameworthiness. Criminal law usually requires mens rea; tort usually requires negligence. Strict liability (e.g. Rylands, some regulatory offences) removes fault, raising questions of fairness.`]];
 /* AQA Maths covers the same DfE content as Edexcel, so it reuses that spec and those notes. */
+/* OCR MEI Further Maths (H645): Core Pure plus the main major and minor options. Shares cards and quizzes with Edexcel Further Maths. */
+SUBJ.fmmei={name:'Further Maths',board:'OCR MEI H645',col:'--fm',
+spec:[
+['Core Pure (Y420) · Proof, complex numbers & matrices',['Proof by induction: series, divisibility & matrix powers','Complex numbers: arithmetic, conjugates & roots of polynomials','Modulus–argument and exponential form; de Moivre’s theorem & nth roots','Loci and regions in the Argand diagram','Matrices & transformations in 2D and 3D: determinants & inverses','Invariant points & lines; three equations in three unknowns']],
+['Core Pure (Y420) · Vectors, algebra & series',['Vectors: lines and planes, scalar & vector product','Vectors: intersections, angles and shortest distances','Roots of polynomials & transformed equations','Series: standard sums & the method of differences','Maclaurin series']],
+['Core Pure (Y420) · Calculus, polar & differential equations',['Further calculus: volumes, improper integrals & mean value','Integrating with inverse trig & partial fractions','Polar coordinates: curves & areas','Hyperbolic functions & their inverses','First-order differential equations: integrating factor','Second-order DEs, SHM, damping & coupled systems']],
+['Mechanics Major (Y421)',['Dimensional analysis','Forces, equilibrium & friction','Work, energy & power','Impulse, momentum & collisions (restitution, oblique impacts)','Centre of mass of laminas, solids & composite bodies','Circular motion: horizontal & vertical','Hooke’s law & elastic potential energy','Variable forces & rigid bodies: toppling and sliding']],
+['Statistics Major (Y422)',['Sampling & discrete random variables','Discrete distributions: uniform, binomial, geometric & Poisson','Bivariate data: correlation (pmcc, Spearman) & regression','Chi-squared tests: contingency tables & goodness of fit','Continuous random variables: pdf, cdf, mean & variance','Linear combinations of random variables','Inference: confidence intervals, t-tests & Wilcoxon tests','Simulation & statistical modelling']],
+['Extra Pure (Y435, minor)',['Recurrence relations','Groups','Matrices: eigenvalues, eigenvectors & diagonalisation','Multivariable calculus: surfaces & partial derivatives']],
+['Modelling with Algorithms (Y433, minor)',['Algorithms: complexity, sorting & bin packing','Graphs & networks: Dijkstra, Prim & Kruskal','Route inspection & travelling salesperson bounds','Critical path analysis','Linear programming: formulation, graphical & simplex']],
+['Numerical Methods (Y434, minor)',['Errors: absolute, relative & how they spread','Solving equations: bisection, fixed point, Newton–Raphson & secant','Numerical differentiation: forward & central differences','Numerical integration: midpoint, trapezium & Simpson’s rule','Approximating functions: Lagrange & Newton interpolation']]],
+formulas:[SUBJ.furthermaths.formulas[0],SUBJ.furthermaths.formulas[1],
+['Matrices & vectors',[['2×2 determinant',R`\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc`],['2×2 inverse',R`\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}`],['Vector product',R`\mathbf{a}\times\mathbf{b}=\begin{pmatrix}a_2b_3-a_3b_2\\a_3b_1-a_1b_3\\a_1b_2-a_2b_1\end{pmatrix},\ |\mathbf{a}\times\mathbf{b}|=|\mathbf{a}||\mathbf{b}|\sin\theta`],['Plane',R`\mathbf{r}\cdot\mathbf{n}=\mathbf{a}\cdot\mathbf{n}`],['Distance from point to plane',R`\frac{|ax_1+by_1+cz_1-d|}{\sqrt{a^2+b^2+c^2}}`],['Eigenvalues',R`\det(\mathbf{M}-\lambda\mathbf{I})=0`]]],
+SUBJ.furthermaths.formulas[3],
+['Mechanics Major',[['Impulse',R`\mathbf{I}=m\mathbf{v}-m\mathbf{u}`],['Restitution',R`e=\frac{\text{speed of separation}}{\text{speed of approach}}`],['Circular motion',R`a=\frac{v^2}{r}=r\omega^2,\quad v=r\omega`],['Centre of mass',R`\bar{x}=\frac{\sum m_ix_i}{\sum m_i}`],['Hooke’s law and EPE',R`T=\frac{\lambda x}{l},\quad E=\frac{\lambda x^2}{2l}`],['Power',R`P=Fv`]]],
+['Statistics Major',[['Variance',R`\mathrm{Var}(X)=E(X^2)-[E(X)]^2`],['Poisson',R`P(X=x)=\frac{e^{-\lambda}\lambda^x}{x!}`],['Geometric',R`P(X=x)=(1-p)^{x-1}p,\quad E(X)=\frac1p`],['Spearman’s rank',R`r_s=1-\frac{6\sum d^2}{n(n^2-1)}`],['Linear combinations',R`\mathrm{Var}(aX\pm bY)=a^2\mathrm{Var}(X)+b^2\mathrm{Var}(Y)`],['t statistic',R`t=\frac{\bar{x}-\mu}{s/\sqrt{n}},\ \nu=n-1`],['Chi-squared',R`\chi^2=\sum\frac{(O-E)^2}{E}`]]],
+['Numerical Methods',[['Newton–Raphson',R`x_{r+1}=x_r-\frac{f(x_r)}{f'(x_r)}`],['Secant method',R`x_{r+2}=x_{r+1}-f(x_{r+1})\frac{x_{r+1}-x_r}{f(x_{r+1})-f(x_r)}`],['Central difference',R`f'(x)\approx\frac{f(x+h)-f(x-h)}{2h}`],['Trapezium rule',R`T_n=\tfrac h2\left[y_0+2(y_1+\dots+y_{n-1})+y_n\right]`],['Simpson’s rule',R`S_{2n}=\frac{2M_n+T_n}{3}`],['Relative error',R`\frac{X-x}{x}`]]]],
+cards:[
+['What does a vector product give you?','A vector perpendicular to both a and b, with magnitude |a||b| sin θ. Use it to find a plane’s normal from two direction vectors.','Vectors'],
+['Shortest distance between skew lines?','|(a − b)·n| / |n|, where n = d₁ × d₂ is perpendicular to both directions.','Vectors'],
+['What are the dimensions of force?','M L T⁻². Every term in a valid equation must have the same dimensions.','Mechanics Major'],
+['Where is the centre of mass of a uniform triangular lamina?','At the centroid, two-thirds of the way along each median from the vertex.','Mechanics Major'],
+['A lamina hangs freely from a point. What is true at equilibrium?','The centre of mass is vertically below the point of suspension.','Mechanics Major'],
+['Condition for a particle to complete a vertical circle on a string?','The tension must stay at least zero at the top: v² ≥ gr there.','Mechanics Major'],
+['Sliding or toppling first?','It slides first if friction reaches μR before the line of action of the weight passes outside the base; it topples first otherwise.','Mechanics Major'],
+['When do you use Spearman’s rank rather than pmcc?','When the data are ranks, the relationship looks non-linear but monotonic, or the data don’t look bivariate normal.','Statistics Major'],
+['When do you use a t-test for a mean?','When the population is normal, the variance is unknown and the sample is small. Use s and n − 1 degrees of freedom.','Statistics Major'],
+['What does a Wilcoxon signed rank test test?','The median of a symmetric population (or paired differences), without assuming normality.','Statistics Major'],
+['What is E(X) for a continuous random variable?','∫x f(x) dx over the whole range. The median m satisfies F(m) = 0.5.','Statistics Major'],
+['Four group axioms?','Closure, associativity, an identity element, and an inverse for every element.','Extra Pure'],
+['What does Lagrange’s theorem say?','The order of a subgroup divides the order of the group.','Extra Pure'],
+['What is an eigenvector?','A non-zero vector v with Mv = λv: its direction is unchanged by the transformation (an invariant line through O).','Extra Pure'],
+['How do you diagonalise a matrix M?','M = PDP⁻¹, where P has the eigenvectors as columns and D has the eigenvalues on the diagonal. Then Mⁿ = PDⁿP⁻¹.','Extra Pure'],
+['What is a partial derivative?','∂z/∂x differentiates with respect to x, treating every other variable as a constant.','Extra Pure'],
+['Solve uₙ₊₁ = 3uₙ + 2, u₀ = 0?','Complementary function A·3ⁿ, particular solution −1, so uₙ = 3ⁿ − 1.','Extra Pure'],
+['Order of bubble sort?','Quadratic, O(n²): doubling the list roughly quadruples the comparisons.','Modelling with Algorithms'],
+['Difference between Prim’s and Kruskal’s?','Kruskal adds the shortest arc that doesn’t make a cycle; Prim grows one tree from a start node and can work from a matrix.','Modelling with Algorithms'],
+['What does route inspection need?','Pair up the odd-degree nodes in the cheapest way and repeat those paths.','Modelling with Algorithms'],
+['What is float in critical path analysis?','Total float = latest finish − earliest start − duration. Critical activities have zero total float.','Modelling with Algorithms'],
+['What is a slack variable?','A non-negative variable that turns an inequality into an equation in the simplex method, e.g. x + y + s = 10.','Modelling with Algorithms'],
+['What is relative error?','(approximation − true value) / true value. It is often more useful than absolute error.','Numerical Methods'],
+['Why is the central difference better than the forward difference?','Its error is proportional to h², not h, so it converges faster as h shrinks.','Numerical Methods'],
+['What is the order of convergence of Newton–Raphson?','Second order (quadratic) near a simple root: the number of correct figures roughly doubles each step.','Numerical Methods'],
+['When does fixed point iteration converge?','When |g′(x)| < 1 near the root. It forms a staircase if 0 < g′ < 1 and a cobweb if −1 < g′ < 0.','Numerical Methods']],
+quiz:[
+['(1, 0, 0) × (0, 1, 0) equals…',['(0, 0, 1)','(0, 0, −1)','(1, 1, 0)','0'],0,'i × j = k.','Vectors'],
+['The dimensions of energy are…',['M L² T⁻²','M L T⁻²','M L² T⁻¹','M L⁻¹ T⁻²'],0,'Energy = force × distance.','Mechanics Major'],
+['A particle moves in a horizontal circle of radius 2 m at 4 m s⁻¹. Its acceleration is…',['8 m s⁻²','2 m s⁻²','16 m s⁻²','32 m s⁻²'],0,'v²/r = 16/2 = 8 m s⁻².','Mechanics Major'],
+['Spearman’s rs for 5 pairs with Σd² = 4 is…',['0.8','0.2','0.96','0.6'],0,'1 − 6 × 4 / (5 × 24) = 1 − 0.2 = 0.8.','Statistics Major'],
+['X and Y are independent with Var(X) = 4 and Var(Y) = 9. Var(X − Y) is…',['13','−5','5','36'],0,'Variances add, even for a difference.','Statistics Major'],
+['A t-test with a sample of 10 uses how many degrees of freedom?',['9','10','11','8'],0,'ν = n − 1.','Statistics Major'],
+['A group has order 12. Which could be the order of a subgroup?',['6','5','7','8'],0,'By Lagrange’s theorem the order must divide 12.','Extra Pure'],
+['The eigenvalues of (2 0; 0 5) are…',['2 and 5','0 and 7','7 and 10','1 and 1'],0,'A diagonal matrix has its eigenvalues on the diagonal.','Extra Pure'],
+['A network has 4 odd nodes. Route inspection pairs them in how many ways?',['3','2','4','6'],0,'AB/CD, AC/BD, AD/BC.','Modelling with Algorithms'],
+['An activity has EST 4, LFT 12, duration 5. Its total float is…',['3','8','7','1'],0,'12 − 4 − 5 = 3.','Modelling with Algorithms'],
+['A true value is 2.5 and an approximation is 2.55. The relative error is…',['0.02','0.05','0.0196','2%'],0,'0.05 / 2.5 = 0.02 (2%).','Numerical Methods'],
+['With M₄ = 1.2 and T₄ = 1.3, Simpson’s rule S₈ is…',['1.2333','1.25','1.2667','1.3'],0,'(2 × 1.2 + 1.3) / 3 = 1.2333.','Numerical Methods']]};
+NOTES.fmmei=[
+[`Induction has four parts: show it is true for n = 1, assume it for n = k, prove it for n = k + 1, then write a conclusion. MEI uses it for sums of series, divisibility and powers of matrices. The conclusion sentence earns a mark, so always write it.`,
+`i² = −1. Divide by multiplying the top and bottom by the conjugate. Polynomials with real coefficients have non-real roots in conjugate pairs, so one complex root of a cubic gives you a second one, and the third is real.`,
+`z = r(cos θ + i sin θ) = re^(iθ). When you multiply, multiply the moduli and add the arguments. De Moivre’s theorem gives powers, and the n nth roots of a number are equally spaced on a circle. Give arguments in the range −π < θ ≤ π unless told otherwise.`,
+`|z − a| = r is a circle, |z − a| = |z − b| is a perpendicular bisector, and arg(z − a) = θ is a half-line that doesn’t include a. Read inequalities carefully: strict inequalities use dashed boundaries, and the question tells you which region to shade.`,
+`Matrix multiplication isn’t commutative, and (AB)⁻¹ = B⁻¹A⁻¹. Learn the 2D matrices for rotations, reflections, enlargements, stretches and shears, and 3D rotations about the axes. The determinant is the area (or volume) scale factor; a negative one means orientation is reversed.`,
+`Invariant points satisfy Mx = x. An invariant line maps to itself, but points can move along it. For three equations in three unknowns, det ≠ 0 gives one point of intersection; det = 0 gives a sheaf, a prism or parallel planes, or no unique solution.`],
+[`A line is r = a + λd. A plane is r·n = a·n or ax + by + cz = d. The vector product a × b is perpendicular to both vectors, so use it to find a normal to a plane from two directions in that plane.`,
+`Find the angle between lines with the scalar product of their directions. For a line and a plane, use the normal and subtract from 90°. Use the formula for the distance from a point to a plane, and |(a − b)·(d₁ × d₂)|/|d₁ × d₂| for skew lines.`,
+`For a polynomial, Σα = −b/a, and so on for the other symmetric functions. To find an equation whose roots are transformed (e.g. 2α or α − 1), substitute the inverse (x/2 or x + 1) into the original.`,
+`Use Σr, Σr² and Σr³ and split sums where needed. The method of differences writes each term as f(r) − f(r + 1), often using partial fractions, so that most terms cancel. Write out the first and last few rows to show the cancelling.`,
+`f(x) = f(0) + f′(0)x + f″(0)x²/2! + … Know eˣ, sin x, cos x, ln(1 + x) and (1 + x)ⁿ with their ranges of validity, and combine them by substitution or multiplication rather than differentiating again.`],
+[`Volumes of revolution are π∫y² dx (about the x-axis) or π∫x² dy. Improper integrals use a limit, e.g. replace ∞ with t and let t → ∞. The mean value of f over [a, b] is the integral divided by b − a.`,
+`Use ∫1/(a² + x²) dx = (1/a)arctan(x/a) and ∫1/√(a² − x²) dx = arcsin(x/a). With a quadratic factor in the denominator, use partial fractions of the form (Ax + B)/(x² + a²).`,
+`x = r cos θ, y = r sin θ. Sketch by tabulating r for key angles; MEI normally takes r ≥ 0. Area = ½∫r² dθ. Check symmetry and where r = 0 to find tangents at the pole.`,
+`cosh x = (eˣ + e⁻ˣ)/2 and sinh x = (eˣ − e⁻ˣ)/2. Identities follow Osborn’s rule; arsinh, arcosh and artanh have log forms. You can integrate 1/√(x² + a²) and 1/√(x² − a²) using them.`,
+`For dy/dx + P(x)y = Q(x), multiply by the integrating factor e^(∫P dx); the left-hand side becomes d/dx(Iy). Separate variables where you can. Find the constant from the initial condition and interpret the solution in context.`,
+`For ay″ + by′ + cy = 0, solve the auxiliary equation; add a particular integral for the right-hand side. SHM is ẍ = −ω²x; damping is light, critical or heavy depending on the discriminant. Coupled first-order systems reduce to one second-order equation by differentiating and substituting.`],
+[`Write each quantity in terms of M, L and T and check equations for consistency. You can also predict the form of a formula (e.g. the period of a pendulum) by matching powers. Dimensionless constants can’t be found this way.`,
+`Resolve forces in two perpendicular directions and use F ≤ μR, with equality when the object is on the point of slipping. Draw one clear force diagram for each object.`,
+`Work done is Fs cos θ. The work–energy principle: work done by forces other than weight equals the change in mechanical energy. Power is the rate of doing work: P = Fv, e.g. for a vehicle at maximum speed against resistance.`,
+`Momentum is conserved along the line of centres. Newton’s experimental law: speed of separation = e × speed of approach. For an oblique impact with a smooth wall, the parallel component is unchanged and the perpendicular component is multiplied by e. Kinetic energy is lost unless e = 1.`,
+`x̄ = Σmx/Σm. Use standard results for triangles, arcs and sectors, and integration for laminas and solids of revolution. For a suspended lamina, the centre of mass hangs vertically below the pivot, which gives you the angle.`,
+`For horizontal circles, the resultant force towards the centre is mv²/r (e.g. the conical pendulum). For vertical circles, use energy to find speed, then Newton’s second law radially. A string goes slack when T = 0; a rod can push or pull.`,
+`T = λx/l for strings and springs, where λ is the modulus of elasticity. Elastic potential energy is λx²/(2l). Use energy for problems where a string goes slack; a spring can also be compressed.`,
+`With variable forces, use a = v dv/dx or a = dv/dt and integrate. For rigid bodies, take moments as well as resolving. To decide between toppling and sliding, find where the reaction acts and compare it with the friction needed.`],
+[`Describe sampling methods and their bias. For a discrete random variable, probabilities sum to 1; E(X) = Σxp and Var(X) = E(X²) − [E(X)]². E(aX + b) = aE(X) + b and Var(aX + b) = a²Var(X).`,
+`Discrete uniform, binomial B(n, p), geometric Geo(p) and Poisson Po(λ). Know their conditions, means and variances. Poisson needs events that happen at random, independently and at a constant average rate; a sum of independent Poissons is Poisson.`,
+`Pmcc measures linear association; test it when the data look bivariate normal (elliptical scatter). Spearman’s rank tests for monotonic association. The least squares regression line of y on x minimises the sum of squared residuals; don’t extrapolate.`,
+`A goodness-of-fit test compares observed with expected frequencies for a model. A contingency table test checks independence, with (r − 1)(c − 1) degrees of freedom. Merge cells so that expected frequencies are at least 5, and comment on the largest contributions.`,
+`f(x) ≥ 0 and ∫f(x) dx = 1. The cdf F(x) = ∫f(t) dt from the lower limit. E(X) = ∫x f(x) dx; Var(X) = ∫x² f(x) dx − μ². The median solves F(m) = 0.5. Get the pdf back by differentiating the cdf.`,
+`E(aX + bY) = aE(X) + bE(Y). If X and Y are independent, Var(aX ± bY) = a²Var(X) + b²Var(Y). Note X₁ + X₂ (two separate observations) differs from 2X: their variances are 2σ² and 4σ². Linear combinations of independent normals are normal.`,
+`Confidence intervals for a mean use z when σ is known (or n is large) and t with n − 1 degrees of freedom otherwise. Use paired tests on differences. Wilcoxon signed rank tests a median without assuming normality; state hypotheses about the population median.`,
+`Simulation uses random numbers to model situations that are hard to work out exactly; more runs give more reliable estimates. In modelling questions, say whether the model fits the data and suggest how to improve it.`],
+[`For a first-order linear recurrence uₙ₊₁ = kuₙ + f(n), find the complementary solution A·kⁿ, then a particular solution. Second-order recurrences use an auxiliary equation, like differential equations. Describe the long-term behaviour: convergent, divergent, periodic or oscillating.`,
+`A group is a set with a binary operation satisfying closure, associativity, an identity and inverses. Cayley tables show the structure; the order of an element divides the order of the group (Lagrange). Groups are isomorphic if there is a one-to-one map that keeps the structure, e.g. both cyclic of order 4.`,
+`Find eigenvalues from det(M − λI) = 0 and an eigenvector for each. If M = PDP⁻¹, then Mⁿ = PDⁿP⁻¹. The Cayley–Hamilton theorem says a matrix satisfies its own characteristic equation, which lets you find M⁻¹ or high powers.`,
+`z = f(x, y) is a surface; sections and contours help you sketch it. ∂z/∂x treats y as constant. Stationary points have both partial derivatives zero. The normal to a surface g(x, y, z) = 0 is the vector of partial derivatives, which gives the tangent plane.`],
+[`An algorithm is a finite list of exact steps. Give order of complexity from how the work grows with n, e.g. bubble sort is quadratic. Bin packing: first fit, first fit decreasing and full bins; these are heuristics and needn’t be optimal.`,
+`A graph has vertices and edges; degree, paths, cycles, trees, connected, simple and planar graphs. Dijkstra finds shortest paths, recording labels and order. Prim and Kruskal find minimum spanning trees; Prim works from a distance matrix.`,
+`For route inspection, if there are odd nodes, pair them for the least extra distance and repeat those edges. For the travelling salesperson, nearest neighbour gives an upper bound; deleting a node and finding a minimum spanning tree gives a lower bound.`,
+`Draw an activity network, do a forward pass for earliest times and a backward pass for latest times. Critical activities have zero float. Cascade (Gantt) charts and resource histograms help with scheduling and resource levelling.`,
+`Define decision variables, write the objective and constraints. Two variables: shade the feasible region and test vertices or use an objective line. Simplex: add slack variables, pick the most negative entry in the objective row, use the ratio test for the pivot row. MEI expects you to interpret software output too.`],
+[`Absolute error = approximation − true value; relative error divides by the true value. Rounding and chopping cause errors. Subtracting nearly equal numbers loses precision. Know how errors grow when values are added or multiplied.`,
+`Bisection halves an interval with a sign change; it always converges but slowly. Fixed point iteration xₙ₊₁ = g(xₙ) converges if |g′| < 1. Newton–Raphson and the secant method are faster but can fail with a poor start or a near-zero gradient. Look at the ratio of differences to judge the order of convergence.`,
+`Forward difference (f(x + h) − f(x))/h has error proportional to h; central difference (f(x + h) − f(x − h))/(2h) has error proportional to h². Making h too small causes rounding errors on a calculator or spreadsheet.`,
+`The midpoint and trapezium rules have errors roughly proportional to h², with opposite signs, so the true value often lies between them. Simpson’s rule S₂ₙ = (2Mₙ + Tₙ)/3 has error proportional to h⁴. Use the ratio of differences to estimate how accurate your answer is.`,
+`Lagrange’s form fits a polynomial through given points. Newton’s forward difference method uses a difference table with equally spaced x; constant kth differences mean a degree-k polynomial. Interpolation is much safer than extrapolation.`]];
+deriveSubj('fmmei','furthermaths',{'Further Statistics':'Statistics Major','Further Mechanics':'Mechanics Major'},['Proof','Complex numbers','Matrices','Vectors','Algebra & series','Calculus','Polar & hyperbolic','Differential equations','Mechanics Major','Statistics Major','Extra Pure','Modelling with Algorithms','Numerical Methods'],/Edexcel|negative binomial|PGF|generating function|Paper 3/i);
 SUBJ.matqa={name:'Maths',board:'AQA 7357',col:'--mat',cards:[],quiz:[],spec:SUBJ.matedx.spec.map(s=>[s[0],s[1].slice()])};
 NOTES.matqa=NOTES.matedx;
 deriveSubj('matqa','maths',{},['Proof','Algebra & functions','Coordinate geometry','Sequences & series','Trigonometry','Exponentials & logs','Differentiation','Integration','Numerical methods','Vectors','Statistics','Mechanics'],/MEI|OCR|comprehension/i);
@@ -5206,7 +5312,7 @@ const qmWeak=k=>Object.entries(qmAgg(k)).filter(([i,t])=>SUBJ[k].spec[+i]&&t[1]>
 
 /* essay planner: plan → timed write → self-mark against the levels */
 const ESSAY_M={history:25,englit:25,sociology:30,politics:30,business:20,geography:20,economics:25,psychology:16,rs:40,law:30,psyocr:15};
-const ESSAYK=k=>(EXS[k]||[]).some(g=>g.levels&&g.levels.length)&&!['physics','chemistry','biology','maths','compsci','furthermaths','matedx','chemaqa','bioaqa','phyocr','csaqa','matqa'].includes(k);
+const ESSAYK=k=>(EXS[k]||[]).some(g=>g.levels&&g.levels.length)&&!['physics','chemistry','biology','maths','compsci','furthermaths','fmmei','matedx','chemaqa','bioaqa','phyocr','csaqa','matqa'].includes(k);
 function essayView(k,pane,tabs){S.essays=S.essays||{};const L=S.essays[k]=S.essays[k]||[],G=(EXS[k]||[]).filter(g=>g.levels&&g.levels.length);
  if(!st.esi||st.esi.k!==k)st.esi={k,i:-1,step:0};if(st.esi.i>=L.length)st.esi.i=-1;clearInterval(st.esT);
  const chips=e=>{const b=e.target.closest('button[data-sk]');if(b){st.sk=b.dataset.sk;skills(k,pane);return true}};
@@ -6528,6 +6634,11 @@ Object.assign(PMTPP,{matqa:{ju:1,p:[1,2,3].map(n=>pq(`Maths/A-level/Papers/AQA/P
  csaqa:{ju:1,p:[1,2].map(n=>nm('Computer-Science/A-level/Past-Papers/AQA/',n,'AQA Computer Science'))}})}
 Object.assign(EXAMS27,{matqa:['2027-05-26','2027-06-09','2027-06-16'],ecoedx:['2027-05-10','2027-05-17','2027-06-07'],csaqa:['2027-06-07','2027-06-15'],englang:['2027-05-10','2027-05-17']});
 
+/* ---------- OCR MEI Further Maths ---------- */
+SIB.push(['furthermaths','fmmei']);ALT.push('fmmei');
+if(!EXS.fmmei&&EXS.furthermaths)EXS.fmmei=EXS.furthermaths;if(!PRAC.fmmei&&PRAC.furthermaths)PRAC.fmmei=PRAC.furthermaths;if(!MOTIF.fmmei)MOTIF.fmmei=MOTIF.furthermaths;
+PP.fmmei=[['Y420','Core Pure',144,160],['Major','Mechanics Major (Y421) or Statistics Major (Y422)',120,135],['Minor','Minor option (Y431–Y436), e.g. Extra Pure or Numerical Methods',60,75]];
+BOARD.fmmei=['OCR','https://www.ocr.org.uk/qualifications/past-paper-finder/'];
 /* ---------- more economics diagrams ---------- */
 const DG2=(()=>{
  const X=q=>40+q*3,Y=p=>262-p*2.4,f=n=>(+n).toFixed(1),r0=n=>Math.round(n),P=(q,p)=>`${f(X(q))},${f(Y(p))}`;
