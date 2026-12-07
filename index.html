@@ -205,6 +205,7 @@ ul.nb li{position:relative;padding-left:22px;line-height:1.7}
 ul.nb li::before{content:'';position:absolute;left:4px;top:.68em;width:7px;height:7px;border-radius:50%;background:var(--c)}
 .topic ul.nb{font-size:17.5px}
 .note ul.nb{margin:0}
+.donate{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.donate .don-ic{font-size:40px;line-height:1}.donate .don-t{flex:1 1 280px}.donate h3{margin:0}.donate .btn{flex:none}
 ul.nb li.nb-tip,ul.nb li.nb-warn{padding:8px 12px 8px 34px;border-radius:10px;background:#eaf4ec;border-left:4px solid #2f9e6b;color:#1f2a22}
 ul.nb li.nb-warn{background:#fbecea;border-left-color:#d9534a;color:#2e1f1d}
 ul.nb li.nb-tip::before{content:'✓';background:none;width:auto;height:auto;left:13px;top:8px;color:#2f9e6b;font-weight:700}
@@ -4991,7 +4992,9 @@ function home(){
  <div class="panel"><h3>Today</h3><div class="big">${totalDue}</div><p class="mute" style="margin:6px 0 0">flashcards due across your books</p><div class="btns">${KEYS.map(k=>`<a class="btn" href="#${k}-cards"><span class="dot" style="background:var(${SUBJ[k].col})"></span>${SUBJ[k].name}</a>`).join('')}</div></div>
  <div class="panel"><h3>Work on these</h3>${weak.length?`<ul class="list">${weak.slice(0,6).map(w=>`<li><span class="dot" style="background:var(${SUBJ[w[0]].col})"></span><span>${esc(w[1])}</span></li>`).join('')}</ul>${weak.length>6?`<p class="mute" style="margin:12px 0 0;font-size:14px">and ${weak.length-6} more red topics</p>`:''}`:`<p class="mute" style="margin:0">Topics you rate red show up here. Open a book and work through its checklist.</p>`}<div class="btns"><a class="btn" href="#weak">See all your weak spots</a></div></div>
  <div class="panel"><h3>Exam countdown</h3><ul class="list">${KEYS.map(k=>{const d=daysTo(S.exam[k]);return`<li><span class="dot" style="background:var(${SUBJ[k].col})"></span><span>${SUBJ[k].name}: ${d!==null&&d>=0?`<b>${esc(examTxt(k))}</b>`:`<a href="#plan">set your exam dates</a>`}</span></li>`}).join('')}</ul><div class="btns"><a class="btn" href="#plan">Open today’s plan</a></div></div>
- </div></section>`;wireSubj(document.getElementById('subj-box'))}
+ </div></section>
+ <section class="band" id="donate"><div class="wrap"><div class="panel donate"><div class="don-ic" aria-hidden="true">☕</div><div class="don-t"><h3>Support Revision Hub</h3><p class="mute" style="margin:4px 0 0">Revision Hub is free, with no ads. If it’s helped you, a small donation helps keep it running and pays for new notes and features. Totally optional, thank you!</p></div><a class="btn btn-p" href="${DONATE_URL}" target="_blank" rel="noopener">💛 Donate</a></div></div></section>`;wireSubj(document.getElementById('subj-box'))}
+var DONATE_URL='https://ko-fi.com/alevelrevisionhub';
 
 function subject(k,tab){
  const sj=SUBJ[k],s=stats(k),d=daysTo(S.exam[k]);
