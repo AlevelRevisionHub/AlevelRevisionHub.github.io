@@ -5281,7 +5281,7 @@ function subject(k,tab){
  const sj=SUBJ[k],s=stats(k),d=daysTo(S.exam[k]);
  setTone(sj.col);
  app.innerHTML=`<section class="band shead"><div class="wrap"><a class="back" href="#home">← Back to the shelf</a>
- <div class="shead-in"><div class="minibook">${book(k,true)}</div><div class="shead-t">${brdSel(k)}<h1>${sj.name}</h1>
+ <div class="shead-in"><div class="shead-t">${brdSel(k)}<h1>${sj.name}</h1>
  <div class="stats"><div class="stat" id="h-sec">${Math.round(100*s.g/s.n)}%<small>spec secure</small></div><div class="stat" id="h-red">${s.r}<small>red topics</small></div><div class="stat">${s.due}<small>cards due</small></div><div class="stat">${s.q?qBest(k)+'%':'–'}<small>best quiz</small></div>
  <span class="exam">${d!==null&&d>=0?`Next exam: <b>${esc(examTxt(k))}</b>`:'No exam dates yet'} <a href="#plan">${d!==null&&d>=0?'change dates':'add your exam dates'}</a></span></div></div></div>
  <nav class="subtabs">${TABS.filter(t=>tabOK(k,t)).map(t=>`<a href="#${k}${t[0]?'-'+t[0]:''}" ${tab===t[0]?'aria-current="page"':''}>${t[1]}</a>`).join('')}</nav></div></section>
