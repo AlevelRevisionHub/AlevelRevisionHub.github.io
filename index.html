@@ -5726,7 +5726,7 @@ function showGate(kind){
     try{await u.updateProfile({displayName:name})}catch(x){}
     ACC.uid=u.uid;ACC.email=email;ACC.verified=false;if(!keep)S=blank();S.profile={name,created:today()};Object.assign(S.exam,ex);
     await myDocs().doc('state').set(JSON.parse(JSON.stringify({...S,savedAt:new Date().toISOString()})));
-    try{await u.sendEmailVerification()}catch(x){}
+    try{await u.sendEmailVerification();localStorage.setItem('revhub_vsent',String(Date.now()))}catch(x){}
    }catch(x){inSignup=false;busy(b,false,'Create account');if(AUTH.currentUser&&ACC.uid){err('Your account was made, but your progress couldn’t be saved yet. Reload the page to try again.')}else err(authMsg(x));return}
    inSignup=false;try{localStorage.setItem('revhub',JSON.stringify(S));localStorage.setItem('revhub_email',email)}catch(e){}
    goCloud();hideGate();route();loadFriends().then(()=>{if(st.view==='study')studyPage()});pubSoon();toast(`Account created. Welcome, ${name}! Check your email to verify your address.`)}}
@@ -5790,7 +5790,9 @@ function settings(){setTone(null);const cloud=ACC.mode==='cloud',name=(S.profile
  const user=()=>AUTH&&AUTH.currentUser;
  const reauth=async pw=>{const u=user();await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,pw))};
  if($('sname'))$('sname').onsubmit=e=>{e.preventDefault();const v=$('nm').value.trim();if(!v)return;S.profile=Object.assign(S.profile||{},{name:v});save();if(user())user().updateProfile({displayName:v}).catch(()=>{});toast('Name saved');settings()};
- if($('vresend'))$('vresend').onclick=async e=>{try{await user().sendEmailVerification();e.target.textContent='Sent! Check your inbox.'}catch(x){toast(authMsg(x))}};
+ if($('vresend')){const b=$('vresend'),left=()=>{let t=0;try{t=+localStorage.getItem('revhub_vsent')||0}catch(x){}return Math.max(0,Math.ceil((t+60000-Date.now())/1000))},
+  tick=()=>{if(!b.isConnected)return;const l=left();b.disabled=l>0;b.textContent=l>0?`Resend available in ${l}s`:'Resend the verification email';if(l>0)setTimeout(tick,1000)};tick();
+  b.onclick=async()=>{if(left()>0)return;b.disabled=true;try{await user().sendEmailVerification();try{localStorage.setItem('revhub_vsent',String(Date.now()))}catch(x){}toast('Sent! Check your inbox and junk folder.')}catch(x){toast(authMsg(x))}tick()}}
  if($('logout'))$('logout').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to log out';return}
   b.disabled=true;if(saveT&&ACC.status==='saving'){clearTimeout(saveT);await pushState()}clearLocal();try{await AUTH.signOut()}catch(x){}toast('Logged out')};
  if($('signin'))$('signin').onclick=()=>{try{localStorage.removeItem('revhub_acct')}catch(e){}if(AUTH)onUser(AUTH.currentUser);else initAccount()};
@@ -7933,7 +7935,7 @@ const VIP_H=['c2ffd7e7f18a50713cc0c012a510cd627ae317ec7594b0aaddfac9f8fed1f616',
 let vipOn=false,vipFor='';
 
 const isVip=()=>vipOn&&!!(ACC&&ACC.uid);
-function vipCheck(){const e=ACC&&ACC.uid&&ACC.verified?String(ACC.email||'').trim().toLowerCase():'';if(e===vipFor)return;vipFor=e;
+function vipCheck(){const e=ACC&&ACC.uid?String(ACC.email||'').trim().toLowerCase():'';if(e===vipFor)return;vipFor=e;
  if(!e||!(window.crypto&&crypto.subtle)){if(vipOn){vipOn=false;try{route()}catch(x){}}return}
  crypto.subtle.digest('SHA-256',new TextEncoder().encode(e)).then(b=>{if(vipFor!==e)return;const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),v=VIP_H.includes(h);if(v!==vipOn){vipOn=v;try{route()}catch(x){}}}).catch(()=>{})}
 const coinTxt=()=>isVip()?'∞':coinBal().toLocaleString();
