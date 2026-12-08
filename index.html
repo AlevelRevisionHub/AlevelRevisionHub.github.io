@@ -7508,15 +7508,15 @@ function shelfKeys(){const o=(S.shelf||[]).filter(k=>KEYS.includes(k));return[..
 const FIN=[['classic','Classic',0,'Each subject’s own colour'],['midnight','Midnight',5,'Deep navy covers'],['leather','Leather',10,'Grained brown leather'],['pastel','Pastel',21,'Soft, light colours'],['gilded','Gilded',45,'Gold trim and corners']];
 const DECO={plant:{i:'🪴',n:'Plant',d:3},candle:{i:'🕯️',n:'Candle',d:7},owl:{i:'🦉',n:'Owl',d:14},trophy:{i:'🏆',n:'Trophy',d:30},globe:{i:'🌍',n:'Globe',d:60}};
 const RW=[...FIN.filter(f=>f[2]).map(f=>({n:f[1]+' covers',d:f[2]})),...Object.values(DECO).map(x=>({n:'the '+x.n.toLowerCase(),d:x.d}))].sort((a,b)=>a.d-b.d);
-function rwState(){const b=bestStreak(),c=S.cos||{},f=FIN.find(x=>x[0]===c.fin&&(b>=x[2]||isVip()));return{b,fin:f?f[0]:'classic',deco:(c.deco||[]).filter(k=>DECO[k]&&b>=DECO[k].d).slice(0,2)}}
-function rwCheck(){const b=bestStreak(),got=RW.filter(r=>b>=r.d);if(S.cosSeen==null){S.cosSeen=got.length;return}
+function rwState(){const b=bestStreak(),c=S.cos||{},f=FIN.find(x=>x[0]===c.fin&&(!x[2]||(b>=x[2]&&!noStreakOn())||isVip()));return{b,fin:f?f[0]:'classic',deco:(c.deco||[]).filter(k=>DECO[k]&&b>=DECO[k].d).slice(0,2)}}
+function rwCheck(){if(noStreakOn())return;const b=bestStreak(),got=RW.filter(r=>b>=r.d);if(S.cosSeen==null){S.cosSeen=got.length;return}
  if(got.length>S.cosSeen){const nw=got.slice(S.cosSeen);S.cosSeen=got.length;save();toast(`🎁 Streak reward unlocked: ${nw.map(r=>r.n).join(', ')}! Open “Customise shelf” to use it.`)}}
 const finCol=(f,c)=>f==='midnight'?`color-mix(in srgb,var(${c}) 38%,#0f1530)`:f==='leather'?`color-mix(in srgb,var(${c}) 45%,#5a3519)`:f==='pastel'?`color-mix(in srgb,var(${c}) 72%,#fff)`:`var(${c})`;
-function custHTML(R,nr){const nx=RW.find(r=>R.b<r.d),av=availItems(),P=S.place||{},pks=(S.inv||[]).filter(id=>SHOP[id]&&SHOP[id].t==='p'),opt=s=>`<option value="">— Empty —</option>${av.map(id=>{const it=ITEM(id);return`<option value="${id}"${P[s]===id?' selected':''}>${it.i} ${esc(it.n)} · ${it.r==='streak'?'streak reward':RARN[it.r]}</option>`}).join('')}`;
+function custHTML(R,nr){const nx=RW.find(r=>R.b<r.d),av=availItems(),P=S.place||{},pks=SHOPIDS.filter(id=>SHOP[id].t==='p'&&owns(id)).sort((a,b)=>RARI[SHOP[a].r]-RARI[SHOP[b].r]),cur=S.plank&&owns(S.plank)?S.plank:'',opt=s=>`<option value="">— Empty —</option>${av.map(id=>{const it=ITEM(id);return`<option value="${id}"${P[s]===id?' selected':''}>${it.i} ${esc(it.n)} · ${it.r==='streak'?'streak reward':RARN[it.r]}</option>`}).join('')}`;
  return`<div class="panel cust" id="cust"><h3>Customise your shelf</h3><p class="mute small" style="margin:4px 0 0">Cover styles unlock with your revision streak. Shelf items come from the shop, bought with coins, or from streak rewards. Best streak: <b>${R.b} day${R.b===1?'':'s'}</b> · Coins: <b>🪙 ${coinTxt()}</b></p>
- <h4>Cover style</h4><div class="fin-l">${FIN.map(([id,n,d,ds])=>{const ok=R.b>=d||isVip();return`<button type="button" data-fin="${id}" aria-pressed="${R.fin===id}" ${ok?'':'disabled'}><span class="sw-swatch" style="--s1:${finCol(id,'--phy')};--s2:${finCol(id,'--eco')};--s3:${finCol(id,'--mat')}"></span>${ok?'':'🔒 '}${n}<small>${ok?ds:`Unlocks at a ${d}-day streak`}</small></button>`}).join('')}</div>
+ <h4>Cover style</h4><div class="fin-l">${FIN.map(([id,n,d,ds])=>{const ok=!d||(R.b>=d&&!noStreakOn())||isVip();return`<button type="button" data-fin="${id}" aria-pressed="${R.fin===id}" ${ok?'':'disabled'}><span class="sw-swatch" style="--s1:${finCol(id,'--phy')};--s2:${finCol(id,'--eco')};--s3:${finCol(id,'--mat')}"></span>${ok?'':'🔒 '}${n}<small>${ok?ds:`Unlocks at a ${d}-day streak`}</small></button>`}).join('')}</div>
  <h4>Shelf items <small class="mute">(choose what sits at the left and right end of each shelf)</small></h4>${av.length?Array.from({length:nr},(_,i)=>`<div class="pl-row"><b>Shelf ${i+1}</b><label>◀ Left <select data-slot="${i}L">${opt(i+'L')}</select></label><label>Right ▶ <select data-slot="${i}R">${opt(i+'R')}</select></label></div>`).join(''):`<p class="mute small">You don’t have any shelf items yet. Earn coins from quizzes, flashcards and battles, then pick something in the shop.</p>`}
- <h4>Shelf plank</h4><div class="pl-row"><select id="plank-sel" aria-label="Shelf plank"><option value="">Classic oak</option>${pks.map(id=>`<option value="${id}"${S.plank===id?' selected':''}>${esc(SHOP[id].n)} · ${RARN[SHOP[id].r]}</option>`).join('')}</select>${pks.length?'':'<span class="mute small">Buy planks in the shop.</span>'}</div>
+ <h4>Shelf plank</h4><div class="fin-l">${['',...pks].map(id=>{const on=(cur||'')===id;return`<button type="button" data-plank="${id}" aria-pressed="${on}"><span class="pk-sw${id?' pl-'+id:''}" style="width:72px;height:12px${id?'':';--pk:linear-gradient(#b27c4a 0 5px,#8a5a33 5px 100%)'}"></span>${id?esc(SHOP[id].n):'Classic oak'}<small>${id?RARN[SHOP[id].r]:'The original shelf'}</small></button>`}).join('')}</div>${pks.length?'':'<p class="mute small" style="margin:6px 0 0">Buy more planks in the shop.</p>'}
  <div class="btns" style="margin-top:12px"><a class="btn btn-p" href="#shop">🛒 Visit the shop · 🪙 ${coinTxt()}</a></div>
  <p class="rw-next">${nx?`Next reward: <b>${nx.n}</b> at a ${nx.d}-day streak.`:'You’ve unlocked everything. What a streak!'}</p></div>`}
 function shelfDeck(){const rows=[...app.querySelectorAll('.books')];if(!rows.length)return;const R=rwState();placeInit();const P=S.place||{},slot=(i,s)=>{const id=P[i+s];return id&&ITEM(id)&&owns(id)?id:''},pk=S.plank&&SHOP[S.plank]&&owns(S.plank)?S.plank:'';if(pk)rows.forEach(r=>r.classList.add('pl-'+pk));
@@ -7537,7 +7537,7 @@ function shelfDeck(){const rows=[...app.querySelectorAll('.books')];if(!rows.len
  X.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='arr-go'){st.arr=true;st.cust=false;re();return}if(b.id==='arr-done'){st.arr=false;re();toast('Shelf order saved.');return}if(b.id==='arr-reset'){S.shelf=[];save();re();return}
   if(b.id==='cust-go'){st.cust=!st.cust;re();if(st.cust)setTimeout(()=>{const c=document.getElementById('cust');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})});return}
-  if(b.dataset.fin){S.cos=Object.assign({},S.cos,{fin:b.dataset.fin});save();re();return}
+  if(b.dataset.plank!=null){S.plank=b.dataset.plank;save();re();setTimeout(()=>{const n=document.querySelector(`#cust [data-plank="${b.dataset.plank}"]`);if(n)n.focus()});return}{S.cos=Object.assign({},S.cos,{fin:b.dataset.fin});save();re();return}
   if(b.dataset.deco){const c=Object.assign({},S.cos),d=(c.deco||[]).filter(x=>DECO[x]&&bestStreak()>=DECO[x].d),id=b.dataset.deco;c.deco=d.includes(id)?d.filter(x=>x!==id):[...d,id].slice(-2);S.cos=c;save();re()}}}
 
 /* ---------- mistake log: wrong quiz answers come back until you get them right twice ---------- */
@@ -7933,11 +7933,60 @@ addEventListener('DOMContentLoaded',()=>{a11yApply();ttogSet()});
 
 /* ---------- coins + shelf shop ---------- */
 const COIN_CAP=600;
-// Usernames listed here (lowercase, signed in) own every shelf item, plank, decoration and cover style, with unlimited coins.
-const VIP=['hugo'];
-const isVip=()=>!!(ACC&&ACC.uid&&S.username&&VIP.includes(String(S.username).toLowerCase()));
-const coinTxt=()=>isVip()?'∞':(S.coins||0).toLocaleString();
-function coinEarn(n,why,quiet){n=Math.round(n);if(!(n>0))return 0;const t=today(),d=S.coinDay&&S.coinDay.d===t?S.coinDay:{d:t,n:0},g=Math.max(0,Math.min(n,COIN_CAP-d.n));
+// VIP accounts own every shelf item, plank, decoration and cover style, with unlimited coins.
+// Listed as SHA-256 of the lowercase sign-in email, so the address isn't readable here. Needs a verified email. Cosmetic only.
+const VIP_H=['c2ffd7e7f18a50713cc0c012a510cd627ae317ec7594b0aaddfac9f8fed1f616','884f330d09ebb9fb21e83a024896009d581acb6b78bb6ebb11e5f0ccfb8092e5'];
+let vipOn=false,vipFor='';
+
+const isVip=()=>vipOn&&!!(ACC&&ACC.uid);
+function vipCheck(){const e=ACC&&ACC.uid&&ACC.verified?String(ACC.email||'').trim().toLowerCase():'';if(e===vipFor)return;vipFor=e;
+ if(!e||!(window.crypto&&crypto.subtle)){if(vipOn){vipOn=false;try{route()}catch(x){}}return}
+ crypto.subtle.digest('SHA-256',new TextEncoder().encode(e)).then(b=>{if(vipFor!==e)return;const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),v=VIP_H.includes(h);if(v!==vipOn){vipOn=v;try{route()}catch(x){}}}).catch(()=>{})}
+const coinTxt=()=>isVip()?'∞':coinBal().toLocaleString();
+// ---------- protected wallet ----------
+// Signed-in accounts keep coins and bought items in wallets/{uid}. The Firestore rules only accept small, spaced-out
+// earnings (max 600 a day), purchases at the exact price, and changes by the site owner, so editing the page can't cheat it.
+// Accounts without sign-in keep coins in this browser only.
+const SVT=()=>firebase.firestore.FieldValue.serverTimestamp();
+const cloudOn=()=>!!(ACC&&ACC.mode==='cloud'&&ACC.uid&&ACC.db);
+const WL={uid:null,d:null,unsub:null,pend:0,last:0,busy:false,sig:null};
+const wRef=()=>ACC.db.collection('wallets').doc(ACC.uid);
+const wOn=()=>cloudOn()&&WL.uid===ACC.uid;
+const tms=x=>x&&x.toMillis?x.toMillis():0;
+const coinBal=()=>wOn()?((WL.d&&WL.d.coins)||0)+WL.pend:(S.coins||0);
+const invList=()=>wOn()?((WL.d&&WL.d.inv)||[]):(S.inv||[]);
+const noStreakOn=()=>wOn()?!!(WL.d&&WL.d.noStreak):!!S.noStreak;
+function earnedToday(){if(!wOn()){const t=today();return S.coinDay&&S.coinDay.d===t?S.coinDay.n:0}
+ const d=WL.d;return(d&&Date.now()<tms(d.dayStart)+864e5?d.earned||0:0)+WL.pend}
+function setPend(v){WL.pend=Math.max(0,v);try{localStorage.setItem('revhub_wpend_'+WL.uid,String(WL.pend))}catch(e){}}
+function walletSync(){if(!cloudOn()){if(WL.unsub){WL.unsub();WL.unsub=null}WL.uid=null;WL.d=null;return}
+ if(WL.uid===ACC.uid)return;if(WL.unsub)WL.unsub();WL.uid=ACC.uid;WL.d=null;WL.sig=null;WL.busy=false;
+ WL.pend=+(localStorage.getItem('revhub_wpend_'+ACC.uid)||0)||0;
+ WL.unsub=wRef().onSnapshot(s=>{if(!s.exists){wRef().set({coins:0,inv:[],earned:0,dayStart:SVT(),at:SVT()}).catch(()=>{});return}
+  WL.d=s.data();const sig=(WL.d.inv||[]).join(',')+'|'+!!WL.d.noStreak,ch=sig!==WL.sig;WL.sig=sig;coinNav();
+  const cb=document.querySelector('.coin-big');if(cb)cb.textContent='🪙 '+coinTxt();
+  if((ch||location.hash==='#shop')&&['','#','#home','#shop'].includes(location.hash)){const y=scrollY;try{route()}catch(e){}scrollTo(0,y)}},()=>{})}
+// Send earned coins in chunks the rules accept: at most 80 at a time, 10+ seconds apart.
+async function wFlush(){if(!wOn()||WL.busy||WL.pend<=0||!WL.d||!WL.d.at)return;if(Date.now()-WL.last<11000)return;WL.busy=true;WL.last=Date.now();
+ const d=WL.d,c=d.coins||0,e=d.earned||0,fresh=Date.now()>=tms(d.dayStart)+864e5,amt=Math.min(WL.pend,80);
+ const same=()=>{const a=Math.min(amt,COIN_CAP-e);return a>0?[a,{coins:c+a,earned:e+a,at:SVT()}]:null},nw=()=>[amt,{coins:c+amt,earned:amt,dayStart:SVT(),at:SVT()}];
+ for(const f of fresh?[nw,same]:[same,nw]){const r=f();if(!r)continue;try{await wRef().update(r[1]);setPend(WL.pend-r[0]);break}catch(x){}}
+ WL.busy=false}
+setInterval(wFlush,3000);
+async function buyItem(id,p){const done=()=>toast(`${SHOP[id].t==='p'?'':SHOP[id].i+' '}${SHOP[id].n} is yours!`);
+ if(!wOn()){S.coins=(S.coins||0)-p;S.inv=[...(S.inv||[]),id];save();const y=scrollY;shopPage();scrollTo(0,y);return done()}
+ const d=WL.d;if(!d)return toast('Still loading your coins. Try again in a moment.');
+ if((d.coins||0)<p){wFlush();return toast('Saving your latest coins first. Try again in a few seconds.')}
+ try{await wRef().update({coins:(d.coins||0)-p,inv:[...(d.inv||[]),id],at:SVT()});done()}catch(e){toast('That purchase didn’t go through. Try again in a moment.')}}
+// One-time penalties by username. The owner's browser applies them to that person's wallet (the rules only let the owner do this):
+// sets the balance, removes every bought item, and locks streak decorations and cover styles.
+const PENALTY={xeferity:{id:'p1',coins:-67}};
+let penDone=false;
+async function penaltyRun(){if(penDone||!isVip()||!cloudOn())return;penDone=true;
+ for(const[u,p]of Object.entries(PENALTY)){try{const n=await ACC.db.collection('usernames').doc(u).get();if(!n.exists)continue;
+  const ref=ACC.db.collection('wallets').doc(n.data().uid),w=await ref.get();if(w.exists&&w.data().pen===p.id)continue;
+  await ref.set({coins:p.coins,inv:[],earned:0,noStreak:true,pen:p.id,dayStart:SVT(),at:SVT()});toast(`Penalty applied to @${u}.`)}catch(e){}}}
+function coinEarn(n,why,quiet){n=Math.round(n);if(!(n>0))return 0;if(wOn()){const g=Math.max(0,Math.min(n,COIN_CAP-earnedToday()));if(!g){if(!quiet)toast(`🪙 You\u2019ve reached today\u2019s limit of ${COIN_CAP} coins. More tomorrow!`);return 0}setPend(WL.pend+g);if(!quiet)toast(`🪙 +${g} coins${why?' for '+why:''}`);coinNav();setTimeout(wFlush,50);return g}const t=today(),d=S.coinDay&&S.coinDay.d===t?S.coinDay:{d:t,n:0},g=Math.max(0,Math.min(n,COIN_CAP-d.n));
  if(!g){if(!quiet)toast(`🪙 You’ve reached today’s limit of ${COIN_CAP} coins. More tomorrow!`);return 0}
  d.n+=g;S.coinDay=d;S.coins=(S.coins||0)+g;S.coinTot=(S.coinTot||0)+g;if(!quiet)toast(`🪙 +${g} coins${why?' for '+why:''}`);coinNav();return g}
 // Flashcards: 1 coin a card, +10 for clearing everything that was due.
@@ -7955,7 +8004,7 @@ const SHOP=Object.fromEntries(Object.entries({
 }).map(([k,[i,n,r,t]])=>[k,{i,n,r,t}]));
 const SHOPIDS=Object.keys(SHOP);
 const ITEM=id=>DECO[id]?{i:DECO[id].i,n:DECO[id].n,r:'streak',t:'d'}:SHOP[id];
-const owns=id=>isVip()?!!(DECO[id]||SHOP[id]):DECO[id]?bestStreak()>=DECO[id].d:!!SHOP[id]&&(S.inv||[]).includes(id);
+const owns=id=>isVip()?!!(DECO[id]||SHOP[id]):DECO[id]?!noStreakOn()&&bestStreak()>=DECO[id].d:!!SHOP[id]&&invList().includes(id);
 const availItems=()=>[...Object.keys(DECO).filter(owns),...SHOPIDS.filter(id=>SHOP[id].t==='d'&&owns(id)).sort((a,b)=>RARI[SHOP[b].r]-RARI[SHOP[a].r])];
 function placeInit(){if(S.place)return;S.place={};const d=(S.cos&&S.cos.deco)||[];if(d[0])S.place['0L']=d[0];if(d[1])S.place['0R']=d[1]}
 function seedRng(s){let h=1779033703^s.length;for(const ch of s){h=Math.imul(h^ch.charCodeAt(0),3432918353);h=h<<13|h>>>19}
@@ -7966,11 +8015,11 @@ function shopRot(t){const rng=seedRng('shop|'+t),m=rng()<.35,out=[];
 function shopCd(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,Math.floor((m-n)/1000));return `${Math.floor(s/3600)}h ${String(Math.floor(s/60)%60).padStart(2,'0')}m ${String(s%60).padStart(2,'0')}s`}
 setInterval(()=>{const e=document.getElementById('shop-cd');if(!e)return;if(e.dataset.d!==today())return shopPage();e.textContent=shopCd()},1000);
 const itemArt=(id,big)=>{const it=SHOP[id];return it.t==='p'?`<span class="pk-sw pl-${id}" aria-hidden="true"></span>`:`<span aria-hidden="true">${it.i}</span>`};
-function shopCard(id,inRot){const it=SHOP[id],own=owns(id),p=RARP[it.r],c=S.coins||0,used=it.t==='p'?S.plank===id:Object.values(S.place||{}).includes(id);
+function shopCard(id,inRot){const it=SHOP[id],own=owns(id),p=RARP[it.r],c=coinBal(),used=it.t==='p'?S.plank===id:Object.values(S.place||{}).includes(id);
  return `<div class="shop-c r-${it.r}${own?' own':''}"><span class="rtag">${RARN[it.r]}</span><div class="shop-ic">${itemArt(id)}</div><div class="nm">${esc(it.n)}</div><div class="ty">${it.t==='p'?'Shelf plank':'Shelf item'}</div>
  ${own?(it.t==='p'?`<button type="button" class="small-btn${used?'':' btn-p'}" data-use="${id}">${used?'✓ In use':'Use this plank'}</button>`:`<button type="button" class="small-btn${used?'':' btn-p'}" data-place="${id}">${used?'✓ On your shelf · move':'Place on shelf'}</button>`)
  :inRot?`<button type="button" class="small-btn${c>=p?' btn-p':''}" data-buy="${id}"${c>=p?'':' aria-disabled="true"'}>🪙 ${p}</button>`:''}</div>`}
-function shopPage(){setTone(null);placeInit();const t=today(),rot=shopRot(t).sort((a,b)=>RARI[SHOP[a].r]-RARI[SHOP[b].r]),c=S.coins||0,dn=S.coinDay&&S.coinDay.d===t?S.coinDay.n:0,mine=SHOPIDS.filter(owns).sort((a,b)=>RARI[SHOP[b].r]-RARI[SHOP[a].r]);
+function shopPage(){setTone(null);placeInit();const t=today(),rot=shopRot(t).sort((a,b)=>RARI[SHOP[a].r]-RARI[SHOP[b].r]),c=coinBal(),dn=earnedToday(),mine=SHOPIDS.filter(owns).sort((a,b)=>RARI[SHOP[b].r]-RARI[SHOP[a].r]);
  app.innerHTML=`<section class="band hero"><div class="wrap"><p class="hand">Shelf shop</p><h1>Spend your <em>coins.</em></h1><p class="lede">Finish quizzes, flashcards and battles to earn coins, then buy items for your bookshelf. The stock changes every day at midnight, and rarer items cost more.</p></div></section>
  <section class="band" style="padding-top:0"><div class="wrap">
  <div class="panel shop-top"><div><div class="coin-big">🪙 ${coinTxt()}</div><div class="mute small">${isVip()?'Unlimited coins · every item unlocked':dn+' of '+COIN_CAP+' coins earned today'}</div></div><div style="text-align:right"><div class="mute small">New stock in</div><div class="shop-cdw" id="shop-cd" data-d="${t}">${shopCd()}</div></div></div>
@@ -7982,14 +8031,14 @@ function shopPage(){setTone(null);placeInit();const t=today(),rot=shopRot(t).sor
  <h2 class="shop-h">Your collection <span class="mute small">· ${mine.length} of ${SHOPIDS.length}</span></h2>${mine.length?`<div class="shop-g">${mine.map(id=>shopCard(id,0)).join('')}</div>`:'<p class="mute">Nothing yet. Your first common item costs 30 coins, about one quiz.</p>'}
  </div></section>`;
  app.onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.buy){const id=b.dataset.buy,p=RARP[SHOP[id].r];if(owns(id))return;if((S.coins||0)<p)return toast(`You need ${p-(S.coins||0)} more coins for that.`);
+  if(b.dataset.buy){const id=b.dataset.buy,p=RARP[SHOP[id].r];if(owns(id))return;if(coinBal()<p)return toast(`You need ${p-coinBal()} more coins for that.`);
    if(!b.dataset.sure){app.querySelectorAll('[data-sure]').forEach(x=>{delete x.dataset.sure;x.textContent='🪙 '+RARP[SHOP[x.dataset.buy].r]});b.dataset.sure=1;b.textContent=`Buy for 🪙 ${p}?`;return}
-   S.coins-=p;S.inv=[...(S.inv||[]),id];save();const y=scrollY;shopPage();scrollTo(0,y);toast(`${SHOP[id].t==='p'?'':SHOP[id].i+' '}${SHOP[id].n} is yours!`);return}
+   buyItem(id,p);return}
   if(b.dataset.use){S.plank=S.plank===b.dataset.use?'':b.dataset.use;save();const y=scrollY;shopPage();scrollTo(0,y);return}
   if(b.dataset.place){st.cust=true;st.arr=false;location.hash='home';setTimeout(()=>{const c=document.getElementById('cust');if(c)c.scrollIntoView({block:'center'});const s=c&&c.querySelector('select[data-slot]');if(s)s.focus()},60)}}}
 
 // Coin balance + shop link in the top bar, right of settings.
-function coinNav(){const e=nav&&nav.querySelector('.nav-end');if(!e)return;let a=e.querySelector('.coin-nav');
+function coinNav(){vipCheck();walletSync();penaltyRun();const e=nav&&nav.querySelector('.nav-end');if(!e)return;let a=e.querySelector('.coin-nav');
  if(!a){a=document.createElement('a');a.className='gear fr coin-nav';a.href='#shop';e.append(a)}
  const c=coinTxt();a.innerHTML=`<span aria-hidden="true">🪙</span><span>${c}</span><span class="cn-l">Shop</span>`;a.setAttribute('aria-label',`Shop, ${c} coins`);
  if(location.hash==='#shop')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
