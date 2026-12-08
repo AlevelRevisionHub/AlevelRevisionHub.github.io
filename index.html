@@ -5768,7 +5768,7 @@ function settings(){setTone(null);const cloud=ACC.mode==='cloud',name=(S.profile
  :`<p><b>Not logged in.</b> <span class="mute">Progress is saved in this browser only, so clearing your cookies or browser data would erase it.</span></p><button class="btn-p" id="signin">Log in or create an account</button>`}</div>
  ${cloud?`<div class="panel"><h3>Password</h3><form id="spw" novalidate>${pwField('opw','Current password','current-password')}${pwField('npw','New password (at least 8 characters)','new-password')}
   <div class="btns"><button>Change password</button><button type="button" class="linkish" id="sreset">Email me a reset link instead</button></div><p class="small" id="pmsg" role="status"></p></form></div>
- <div class="panel"><h3>Delete account</h3><p class="mute small">Permanently deletes your account and all the progress saved to it. This can’t be undone, so consider copying a backup first.</p>
+ <div class="panel"><h3>Delete account</h3><p class="mute small">Permanently deletes your account and all the progress saved to it. This can’t be undone.</p>
   <form id="sdel" novalidate>${pwField('dpw','Enter your password to confirm','current-password')}<div class="btns"><button class="danger">Delete my account</button></div><p class="small" id="dmsg" role="alert"></p></form></div>`:''}
  <div class="panel"><h3>Appearance</h3><p class="mute small" style="margin:0 0 12px">Choose light or dark, or match your device’s setting.</p>
   <div class="seg" role="radiogroup" aria-label="Theme">${[['light','☀ Light'],['dark','☾ Dark'],['system','Match device']].map(([v,l])=>`<button role="radio" data-theme-set="${v}" aria-checked="${(S.theme||'system')===v}">${l}</button>`).join('')}</div></div>
@@ -5778,8 +5778,6 @@ function settings(){setTone(null);const cloud=ACC.mode==='cloud',name=(S.profile
  <div class="panel" id="rm-box">${remindHTML()}</div>
  <div class="panel"><h3>Reset progress</h3><p class="mute small">Clears ratings, flashcard progress, quiz scores and past paper answers for the subject you choose. This can’t be undone.</p>
   <label class="fl">Subject<select id="rsub"><option value="all">All subjects</option>${KEYS.map(k=>`<option value="${k}">${SUBJ[k].name}</option>`).join('')}</select></label><div class="btns"><button id="reset" class="danger">Reset progress</button></div></div>
- <div class="panel"><h3>Backup</h3><p class="mute small">Copy everything (ratings, flashcards, quiz scores, past paper answers) as text you can paste somewhere safe, or restore from a copy.</p>
-  <div class="btns"><button id="bcopy">Copy backup</button></div><label class="fl">Restore from a backup<textarea id="bin" rows="3" placeholder="Paste a backup here"></textarea></label><div class="btns"><button id="brest">Restore</button></div><p class="small" id="bmsg" role="status"></p></div>
  </div></section>`;
  const $=id=>document.getElementById(id);
  app.querySelectorAll('[data-exam]').forEach(i=>i.onchange=()=>{if(i.value)S.exam[i.dataset.exam]=i.value;else delete S.exam[i.dataset.exam];save()});
@@ -5806,12 +5804,6 @@ function settings(){setTone(null);const cloud=ACC.mode==='cloud',name=(S.profile
    try{await user().delete()}catch(x){try{if(em)localStorage.setItem('revhub_email',em)}catch(y){}throw x}}
   catch(x){b.disabled=false;delete b.dataset.sure;b.textContent='Delete my account';ACC.mode='cloud';m.textContent=authMsg(x);return}
   clearLocal();toast('Your account has been deleted')};
- $('bcopy').onclick=async()=>{const pp={};try{Object.keys(localStorage).filter(x=>x.startsWith('revhub_p_')).forEach(x=>pp[x.slice(9)]=JSON.parse(localStorage.getItem(x)))}catch(e){}
-  try{await navigator.clipboard.writeText(JSON.stringify({app:'revhub',v:1,state:S,papers:pp}));$('bmsg').textContent='Backup copied to your clipboard.'}catch(e){$('bmsg').textContent='Your browser blocked copying. Try again, or use a different browser.'}};
- $('brest').onclick=e=>{const b=e.currentTarget;let d;try{d=JSON.parse($('bin').value)}catch(err){$('bmsg').textContent='That doesn’t look like a Revision Hub backup.';return}
-  if(!d||d.app!=='revhub'||!d.state){$('bmsg').textContent='That doesn’t look like a Revision Hub backup.';return}
-  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to replace your progress';return}
-  S=Object.assign(blank(),d.state);save();Object.entries(d.papers||{}).forEach(([id,v])=>savePaper(id,v));toast('Backup restored');settings()};
  $('reset').onclick=e=>{const b=e.currentTarget,w=$('rsub').value;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`Tap again to reset ${w==='all'?'everything':SUBJ[w].name}`;return}
   const pre=w==='all'?'':w+'-';['rag','cards','papers'].forEach(f=>Object.keys(S[f]).forEach(x=>{if(x.startsWith(pre)){delete S[f][x];if(f==='papers'){savePaper(x,{rows:[],notes:'',time:0});savePaper('ink-'+x,{ink:{}})}}}));
   if(w==='all'){S.quiz={};S.qw={};S.qt={};S.ag={};S.qsr={}}else{delete S.quiz[w];if(S.qw)delete S.qw[w];[S.qt,S.ag,S.qsr].forEach(o=>o&&Object.keys(o).forEach(x=>{if(x.startsWith(w+'|')||x.startsWith(w+'-'))delete o[x]}))}S.plan=null;save();toast('Progress reset');settings()};
@@ -7978,14 +7970,6 @@ async function buyItem(id,p){const done=()=>toast(`${SHOP[id].t==='p'?'':SHOP[id
  const d=WL.d;if(!d)return toast('Still loading your coins. Try again in a moment.');
  if((d.coins||0)<p){wFlush();return toast('Saving your latest coins first. Try again in a few seconds.')}
  try{await wRef().update({coins:(d.coins||0)-p,inv:[...(d.inv||[]),id],at:SVT()});done()}catch(e){toast('That purchase didn’t go through. Try again in a moment.')}}
-// One-time penalties by username. The owner's browser applies them to that person's wallet (the rules only let the owner do this):
-// sets the balance, removes every bought item, and locks streak decorations and cover styles.
-const PENALTY={xeferity:{id:'p1',coins:-67}};
-let penDone=false;
-async function penaltyRun(){if(penDone||!isVip()||!cloudOn())return;penDone=true;
- for(const[u,p]of Object.entries(PENALTY)){try{const n=await ACC.db.collection('usernames').doc(u).get();if(!n.exists)continue;
-  const ref=ACC.db.collection('wallets').doc(n.data().uid),w=await ref.get();if(w.exists&&w.data().pen===p.id)continue;
-  await ref.set({coins:p.coins,inv:[],earned:0,noStreak:true,pen:p.id,dayStart:SVT(),at:SVT()});toast(`Penalty applied to @${u}.`)}catch(e){}}}
 function coinEarn(n,why,quiet){n=Math.round(n);if(!(n>0))return 0;if(wOn()){const g=Math.max(0,Math.min(n,COIN_CAP-earnedToday()));if(!g){if(!quiet)toast(`🪙 You\u2019ve reached today\u2019s limit of ${COIN_CAP} coins. More tomorrow!`);return 0}setPend(WL.pend+g);if(!quiet)toast(`🪙 +${g} coins${why?' for '+why:''}`);coinNav();setTimeout(wFlush,50);return g}const t=today(),d=S.coinDay&&S.coinDay.d===t?S.coinDay:{d:t,n:0},g=Math.max(0,Math.min(n,COIN_CAP-d.n));
  if(!g){if(!quiet)toast(`🪙 You’ve reached today’s limit of ${COIN_CAP} coins. More tomorrow!`);return 0}
  d.n+=g;S.coinDay=d;S.coins=(S.coins||0)+g;S.coinTot=(S.coinTot||0)+g;if(!quiet)toast(`🪙 +${g} coins${why?' for '+why:''}`);coinNav();return g}
@@ -8038,13 +8022,180 @@ function shopPage(){setTone(null);placeInit();const t=today(),rot=shopRot(t).sor
   if(b.dataset.place){st.cust=true;st.arr=false;location.hash='home';setTimeout(()=>{const c=document.getElementById('cust');if(c)c.scrollIntoView({block:'center'});const s=c&&c.querySelector('select[data-slot]');if(s)s.focus()},60)}}}
 
 // Coin balance + shop link in the top bar, right of settings.
-function coinNav(){vipCheck();walletSync();penaltyRun();const e=nav&&nav.querySelector('.nav-end');if(!e)return;let a=e.querySelector('.coin-nav');
+function coinNav(){vipCheck();walletSync();const e=nav&&nav.querySelector('.nav-end');if(!e)return;let a=e.querySelector('.coin-nav');
  if(!a){a=document.createElement('a');a.className='gear fr coin-nav';a.href='#shop';e.append(a)}
  const c=coinTxt();a.innerHTML=`<span aria-hidden="true">🪙</span><span>${c}</span><span class="cn-l">Shop</span>`;a.setAttribute('aria-label',`Shop, ${c} coins`);
  if(location.hash==='#shop')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
 {const _rn2=renderNav;renderNav=function(v){_rn2(v);coinNav()}}
 {const _sp=shopPage;shopPage=function(){_sp();coinNav()}}
 {const _ar2=applyRemote;applyRemote=function(){_ar2();coinNav()}}
+// ---------- page themes (shop items of type t) ----------
+// Each theme has a light and a dark palette: [bg, card, line, ink, mute, acc]. The CSS is built from these fixed values.
+const THEMES={
+ sage:{n:'Sage',r:'common',l:['#edf1e8','#fbfdf8','#cfdac6','#1f2a1f','#5f6f5c','#4f8a3c'],d:['#161b16','#20271f','#334033','#e4eedc','#a3b39d','#8fcf73']},
+ sky:{n:'Clear sky',r:'common',l:['#e9f1f8','#f9fcff','#c8d8e8','#18263a','#5a6b80','#2f74c0'],d:['#121923','#1b2533','#2e3d50','#e2ecf7','#9fb1c6','#7ab6f2']},
+ rose:{n:'Rose',r:'uncommon',l:['#f8ebee','#fffafb','#ecccd4','#3a1d25','#8a5f6a','#c2416b'],d:['#1e1416','#2a1d20','#463036','#f6e2e7','#c6a1aa','#f58fb0']},
+ mint:{n:'Mint',r:'uncommon',l:['#e7f5f1','#f8fffd','#c4e3da','#16312b','#557a70','#18977a'],d:['#111c1a','#1a2825','#2c443e','#dcf3ec','#98c2b6','#5fd8b9']},
+ ocean:{n:'Deep ocean',r:'rare',l:['#e3eef3','#f5fbfd','#bcd5e0','#0f2a38','#4c6f80','#0c7fa8'],d:['#0c1820','#13242f','#24404f','#d8ecf5','#8fb3c4','#4cc3ec'],bg:'linear-gradient(180deg,transparent,color-mix(in srgb,var(--acc) 14%,transparent))'},
+ sunset:{n:'Sunset',r:'rare',l:['#fbeee3','#fffaf5','#f0d3bd','#3b2014','#8c634d','#d9551f'],d:['#1f1410','#2c1d16','#4a3024','#f8e4d6','#cba38c','#ff9a5c'],bg:'linear-gradient(170deg,color-mix(in srgb,#ffb36b 22%,transparent),color-mix(in srgb,#e8577e 18%,transparent))'},
+ forest:{n:'Forest',r:'epic',l:['#e8efe6','#f6faf4','#c6d6c1','#17291c','#52694f','#2e7d4f'],d:['#0f1712','#16221a','#26392b','#dcebdc','#93ad94','#68c48d'],bg:'radial-gradient(900px 500px at 90% 110%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),radial-gradient(700px 400px at 0% 0%,color-mix(in srgb,#c9a227 14%,transparent),transparent 70%)'},
+ aurora:{n:'Aurora',r:'epic',l:['#eef0fa','#fbfbff','#d3d6ee','#1b1d3a','#5d6086','#5a43c9'],d:['#0d1020','#151a30','#2a3050','#e6e9ff','#a3a8cf','#8ef0c8'],bg:'linear-gradient(120deg,color-mix(in srgb,#3fe0a6 20%,transparent),color-mix(in srgb,#7a5cff 20%,transparent),color-mix(in srgb,#ff6fb5 16%,transparent),color-mix(in srgb,#3fe0a6 20%,transparent))',anim:'sk-pan 24s ease-in-out infinite alternate',size:'300% 300%'},
+ royal:{n:'Royal',r:'legendary',l:['#f3eef8','#fdfaff','#dccde9','#24153a','#6e5a86','#9a6f06'],d:['#150f1f','#211830','#3a2b4f','#efe4fb','#b6a2cc','#f0c94a'],bg:'radial-gradient(900px 480px at 50% -10%,color-mix(in srgb,#f0c94a 26%,transparent),transparent 70%),linear-gradient(180deg,transparent,color-mix(in srgb,#6b3fa0 16%,transparent))'},
+ ember:{n:'Ember',r:'legendary',l:['#f7ece6','#fff8f4','#ebcbbd','#33150c','#86564a','#c43b1a'],d:['#170d0a','#241410','#43251c','#fbe3d8','#d09a88','#ff7a45'],bg:'radial-gradient(1000px 520px at 50% 115%,color-mix(in srgb,#ff5a1f 30%,transparent),transparent 70%)',anim:'sk-glow 6s ease-in-out infinite alternate'},
+ cosmos:{n:'Cosmos',r:'mythic',dark:1,l:['#0b0b1e','#15152e','#2b2b55','#ecebff','#a9a8d6','#b48cff'],d:['#0b0b1e','#15152e','#2b2b55','#ecebff','#a9a8d6','#b48cff'],bg:'radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 72% 34%,#fff,transparent),radial-gradient(1.5px 1.5px at 38% 72%,#fff,transparent),radial-gradient(1px 1px at 88% 82%,#fff,transparent),radial-gradient(1px 1px at 55% 9%,#fff,transparent),radial-gradient(900px 600px at 80% 20%,#3a1f7a88,transparent 70%),radial-gradient(800px 600px at 10% 90%,#0f4f7a88,transparent 70%)',anim:'sk-twinkle 5s ease-in-out infinite alternate'},
+ custom:{n:'Your own picture',r:'mythic',l:null,d:null}
+};
+const SK_IMG='revhub_skinimg';
+Object.entries(THEMES).forEach(([k,t])=>{SHOP[k]={i:k==='custom'?'🖼️':'🎨',n:t.n+' theme',r:t.r,t:'t'};if(!SHOPIDS.includes(k))SHOPIDS.push(k)});
+{const v=['--bg','--card','--line','--ink','--mute','--acc'];let css='@keyframes sk-pan{from{background-position:0% 50%}to{background-position:100% 50%}}@keyframes sk-glow{from{background-size:100% 100%}to{background-size:100% 135%}}@keyframes sk-twinkle{from{opacity:1}to{opacity:.94}}'
+ +'.th-sw{display:inline-block;width:68px;height:46px;border-radius:12px;border:1.5px solid var(--line);vertical-align:middle;position:relative;overflow:hidden}.th-sw i{position:absolute;right:6px;bottom:6px;width:16px;height:16px;border-radius:50%}.th-sw b{position:absolute;left:7px;top:8px;width:30px;height:20px;border-radius:5px}'
+ +'.th-custom{background:conic-gradient(from 30deg,#ff6b6b,#ffd166,#06d6a0,#4cc9f0,#b48cff,#ff6b6b);display:inline-grid;place-items:center;font-size:22px}'
+ +':root.sk-custom:not(.hc) body{background:linear-gradient(color-mix(in srgb,var(--bg) 62%,transparent),color-mix(in srgb,var(--bg) 62%,transparent)),var(--sk-img,none) center/cover fixed no-repeat,var(--bg)}'
+ +':root.sk-custom:not(.hc) nav.top{background:color-mix(in srgb,var(--bg) 82%,transparent)}'
+ +'@media(prefers-reduced-motion:reduce){:root[class*=sk-] body{animation:none!important}}';
+ Object.entries(THEMES).forEach(([k,t])=>{if(!t.l)return;css+=`:root.sk-${k}:not(.hc){${t.dark?'color-scheme:dark;':''}${v.map((x,i)=>`${x}:light-dark(${t.l[i]},${t.d[i]})`).join(';')}}`;
+  if(t.bg)css+=`:root.sk-${k}:not(.hc) body{background:${t.bg},var(--bg);background-attachment:fixed${t.size?';background-size:'+t.size:''}${t.anim?';animation:'+t.anim:''}}`});
+ const s=document.createElement('style');s.id='sk-css';s.textContent=css;document.head.append(s)}
+const skinImg=()=>{let d='';try{d=localStorage.getItem(SK_IMG)||''}catch(e){}return/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d)?d:''};
+function applySkin(){const r=document.documentElement,id=S.skin&&THEMES[S.skin]&&owns(S.skin)?S.skin:'';
+ [...r.classList].filter(c=>c.startsWith('sk-')).forEach(c=>c!=='sk-'+id&&r.classList.remove(c));
+ const img=id==='custom'?skinImg():'';if(id&&(id!=='custom'||img))r.classList.add('sk-'+id);else if(id==='custom')r.classList.remove('sk-custom');
+ if(img)r.style.setProperty('--sk-img',`url("${img}")`);else r.style.removeProperty('--sk-img')}
+const thArt=id=>{const t=THEMES[id];return t.l?`<span class="th-sw" aria-hidden="true" style="background:linear-gradient(135deg,${t.l[0]} 0 50%,${t.d[0]} 50%)"><b style="background:${t.l[1]};border:1px solid ${t.l[2]}"></b><i style="background:${t.d[5]}"></i></span>`:`<span class="th-sw th-custom" aria-hidden="true">🖼️</span>`};
+// Read a picture the person chooses, shrink it and keep it in this browser only (it is never uploaded).
+function skinPick(done){const f=document.createElement('input');f.type='file';f.accept='image/png,image/jpeg,image/webp,image/gif';
+ f.onchange=()=>{const file=f.files&&f.files[0];if(!file)return;if(!/^image\/(png|jpeg|webp|gif)$/.test(file.type))return toast('Please choose a PNG, JPEG, WebP or GIF picture.');if(file.size>15e6)return toast('That picture is too big. Choose one under 15 MB.');
+  const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);const sc=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*sc));c.height=Math.max(1,Math.round(im.naturalHeight*sc));
+   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);let q=.82,d=c.toDataURL('image/jpeg',q);while(d.length>1.4e6&&q>.4){q-=.12;d=c.toDataURL('image/jpeg',q)}
+   try{localStorage.setItem(SK_IMG,d)}catch(e){return toast('Your browser ran out of space for that picture. Try a smaller one.')}S.skin='custom';save();applySkin();toast('🖼️ Your picture is now your background.');done&&done()};
+  im.onerror=()=>{URL.revokeObjectURL(u);toast('That file couldn’t be opened as a picture.')};im.src=u};f.click()}
+function skinRe(){const y=scrollY;if(location.hash==='#shop')shopPage();else try{route()}catch(e){}scrollTo(0,y)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-skin],[data-skinimg]');if(!b)return;e.stopPropagation();e.preventDefault();
+ if(b.dataset.skinimg!=null){if(!owns('custom'))return;return skinPick(()=>skinRe())}
+ const id=b.dataset.skin;if(id&&!(THEMES[id]&&owns(id)))return;if(id==='custom'&&!skinImg())return skinPick(()=>skinRe());
+ S.skin=S.skin===id&&b.closest('.shop-c')?'':id;save();applySkin();skinRe();setTimeout(()=>{const n=document.querySelector(`[data-skin="${id}"]`);if(n)n.focus()})},true);
+{const _sc=shopCard;shopCard=function(id,inRot){if(SHOP[id].t!=='t')return _sc(id,inRot);const it=SHOP[id],own=owns(id),p=RARP[it.r],c=coinBal(),used=S.skin===id,cu=id==='custom';
+ return `<div class="shop-c r-${it.r}${own?' own':''}"><span class="rtag">${RARN[it.r]}</span><div class="shop-ic">${thArt(id)}</div><div class="nm">${esc(it.n)}</div><div class="ty">${cu?'Page theme · upload your own picture':'Page theme'}</div>
+ ${own?`<button type="button" class="small-btn${used?'':' btn-p'}" data-skin="${id}">${used?'✓ In use':'Use this theme'}</button>${cu?`<button type="button" class="small-btn" data-skinimg="1" style="margin-top:6px">${skinImg()?'Change picture':'Choose picture'}</button>`:''}`
+ :inRot?`<button type="button" class="small-btn${c>=p?' btn-p':''}" data-buy="${id}"${c>=p?'':' aria-disabled="true"'}>🪙 ${p}</button>`:''}</div>`}}
+{const _ch=custHTML;custHTML=function(R,nr){const h=_ch(R,nr),ths=SHOPIDS.filter(id=>SHOP[id].t==='t'&&owns(id)).sort((a,b)=>RARI[SHOP[a].r]-RARI[SHOP[b].r]),cur=S.skin&&owns(S.skin)?S.skin:'';
+ const sec=`<h4>Page theme</h4><div class="fin-l">${['',...ths].map(id=>`<button type="button" data-skin="${id}" aria-pressed="${cur===id}">${id?thArt(id):'<span class="th-sw" aria-hidden="true" style="background:linear-gradient(135deg,#f3ebdf 0 50%,#1d1713 50%)"></span>'} ${id?esc(THEMES[id].n):'Original'}<small>${id?RARN[SHOP[id].r]+(id==='custom'&&!skinImg()?' · choose a picture':''):'Warm paper'}</small></button>`).join('')}</div>${cur==='custom'?'<div class="btns" style="margin-top:8px"><button type="button" class="small-btn" data-skinimg="1">🖼️ Change picture</button></div><p class="mute small" style="margin:6px 0 0">Your picture stays in this browser and is never uploaded.</p>':''}${ths.length?'':'<p class="mute small" style="margin:6px 0 0">Buy themes in the shop.</p>'}`;
+ return h.replace('<div class="btns" style="margin-top:12px">',sec+'<div class="btns" style="margin-top:12px">')}}
+{const _at=applyTheme;applyTheme=function(t){_at(t);try{applySkin()}catch(e){}}}
+{const _cn=coinNav;coinNav=function(){_cn();applySkin()}}
+applySkin();
+// ---------- extra quiz questions (added Dec 2026). Written as [question, [correct, wrong, wrong, wrong], explanation, topic];
+// the correct option is moved to a fixed spot so it isn't always first. Appended, so existing question numbers don't change.
+{const QX=(k,list)=>{const z=SUBJ[k];if(!z||!Array.isArray(z.quiz))return;const seen=new Set(z.quiz.map(q=>q[0]));
+ list.forEach(([q,o,e,t],j)=>{if(seen.has(q)||o.length!==4)return;const r=(q.length+j*3)%4,a=o.slice(1);a.splice(r,0,o[0]);z.quiz.push([q,a,r,e,t])})};
+QX('psychology',[
+ ["In Milgram’s variations, obedience fell to about 20.5% when…",["the experimenter gave orders by telephone","the study moved to a run-down office","the learner was in the same room","the teacher had to press the learner’s hand onto a plate"],"Telephone orders reduced the authority’s proximity: 20.5% went to 450 V. The run-down office gave 47.5%, same room 40% and touch proximity 30%.","Social influence"],
+ ["In Moscovici’s blue–green slide study, a consistent minority got participants to say “green” on about…",["8% of trials","1.25% of trials","32% of trials","50% of trials"],"A consistent minority produced about 8% agreement; an inconsistent minority only about 1.25%.","Social influence"],
+ ["Milgram’s agentic state is when a person…",["sees themselves as acting for an authority, so not responsible","acts on their own conscience","conforms to be liked by a group","resists because of an internal locus of control"],"In the agentic state people shift responsibility to the authority figure. The autonomous state is acting on your own conscience.","Social influence"],
+ ["Peterson & Peterson suggested STM lasts, without rehearsal, about…",["18–30 seconds","2 seconds","5 minutes","a lifetime"],"Recall of trigrams fell to about 10% after 18 seconds when rehearsal was prevented.","Memory"],
+ ["Loftus & Palmer found that the verb “smashed” led to…",["higher speed estimates","lower speed estimates","no change in estimates","more accurate estimates"],"“Smashed” gave a mean estimate of about 40.5 mph compared with about 31.8 mph for “contacted”: leading questions affect EWT.","Memory"],
+ ["Which component was added to the working memory model in 2000?",["The episodic buffer","The phonological loop","The visuo-spatial sketchpad","The central executive"],"Baddeley added the episodic buffer to link the other components and LTM.","Memory"],
+ ["Lorenz’s goslings followed the first moving object they saw. This is…",["imprinting","cupboard love","monotropy","interactional synchrony"],"Imprinting happens during a critical period soon after hatching.","Attachment"],
+ ["Bowlby’s internal working model suggests the first attachment…",["acts as a template for later relationships","is formed through being fed","is spread equally across many carers","only forms after age 5"],"The internal working model is a mental template that shapes later relationships and parenting.","Attachment"],
+ ["Participants don’t know which condition they are in, but the researcher does. This is a…",["single-blind procedure","double-blind procedure","matched pairs design","naturalistic observation"],"In a double-blind design neither participants nor the researcher running the study know the condition.","Research methods"],
+ ["You are testing for a correlation using interval data. Which test?",["Pearson’s r","Spearman’s rho","Chi-squared","Mann–Whitney U"],"Correlation + interval data = Pearson’s r. Ordinal data would use Spearman’s rho.","Research methods"],
+ ["Which is the brain’s main inhibitory neurotransmitter?",["GABA","Glutamate","Acetylcholine","Noradrenaline"],"GABA makes the postsynaptic neuron less likely to fire; glutamate is the main excitatory one.","Biopsychology"],
+ ["Split-brain patients could name an object shown in their right visual field because…",["it goes to the left hemisphere, which controls language","it goes to the right hemisphere","their corpus callosum was intact","both hemispheres saw it"],"Each visual field goes to the opposite hemisphere; language is usually in the left (Sperry).","Biopsychology"],
+ ["Beck’s negative triad is negative views of…",["the self, the world and the future","parents, friends and teachers","the past, present and future","work, health and money"],"Beck’s cognitive explanation of depression.","Psychopathology"],
+ ["Mowrer’s two-process model explains phobias by…",["classical conditioning to gain them and operant conditioning to keep them","social learning only","irrational beliefs only","genes only"],"Fear is learned by association; avoidance is negatively reinforced, so the phobia is maintained.","Psychopathology"],
+ ["Bandura’s Bobo doll study supports…",["social learning theory","psychodynamic theory","humanistic psychology","the biological approach"],"Children imitated aggression they had seen modelled.","Approaches"],
+ ["Explaining behaviour by breaking it into simple parts is…",["reductionism","holism","the idiographic approach","free will"],"Holism looks at the whole person; reductionism breaks behaviour down (e.g. to genes or neurotransmitters).","Issues & debates"],
+ ["Gottesman found the concordance for schizophrenia in identical (MZ) twins was about…",["48%","17%","2%","90%"],"MZ twins about 48%, DZ twins about 17%: a genetic link, but not purely genetic.","Schizophrenia"],
+ ["The matching hypothesis says people choose partners who are…",["similar to them in attractiveness","much more attractive than them","from very different backgrounds","geographically far away"],"Walster et al.: we pick partners of similar attractiveness to avoid rejection.","Relationships"],
+ ["Kiecolt-Glaser found that exam stress reduced…",["natural killer cell activity","cortisol levels","blood pressure","heart rate"],"Students’ NK cell activity was lower during exams, suggesting stress suppresses the immune system.","Stress"],
+ ["The ethological explanation says sign stimuli trigger…",["fixed action patterns","learned aggressive scripts","frustration","deindividuation"],"Innate releasing mechanisms respond to sign stimuli and release fixed action patterns (e.g. Tinbergen’s sticklebacks).","Aggression"],
+ ["Raine found that murderers had reduced activity in the…",["prefrontal cortex","cerebellum","occipital lobe","brainstem"],"PET scans showed lower prefrontal activity, linked to poorer impulse control.","Forensic psychology"],
+ ["People with androgen insensitivity syndrome are XY but usually develop…",["female external genitalia","male external genitalia","no sex chromosomes","an extra X chromosome"],"Their cells can’t respond to androgens, so external development follows a female pattern.","Gender"],
+ ["Leptin, released by fat cells, mainly signals…",["satiety (fullness)","hunger","thirst","stress"],"Leptin acts on the hypothalamus to reduce appetite; ghrelin signals hunger.","Eating behaviour"],
+ ["Aversion therapy for alcohol addiction pairs drinking with…",["a drug that causes nausea","a reward","relaxation training","nicotine"],"Drugs such as Antabuse cause sickness, so alcohol becomes associated with nausea (classical conditioning).","Addiction"],
+ ["Baillargeon’s research suggested babies understand object permanence…",["earlier than Piaget claimed","later than Piaget claimed","only after age 7","not until adolescence"],"Using looking-time studies, infants of about 3–4 months seemed surprised by “impossible” events.","Cognition & development"]
+]);
+QX('economics',[
+ ["The cross elasticity of demand between two goods is +0.6. They are…",["substitutes","complements","unrelated goods","inferior goods"],"A positive XED means a rise in one good’s price raises demand for the other.","Markets"],
+ ["Demand for a good rises at every price. The demand curve…",["shifts to the right","shifts to the left","shows a movement along it","becomes vertical"],"A change in a non-price factor shifts the whole curve.","Markets"],
+ ["A good has PES of 0. Its supply curve is…",["vertical","horizontal","a straight line through the origin","downward sloping"],"Perfectly inelastic supply: quantity supplied doesn’t change when price changes.","Markets"],
+ ["Ocean fish stocks are rival but hard to exclude people from. They are…",["a common access resource","a pure public good","a private good","a merit good"],"Non-excludable but rival goods tend to be over-used: the tragedy of the commons.","Market failure"],
+ ["Tradable pollution permits work by…",["capping total pollution and letting firms trade the right to pollute","banning all pollution","subsidising polluting firms","taxing consumers directly"],"The cap sets total emissions; firms that cut pollution cheaply can sell spare permits.","Market failure"],
+ ["A natural monopoly exists when…",["one firm can supply the whole market at a lower average cost than several firms","the government owns the industry","there are no barriers to entry","many firms sell identical goods"],"Huge fixed costs (e.g. water pipes) mean average costs keep falling over the market’s output range.","Market structures"],
+ ["Allocative efficiency occurs where…",["P = MC","P = AC","MC = MR","AR = AC"],"Price reflects the value consumers place on the last unit, so P = MC.","Market structures"],
+ ["Productive efficiency occurs where a firm produces…",["at the lowest point of its average cost curve","where P = MC","where MR = 0","where AR = AC"],"Productive efficiency = minimum average cost.","Market structures"],
+ ["When MR is zero, total revenue is…",["at its maximum","zero","falling","at its minimum"],"Revenue maximisation happens where MR = 0.","Costs & revenue"],
+ ["A union pushes wages above equilibrium in a competitive labour market. This may cause…",["unemployment","a labour shortage","lower wages","more employment"],"At a higher wage, labour supplied exceeds labour demanded.","Labour market"],
+ ["A Lorenz curve further from the line of equality shows…",["more inequality","less inequality","higher GDP","lower inflation"],"The bigger the gap, the larger the Gini coefficient.","Inequality"],
+ ["Comparing GDP per head using purchasing power parity is useful because it…",["allows for different price levels between countries","removes inflation over time","measures inequality","includes unpaid work"],"PPP shows what incomes can actually buy in each country.","Macro measurement"],
+ ["MPC is 0.75 in a closed economy with no tax. Investment rises by £10bn. GDP rises by…",["£40bn","£7.5bn","£13.3bn","£10bn"],"Multiplier = 1 ÷ (1 − 0.75) = 4, so 4 × £10bn = £40bn.","How the macroeconomy works"],
+ ["Demand-pull inflation is caused by…",["aggregate demand growing faster than the economy’s capacity","rising raw material costs","a fall in aggregate demand","rising productivity"],"Too much spending chasing too few goods.","Economic performance"],
+ ["Cyclical unemployment is caused by…",["a lack of aggregate demand","workers moving between jobs","seasonal patterns","a mismatch of skills"],"Also called demand-deficient unemployment, it rises in recessions.","Economic performance"],
+ ["A rise in Bank Rate is most likely to…",["reduce borrowing and consumer spending","raise house prices","weaken the pound","increase investment"],"Higher interest rates make borrowing dearer and saving more attractive.","Money & monetary policy"],
+ ["Commercial banks creating new deposits when they make loans is…",["credit creation","quantitative easing","fiscal policy","the multiplier effect"],"Most money in the UK is created by banks lending.","Money & monetary policy"],
+ ["Fiscal drag happens when…",["tax thresholds don’t rise with inflation, so more income is taxed","the government cuts spending","interest rates rise","exports fall"],"As wages rise with inflation, people are pulled into higher tax bands.","Fiscal & supply-side"],
+ ["A budget deficit is when, in one year…",["government spending is greater than tax revenue","total national debt rises above GDP","imports exceed exports","tax revenue is greater than spending"],"The national debt is the build-up of past deficits.","Fiscal & supply-side"],
+ ["A tariff on imports is likely to…",["raise the domestic price and cut imports","lower the domestic price","increase imports","reduce domestic production"],"Domestic producers supply more at the higher price; consumer surplus falls.","International"],
+ ["The terms of trade index is…",["(export price index ÷ import price index) × 100","exports − imports","exports ÷ GDP","imports ÷ exports"],"A rise means each unit of exports buys more imports.","International"],
+ ["Bounded rationality means people…",["are limited by information, time and thinking ability","always maximise utility","never make decisions","only care about money"],"A behavioural economics idea from Herbert Simon.","Individual decisions"],
+ ["Opportunity cost is…",["the next best alternative given up","the money price paid","the total cost of production","a cost that can’t be recovered"],"Scarcity forces choices, so every choice has an opportunity cost.","Economic problem"],
+ ["Which is a fixed cost for a café?",["Rent on the building","Coffee beans","Paper cups","Hourly staff wages for extra shifts"],"Fixed costs don’t change with output in the short run.","Costs & revenue"]
+]);
+QX('physics',[
+ ["Which of these is a baryon?",["Proton","Pion","Kaon","Muon"],"Baryons are made of three quarks. Pions and kaons are mesons; the muon is a lepton.","Particles & radiation"],
+ ["Strangeness changes when a kaon decays. Which interaction is responsible?",["Weak","Strong","Electromagnetic","Gravitational"],"Strangeness is conserved in strong interactions but can change by ±1 in weak ones.","Particles & radiation"],
+ ["The work function is 2.0 eV and the photon energy is 3.5 eV. What is the maximum kinetic energy of the photoelectrons?",["1.5 eV","5.5 eV","2.0 eV","3.5 eV"],"Ek(max) = hf − φ = 3.5 − 2.0 = 1.5 eV.","Particles & radiation"],
+ ["An electron in hydrogen drops from −3.4 eV to −13.6 eV. What photon energy is emitted?",["10.2 eV","17.0 eV","3.4 eV","13.6 eV"],"Photon energy = difference between levels = 13.6 − 3.4 = 10.2 eV.","Particles & radiation"],
+ ["A wave has frequency 50 Hz and wavelength 4.0 m. What is its speed?",["200 m s⁻¹","12.5 m s⁻¹","54 m s⁻¹","0.08 m s⁻¹"],"v = fλ = 50 × 4.0 = 200 m s⁻¹.","Waves"],
+ ["The tension in a vibrating string is quadrupled. What happens to its fundamental frequency f?",["It becomes 2f","It becomes 4f","It becomes f/2","It stays at f"],"f = (1/2L)√(T/μ), so f ∝ √T and √4 = 2.","Waves"],
+ ["A 5.0 N force acts at 60° to the horizontal. What is its horizontal component?",["2.5 N","4.3 N","5.0 N","0 N"],"F cos 60° = 5.0 × 0.5 = 2.5 N.","Mechanics & materials"],
+ ["A car accelerates uniformly from rest to 20 m s⁻¹ in 5.0 s. How far does it travel?",["50 m","100 m","20 m","4 m"],"s = ½(u + v)t = ½ × 20 × 5.0 = 50 m.","Mechanics & materials"],
+ ["Young modulus is defined as…",["tensile stress ÷ tensile strain","strain ÷ stress","force × extension","force ÷ extension"],"Force ÷ extension is the spring constant, not the Young modulus.","Mechanics & materials"],
+ ["A 20 N force acts 0.30 m from a pivot, at right angles. What is its moment?",["6.0 N m","66.7 N m","20.3 N m","0.015 N m"],"Moment = force × perpendicular distance = 20 × 0.30 = 6.0 N m.","Mechanics & materials"],
+ ["Three 6 Ω resistors are connected in parallel. What is the total resistance?",["2 Ω","18 Ω","6 Ω","0.5 Ω"],"1/R = 3 × 1/6 = 1/2, so R = 2 Ω.","Electricity"],
+ ["A current of 3.0 A flows through a 4.0 Ω resistor. What power is dissipated?",["36 W","12 W","48 W","0.75 W"],"P = I²R = 9 × 4 = 36 W.","Electricity"],
+ ["An object makes 2 revolutions per second. What is its angular speed?",["4π rad s⁻¹","2π rad s⁻¹","π rad s⁻¹","2 rad s⁻¹"],"ω = 2πf = 2π × 2 = 4π rad s⁻¹.","Further mechanics & thermal"],
+ ["How much energy is needed to melt 0.50 kg of ice at 0 °C? (L = 3.34 × 10⁵ J kg⁻¹)",["1.67 × 10⁵ J","6.68 × 10⁵ J","3.34 × 10⁵ J","1.67 × 10⁴ J"],"Q = mL = 0.50 × 3.34 × 10⁵ = 1.67 × 10⁵ J.","Further mechanics & thermal"],
+ ["An ideal gas is heated at constant pressure so its kelvin temperature doubles. Its volume…",["doubles","halves","quadruples","stays the same"],"pV = nRT, so at constant p, V ∝ T (Charles’s law).","Further mechanics & thermal"],
+ ["What is the unit of magnetic flux density?",["Tesla","Weber","Henry","Farad"],"The weber is the unit of magnetic flux; 1 T = 1 Wb m⁻².","Fields"],
+ ["Faraday’s law says the induced emf equals…",["the rate of change of flux linkage","the flux linkage","current × resistance","flux density × area"],"ε = N ΔΦ/Δt; Lenz’s law gives the direction (the minus sign).","Fields"],
+ ["The electric potential near a point charge is proportional to…",["1/r","1/r²","r","r²"],"V = Q/(4πε₀r). The field strength E is the one that goes as 1/r².","Fields"],
+ ["The escape velocity from a planet depends on…",["the planet’s mass and radius","the mass of the escaping object","the launch angle","the object’s shape"],"v = √(2GM/r): the object’s own mass cancels out.","Fields"],
+ ["Uranium-238 (Z = 92) undergoes alpha decay. The new nucleus has…",["Z = 90 and A = 234","Z = 91 and A = 238","Z = 90 and A = 238","Z = 92 and A = 234"],"An alpha particle carries away 2 protons and 4 nucleons.","Nuclear physics"],
+ ["The mass defect of a nucleus is converted to binding energy using…",["E = mc²","E = hf","E = ½mv²","E = QV"],"1 u of mass is equivalent to about 931.5 MeV.","Nuclear physics"],
+ ["What does the prefix “pico” mean?",["× 10⁻¹²","× 10⁻⁹","× 10⁻⁶","× 10⁻¹⁵"],"nano = 10⁻⁹, micro = 10⁻⁶, femto = 10⁻¹⁵.","Measurements & errors"],
+ ["Millikan’s oil drop experiment showed that…",["electric charge is quantised","electrons behave as waves","light is made of photons","the speed of light is constant"],"Every drop’s charge was a whole-number multiple of about 1.6 × 10⁻¹⁹ C.","Turning points"],
+ ["In the Young modulus practical, why is a long thin wire used?",["To give an extension large enough to measure accurately","To make the wire stiffer","To reduce the wire’s mass","To stop the wire heating up"],"A long, thin wire stretches more for the same force, so the percentage uncertainty in the extension is smaller.","Required practicals"]
+]);
+QX('biology',[
+ ["A triglyceride is formed from…",["one glycerol and three fatty acids","three glycerols and one fatty acid","three amino acids","glucose and glycerol"],"Three condensation reactions form three ester bonds.","Biological molecules"],
+ ["Which result shows starch is present?",["Iodine solution turns blue-black","Benedict’s turns brick red","Biuret turns purple","Ethanol gives a white emulsion"],"Benedict’s tests for reducing sugars, biuret for proteins and the emulsion test for lipids.","Biological molecules"],
+ ["Water is a good solvent because it…",["is polar","is non-polar","is very dense","is an ionic compound"],"The slightly charged ends of water molecules attract ions and other polar molecules.","Biological molecules"],
+ ["DNA replication is semi-conservative. This means…",["each new molecule has one original strand and one new strand","both strands of each new molecule are new","the original molecule is broken down","strands are mixed at random"],"Shown by Meselson and Stahl using heavy nitrogen (¹⁵N).","Nucleic acids"],
+ ["ATP is best described as a…",["phosphorylated nucleotide","protein","lipid","polysaccharide"],"Adenine + ribose + three phosphate groups.","Nucleic acids"],
+ ["A non-competitive inhibitor…",["binds to an allosteric site, changing the active site’s shape","binds to the active site","binds to the substrate","is removed by adding more substrate"],"Adding more substrate doesn’t overcome non-competitive inhibition.","Enzymes"],
+ ["Electron microscopes have a higher resolution than light microscopes because…",["electrons have a much shorter wavelength than light","electrons are bigger than photons","they use coloured stains","they always magnify more"],"Resolution is limited by wavelength.","Cells & microscopy"],
+ ["What is the water potential of pure water at standard conditions?",["0 kPa","+100 kPa","−100 kPa","It has no value"],"Adding solutes makes water potential negative.","Membranes"],
+ ["In which phase of the cell cycle is DNA replicated?",["S phase of interphase","Prophase","Cytokinesis","Anaphase"],"G1 = growth, S = DNA synthesis, G2 = checks and preparation for mitosis.","Cell division"],
+ ["In insects, gases reach the cells through…",["spiracles, tracheae and tracheoles","gills","lungs and alveoli","the exoskeleton only"],"Tracheoles deliver oxygen directly to respiring tissues.","Exchange surfaces"],
+ ["The Bohr effect means that a higher partial pressure of CO₂ causes haemoglobin to…",["release oxygen more readily","bind oxygen more tightly","stop carrying oxygen","shift its dissociation curve to the left"],"The curve shifts right, so more O₂ is unloaded to actively respiring tissues.","Transport in animals"],
+ ["In the phloem, sucrose is actively loaded into sieve tubes at the…",["source","sink","xylem vessels","root hair cells"],"Companion cells pump H⁺ out, and sucrose comes back in with H⁺ by co-transport.","Transport in plants"],
+ ["Which is a non-specific defence?",["Phagocytosis by neutrophils","Antibody production by plasma cells","Memory B cells","T helper cells"],"Non-specific defences act the same way against any pathogen.","Disease & immunity"],
+ ["Tuberculosis is caused by a…",["bacterium","virus","fungus","protoctist"],"Mycobacterium tuberculosis, spread by droplet infection.","Disease & immunity"],
+ ["A binomial name is made of the…",["genus and species","kingdom and phylum","family and genus","order and class"],"E.g. Homo sapiens. The genus has a capital letter, the species doesn’t.","Classification & evolution"],
+ ["Ultrafiltration happens between the…",["glomerulus and Bowman’s capsule","loop of Henle and collecting duct","proximal and distal tubules","collecting duct and ureter"],"High blood pressure forces small molecules out through the basement membrane and podocytes.","Homeostasis & excretion"],
+ ["The refractory period of a neurone…",["makes impulses travel in one direction and stay separate","speeds up conduction","makes action potentials bigger","lets synapses work in both directions"],"Sodium channels can’t reopen straight away, so the impulse can’t travel backwards.","Neuronal communication"],
+ ["When adrenaline binds to liver cells, which second messenger is made?",["Cyclic AMP","Insulin","Glucagon","Glycogen"],"Adenylyl cyclase converts ATP to cAMP, which activates enzymes that break down glycogen.","Hormonal communication"],
+ ["Auxin makes shoots bend towards light by…",["moving to the shaded side, where it makes cells elongate","killing cells on the light side","closing stomata","increasing photosynthesis on the shaded side"],"Cells on the shaded side elongate more, so the shoot curves towards the light (phototropism).","Plant & animal responses"],
+ ["Photolysis of water produces…",["protons, electrons and oxygen","glucose","carbon dioxide","ATP only"],"It replaces electrons lost from photosystem II.","Photosynthesis"],
+ ["In oxidative phosphorylation, ATP synthase is driven by…",["protons flowing down their gradient through it","electrons passing through it","glucose binding to it","carbon dioxide release"],"This is chemiosmosis.","Respiration"],
+ ["Epistasis is when…",["one gene affects the expression of another gene","two alleles are both expressed","a gene is on the X chromosome","a mutation is silent"],"It changes expected ratios, e.g. 9:3:4 for recessive epistasis.","Inheritance"],
+ ["Restriction enzymes cut DNA at…",["specific recognition sequences","random places","plasmids only","introns only"],"Many leave sticky ends, which makes joining DNA easier.","Manipulating genomes"],
+ ["Nitrogen fixation converts…",["nitrogen gas into ammonia or ammonium","nitrates into nitrogen gas","ammonium into nitrites","nitrites into nitrates"],"Done by bacteria such as Rhizobium in root nodules and free-living Azotobacter.","Ecosystems & populations"],
+ ["Penicillin is a secondary metabolite. It is usually made by…",["batch fermentation","continuous fermentation","both methods equally","neither method"],"Secondary metabolites are made mainly in the stationary phase, which suits batch culture.","Cloning & biotechnology"],
+ ["Introns are…",["non-coding sections removed from pre-mRNA","sections that code for amino acids","types of tRNA","enzymes that join exons"],"Splicing removes introns and joins exons.","Cellular control"],
+ ["Which is an example of in-situ conservation?",["A marine conservation zone","A zoo","A seed bank","A botanic garden"],"In-situ conservation protects species in their natural habitat.","Biodiversity"]
+]);}
 
 function math(el){
 if(window.renderMathInElement){try{renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],macros:{'\\frac':'\\dfrac'},throwOnError:false})}catch(e){}}}
