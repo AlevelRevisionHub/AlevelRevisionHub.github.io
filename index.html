@@ -6330,7 +6330,7 @@ function studyStreak(){let n=0,i=activeDay(today())?0:1;while(activeDay(addDays(
 let pubT;
 function pubSoon(){if(ACC.mode!=='cloud'||!S.username)return;clearTimeout(pubT);pubT=setTimeout(pubProfile,4000)}
 async function pubProfile(){if(ACC.mode!=='cloud'||!S.username)return;const days={};for(let i=0;i<7;i++){const d=addDays(-i);days[d]=studyDay(d)}
- try{await ACC.db.collection('profiles').doc(ACC.uid).set({username:S.username,name:(S.profile&&S.profile.name)||'',days,total:studyTotal(),streak:studyStreak(),wk:monday(),wkSec:weekSecs(monday()),lwk:monday(1),lwkSec:weekSecs(monday(1)),bt:(S.bts||[]).slice(-10),btr:S.btr||{},updated:Date.now()})}catch(e){}}
+ try{await ACC.db.collection('profiles').doc(ACC.uid).set({username:S.username,name:(S.profile&&S.profile.name)||'',days,total:studyTotal(),streak:studyStreak(),wk:monday(),wkSec:weekSecs(monday()),lwk:monday(1),lwkSec:weekSecs(monday(1)),bt:(S.bts||[]).slice(-10),btr:S.btr||{},title:myTitle(),frame:myFrame(),updated:Date.now()});cosPub=myTitle()+'|'+myFrame()}catch(e){}}
 
 const FR={list:[],inc:[],out:[],prof:{},err:'',msg:''};
 const pairId=(a,b)=>a<b?a+'_'+b:b+'_'+a;
@@ -6372,9 +6372,9 @@ function friendsHTML(){
   <form id="un-f" class="inline" novalidate><label class="fl" style="flex:1">Username<input id="un" maxlength="21" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. sam_revises" value="${esc(S.username||'')}"></label><button>Save</button>${S.username?'<button type="button" id="un-x">Cancel</button>':''}</form>
   <p class="mute small">3–20 letters, numbers or underscores. Friends will also see your display name and how long you’ve revised.</p><p class="small" id="un-m" role="status"></p>`;
  const wkMode=st.lb!=='7';
- const me={username:S.username,today:studyDay(today()),week:wkMode?weekSecs(monday()):studyWeek(),last:weekSecs(monday(1)),streak:studyStreak(),me:true};
+ const me={username:S.username,today:studyDay(today()),week:wkMode?weekSecs(monday()):studyWeek(),last:weekSecs(monday(1)),streak:studyStreak(),me:true,ti:myTitle(),fr:myFrame()};
  const rows=[me,...FR.list.map(f=>{const p=FR.prof[f.uid];let w=0;if(p&&p.days)for(let i=0;i<7;i++)w+=p.days[addDays(-i)]||0;
-  return{id:f.id,uid:f.uid,username:(p&&p.username)||f.username,name:p?p.name:'',today:p&&p.days?(p.days[today()]||0):0,week:wkMode?friendWeek(p,0):w,last:friendWeek(p,1),streak:p&&p.days&&p.days[today()]||p&&p.days&&p.days[addDays(-1)]?p.streak||0:0}})].sort((a,b)=>b.week-a.week);
+  return{id:f.id,uid:f.uid,username:(p&&p.username)||f.username,name:p?p.name:'',today:p&&p.days?(p.days[today()]||0):0,week:wkMode?friendWeek(p,0):w,last:friendWeek(p,1),streak:p&&p.days&&p.days[today()]||p&&p.days&&p.days[addDays(-1)]?p.streak||0:0,ti:p&&p.title,fr:p&&p.frame}})].sort((a,b)=>b.week-a.week);
  const top=Math.max(3600,...rows.map(r=>r.week));
  const win=rows.length>1?rows.slice().sort((a,b)=>b.last-a.last)[0]:null,left=7-((new Date().getDay()+6)%7);
  return`<h3>Friends</h3><p class="mute small">Your username is <b>@${esc(S.username)}</b>. <button class="linkish" id="un-edit">Change</button></p>
@@ -6385,7 +6385,7 @@ function friendsHTML(){
  ${battleHTML()}
  <div class="lb-h"><h4 class="fr-h">${wkMode?'This week’s challenge':'Last 7 days'}</h4><span class="seg seg-s" role="radiogroup" aria-label="Leaderboard period"><button role="radio" data-lb="w" aria-checked="${wkMode}">This week</button><button role="radio" data-lb="7" aria-checked="${!wkMode}">Last 7 days</button></span></div>
  ${wkMode?`<p class="mute small">Most revision since Monday wins. Resets in ${left} day${left>1?'s':''}.${win&&win.last>0?` Last week’s winner: <b>${win.me?'you 🏆':'@'+esc(win.username)+' 🏆'}</b> with ${hm(win.last)}.`:''}</p>`:''}${rows.length>1?'':`<p class="mute small">Add a friend to compare. Once they accept your request, you’ll both appear here.</p>`}
- <ol class="lb">${rows.map((r,i)=>`<li class="${r.me?'me':''}"><span class="lb-n">${i+1}</span><span class="lb-who"><b>${r.me?'You':'@'+esc(r.username)}</b><small>${r.me?'@'+esc(r.username):r.name?esc(r.name):''}${r.me||r.name?' · ':''}today ${hm(r.today)}${r.streak?` · ${r.streak}-day streak`:''}</small><span class="lb-bar"><i style="width:${(100*r.week/top).toFixed(1)}%"></i></span></span><span class="lb-t">${hm(r.week)}</span>${r.me?'<span></span>':`<span class="lb-a"><button class="small-btn" data-bat="${esc(r.uid)}" aria-label="Challenge @${esc(r.username)} to a quiz battle" title="Quiz battle">⚔</button><button class="small-btn lb-x" data-unf="${esc(r.id)}" aria-label="Remove @${esc(r.username)} as a friend" title="Remove friend">✕</button></span>`}</li>`).join('')}</ol>
+ <ol class="lb">${rows.map((r,i)=>`<li class="${r.me?'me':''}"><span class="lb-n">${i+1}</span><span class="lb-who"><span class="lb-nm"><b class="${nfCls(r.fr)}">${r.me?'You':'@'+esc(r.username)}</b>${tiChip(r.ti)}</span><small>${r.me?'@'+esc(r.username):r.name?esc(r.name):''}${r.me||r.name?' · ':''}today ${hm(r.today)}${r.streak?` · ${r.streak}-day streak`:''}</small><span class="lb-bar"><i style="width:${(100*r.week/top).toFixed(1)}%"></i></span></span><span class="lb-t">${hm(r.week)}</span>${r.me?'<span></span>':`<span class="lb-a"><button class="small-btn" data-bat="${esc(r.uid)}" aria-label="Challenge @${esc(r.username)} to a quiz battle" title="Quiz battle">⚔</button><button class="small-btn lb-x" data-unf="${esc(r.id)}" aria-label="Remove @${esc(r.username)} as a friend" title="Remove friend">✕</button></span>`}</li>`).join('')}</ol>
  <div class="btns"><button class="small-btn" id="fr-ref">Refresh</button></div>`}
 function wireFriends(){const p=document.getElementById('fr-panel');if(!p)return;const re=()=>{p.innerHTML=friendsHTML();wireFriends()},$=id=>document.getElementById(id);
  const fail=(el,x)=>{el.textContent=x&&x.mine?x.message:'Something went wrong. Check your connection and try again.'};
@@ -7931,13 +7931,15 @@ addEventListener('DOMContentLoaded',()=>{a11yApply();ttogSet()});
 const COIN_CAP=600;
 // VIP accounts own every shelf item, plank, decoration and cover style, with unlimited coins.
 // Listed as SHA-256 of the lowercase sign-in email, so the address isn't readable here. Needs a verified email. Cosmetic only.
-const VIP_H=['c2ffd7e7f18a50713cc0c012a510cd627ae317ec7594b0aaddfac9f8fed1f616','884f330d09ebb9fb21e83a024896009d581acb6b78bb6ebb11e5f0ccfb8092e5','d6b79fa18687d32429270312a2481b35c2596b602976fed62739b4f18ff9e049'];
-let vipOn=false,vipFor='';
+const VIP_H=['c2ffd7e7f18a50713cc0c012a510cd627ae317ec7594b0aaddfac9f8fed1f616','884f330d09ebb9fb21e83a024896009d581acb6b78bb6ebb11e5f0ccfb8092e5','d6b79fa18687d32429270312a2481b35c2596b602976fed62739b4f18ff9e049','9aac04b831e61e0320b3034d5d92d2e498602df6ea854a5e1ca7b1416a22bf0c'];
+let vipOn=false,vipFor='',vipHs=[];
 
 const isVip=()=>vipOn&&!!(ACC&&ACC.uid);
-function vipCheck(){const e=ACC&&ACC.uid?String(ACC.email||'').trim().toLowerCase():'';if(e===vipFor)return;vipFor=e;
- if(!e||!(window.crypto&&crypto.subtle)){if(vipOn){vipOn=false;try{route()}catch(x){}}return}
- crypto.subtle.digest('SHA-256',new TextEncoder().encode(e)).then(b=>{if(vipFor!==e)return;const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),v=VIP_H.includes(h);if(v!==vipOn){vipOn=v;try{route()}catch(x){}}}).catch(()=>{})}
+// VIP matches a one-way code of the signed-in email or of "uid:" + the account ID.
+function vipCheck(){const u=ACC&&ACC.uid?String(ACC.uid):'',e=u?String(ACC.email||'').trim().toLowerCase():'',k=u+'|'+e;if(k===vipFor)return;vipFor=k;
+ if(!u||!(window.crypto&&crypto.subtle)){vipHs=[];if(vipOn){vipOn=false;try{route()}catch(x){}}return}
+ const hx=s=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''));
+ Promise.all([hx('uid:'+u),e?hx(e):Promise.resolve('')]).then(hs=>{if(vipFor!==k)return;const o=vipHs.join();vipHs=hs.filter(Boolean);const v=hs.some(h=>h&&VIP_H.includes(h));if(v!==vipOn||o!==vipHs.join()){vipOn=v;try{route()}catch(x){}}}).catch(()=>{})}
 const coinTxt=()=>isVip()?'∞':coinBal().toLocaleString();
 // ---------- protected wallet ----------
 // Signed-in accounts keep coins and bought items in wallets/{uid}. The Firestore rules only accept small, spaced-out
@@ -8607,6 +8609,67 @@ QX('biology',[
  ["Micropropagation is…",["growing many plants from small pieces of tissue in sterile conditions","grafting two plants together","growing plants from seeds","cross-pollinating plants"],"It produces many genetically identical plants.","Cloning & biotechnology"],
  ["Carrying capacity is…",["the maximum population an environment can support","the number of species in an area","the birth rate","the rate of succession"],"It is limited by resources such as food and space.","Ecosystems & populations"]
 ]);}
+// ---------- animated book covers (v), profile titles (ti) and name frames (fr) ----------
+// Titles and frames are shown to friends on the leaderboard; the Firestore rules only accept ones you own.
+const COS={
+ v:{shimmer:['Shimmer cover','uncommon'],frost:['Frost cover','rare'],holo:['Holographic cover','rare'],starry:['Starry night cover','epic'],flame:['Flame cover','epic'],borealis:['Aurora cover','legendary'],molten:['Molten gold cover','legendary'],nebula:['Nebula cover','mythic']},
+ ti:{tworm:['Bookworm','common'],towl:['Night Owl','common'],tquiz:['Quiz Whizz','uncommon'],tcard:['Flashcard Fiend','uncommon'],tbrain:['Big Brain','rare'],tstreak:['Streak Keeper','rare'],tscholar:['Scholar','epic'],tsage:['Exam Sage','epic'],tlegend:['Revision Legend','legendary'],tgoat:['A* Machine','mythic']},
+ fr:{fbronze:['Bronze frame','uncommon'],fsilver:['Silver frame','rare'],fgold:['Gold frame','epic'],fneon:['Neon frame','epic'],fflame:['Blazing frame','legendary'],frainbow:['Rainbow frame','mythic']}};
+const COSK={v:'acover',ti:'title',fr:'nframe'},COSI={v:'📖',ti:'🏷️',fr:'🖼️'},COSN={v:'Animated cover',ti:'Profile title',fr:'Name frame'};
+Object.entries(COS).forEach(([t,m])=>Object.entries(m).forEach(([k,[n,r]])=>{SHOP[k]={i:COSI[t],n,r,t};if(!SHOPIDS.includes(k))SHOPIDS.push(k)}));
+function cosEq(t){const v=S[COSK[t]];return v&&SHOP[v]&&SHOP[v].t===t&&owns(v)?v:''}
+// Special titles, not sold in the shop: given to accounts by a one-way code of their email or "uid:" + account ID
+// (the same codes VIP uses). The Firestore rules check the real account too.
+const SPEC_T={towner:{n:'OWNER',c:'owner',h:['c2ffd7e7f18a50713cc0c012a510cd627ae317ec7594b0aaddfac9f8fed1f616']},
+ tdev:{n:'DEVELOPER',c:'dev',h:['d6b79fa18687d32429270312a2481b35c2596b602976fed62739b4f18ff9e049','9aac04b831e61e0320b3034d5d92d2e498602df6ea854a5e1ca7b1416a22bf0c']},
+ tvip:{n:'VIP',c:'vip',h:['884f330d09ebb9fb21e83a024896009d581acb6b78bb6ebb11e5f0ccfb8092e5']}};
+const specOwn=id=>!!(SPEC_T[id]&&ACC&&ACC.uid&&SPEC_T[id].h.some(h=>vipHs.includes(h)));
+const specMine=()=>Object.keys(SPEC_T).filter(specOwn);
+// No choice made yet: a special title is used automatically. Choosing "None" turns it off.
+function myTitle(){const v=S.title;if(v==null)return specMine()[0]||'';if(SPEC_T[v])return specOwn(v)?v:'';return cosEq('ti')}
+function myFrame(){return cosEq('fr')}
+// For other people's profiles: only show ids from the fixed lists above.
+const tiOk=v=>typeof v==='string'&&!!(COS.ti[v]||SPEC_T[v]),frOk=v=>typeof v==='string'&&!!COS.fr[v];
+const tiChip=v=>!tiOk(v)?'':SPEC_T[v]?`<span class="ti-chip tc-${SPEC_T[v].c}">${SPEC_T[v].n}</span>`:`<span class="ti-chip tc-${COS.ti[v][1]}">${esc(COS.ti[v][0])}</span>`;
+const nfCls=v=>frOk(v)?'nf nf-'+v.slice(1):'';
+{const css='.av-sw{display:inline-block;width:40px;height:56px;border-radius:3px 7px 7px 3px;background:linear-gradient(160deg,#3557c4,#8a4fb8);position:relative;overflow:hidden;vertical-align:middle;box-shadow:inset 4px 0 0 rgba(0,0,0,.25),0 3px 6px rgba(0,0,0,.25)}'
+ +'.books[class*=av-] .cover::after,.av-sw::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}'
+ +'@keyframes av-sweep{from{background-position:130% 0}to{background-position:-30% 0}}@keyframes av-pan{from{background-position:0% 50%}to{background-position:100% 50%}}@keyframes av-twinkle{from{opacity:.25}to{opacity:1}}@keyframes av-flick{from{opacity:.55;transform:scaleY(.92)}to{opacity:1;transform:scaleY(1.06)}}@keyframes av-drift{from{background-position:50% 0%}to{background-position:50% 100%}}@keyframes av-hue{to{filter:hue-rotate(360deg)}}'
+ +[['shimmer','background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;animation:av-sweep 3.2s ease-in-out infinite'],
+   ['frost','background:linear-gradient(105deg,transparent 30%,rgba(200,240,255,.6) 50%,transparent 70%),linear-gradient(rgba(170,220,255,.2),rgba(170,220,255,.2));background-size:250% 100%,100% 100%;animation:av-sweep 4.5s linear infinite'],
+   ['holo','background:linear-gradient(115deg,#ff6b6b,#ffd166,#06d6a0,#4cc9f0,#b48cff,#ff6b6b);background-size:300% 300%;mix-blend-mode:overlay;opacity:.8;animation:av-pan 4s ease-in-out infinite alternate'],
+   ['starry','background:radial-gradient(1.6px 1.6px at 20% 25%,#fff,transparent),radial-gradient(1.2px 1.2px at 70% 15%,#fff,transparent),radial-gradient(1.6px 1.6px at 55% 60%,#fff,transparent),radial-gradient(1.2px 1.2px at 30% 80%,#fff,transparent),radial-gradient(1.4px 1.4px at 85% 70%,#fff,transparent),radial-gradient(1.2px 1.2px at 45% 40%,#fff,transparent),linear-gradient(rgba(20,20,70,.35),rgba(20,20,70,.35));animation:av-twinkle 2.4s ease-in-out infinite alternate'],
+   ['flame','background:radial-gradient(120% 60% at 50% 110%,rgba(255,130,30,.9),rgba(255,60,0,.4) 45%,transparent 70%);mix-blend-mode:screen;transform-origin:bottom;animation:av-flick 1.5s ease-in-out infinite alternate'],
+   ['borealis','background:linear-gradient(170deg,transparent 10%,rgba(63,224,166,.6) 30%,transparent 45%,rgba(122,92,255,.55) 65%,transparent 85%);background-size:100% 250%;mix-blend-mode:screen;animation:av-drift 5s ease-in-out infinite alternate'],
+   ['molten','background:linear-gradient(120deg,transparent 20%,rgba(255,226,120,.85) 40%,rgba(201,150,20,.7) 55%,transparent 75%);background-size:300% 100%;mix-blend-mode:overlay;box-shadow:inset 0 0 0 2px rgba(240,200,80,.85),inset 0 0 14px rgba(255,200,60,.5);animation:av-sweep 3s linear infinite'],
+   ['nebula','background:radial-gradient(1.4px 1.4px at 25% 20%,#fff,transparent),radial-gradient(1.2px 1.2px at 75% 35%,#fff,transparent),radial-gradient(1.2px 1.2px at 40% 75%,#fff,transparent),radial-gradient(80% 60% at 30% 30%,rgba(255,80,180,.65),transparent 70%),radial-gradient(80% 60% at 70% 75%,rgba(70,160,255,.6),transparent 70%);mix-blend-mode:screen;animation:av-hue 6s linear infinite']
+  ].map(([k,d])=>`.av-${k} .cover::after,.av-sw.av-${k}::after{${d}}`).join('')
+ +'.lb-nm{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;min-width:0}'
+ +'.nf{display:inline-block;padding:0 8px;border-radius:999px;border:2px solid transparent;line-height:1.45}'
+ +'.nf-bronze{border-color:#b0763a}.nf-silver{border-color:#aab4c0;background:color-mix(in srgb,#c0c8d2 16%,transparent)}.nf-gold{border-color:#e0b43a;box-shadow:0 0 8px rgba(224,180,58,.5)}'
+ +'.nf-neon{border-color:#3ff0e0;box-shadow:0 0 6px #3ff0e0,inset 0 0 5px rgba(63,240,224,.45)}'
+ +'.nf-flame{border-color:#ff7a2a;animation:nf-glow 1.4s ease-in-out infinite alternate}@keyframes nf-glow{from{box-shadow:0 0 3px #ff5a1f}to{box-shadow:0 0 12px #ffb02a}}'
+ +'.nf-rainbow{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,#ff6b6b,#ffd166,#06d6a0,#4cc9f0,#b48cff,#ff6b6b) border-box;background-size:100% 100%,300% 100%;animation:nf-rb 4s linear infinite}@keyframes nf-rb{to{background-position:0 0,300% 0}}'
+ +'.ti-chip{display:inline-block;font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px;border:1.5px solid currentColor;line-height:1.4;white-space:nowrap}'
+ +'.tc-common{color:#8a8f98}.tc-uncommon{color:#3f9d6a}.tc-rare{color:#3b82f6}.tc-epic{color:#a855f7}.tc-legendary{color:#d9951c}.tc-mythic{color:#ff4f8b;box-shadow:0 0 8px rgba(255,79,139,.45)}'
+ +'.tc-owner{color:#fff;border-color:transparent;background:linear-gradient(135deg,#d4302b,#f0b429);letter-spacing:.06em;box-shadow:0 0 8px rgba(240,140,40,.5)}.tc-dev{color:#fff;border-color:transparent;background:linear-gradient(135deg,#1f8f5a,#2bb3c0);letter-spacing:.06em;font-family:ui-monospace,Consolas,monospace}.tc-vip{color:#3a2a00;border-color:transparent;background:linear-gradient(135deg,#f6d77a,#e0a92a);letter-spacing:.06em}'
+ +'.shop-ic .ti-chip{font-size:14px;padding:3px 12px}.shop-ic .nf{font-weight:800;font-size:15px}'
+ +'@media(prefers-reduced-motion:reduce){.books[class*=av-] .cover::after,.av-sw::after,.nf{animation:none!important}}';
+ const s=document.createElement('style');s.id='cos-css';s.textContent=css;document.head.append(s)}
+const cosArt=id=>{const t=SHOP[id].t;return t==='v'?`<span class="av-sw av-${id}" aria-hidden="true"></span>`:t==='ti'?tiChip(id):`<span class="${nfCls(id)}">@${esc(S.username||'you')}</span>`};
+{const _sc2=shopCard;shopCard=function(id,inRot){const it=SHOP[id];if(!COS[it.t])return _sc2(id,inRot);const own=owns(id),p=RARP[it.r],c=coinBal(),used=S[COSK[it.t]]===id;
+ return `<div class="shop-c r-${it.r}${own?' own':''}"><span class="rtag">${RARN[it.r]}</span><div class="shop-ic">${cosArt(id)}</div><div class="nm">${esc(it.n)}</div><div class="ty">${COSN[it.t]}${it.t==='v'?'':' · friends see it'}</div>
+ ${own?`<button type="button" class="small-btn${used?'':' btn-p'}" data-equip="${id}">${used?'✓ In use':'Use this'}</button>`
+ :inRot?`<button type="button" class="small-btn${c>=p?' btn-p':''}" data-buy="${id}"${c>=p?'':' aria-disabled="true"'}>🪙 ${p}</button>`:''}</div>`}}
+{const _ch2=custHTML;custHTML=function(R,nr){const h=_ch2(R,nr),sec=(t,h4,none,note)=>{const ids=[...(t==='ti'?specMine():[]),...SHOPIDS.filter(id=>SHOP[id].t===t&&owns(id)).sort((a,b)=>RARI[SHOP[a].r]-RARI[SHOP[b].r])],cur=t==='ti'?myTitle():cosEq(t);
+  return`<h4>${h4}</h4><div class="fin-l">${['',...ids].map(id=>`<button type="button" data-equip="${id}" data-k="${t}" aria-pressed="${cur===id}">${!id?'':SPEC_T[id]?tiChip(id):cosArt(id)} ${!id?none:SPEC_T[id]?'Special title':esc(SHOP[id].n)}<small>${!id?note:SPEC_T[id]?'Only you have this':RARN[SHOP[id].r]}</small></button>`).join('')}</div>${ids.length?'':'<p class="mute small" style="margin:6px 0 0">Buy these in the shop.</p>'}`};
+ return h.replace('<div class="btns" style="margin-top:12px">',sec('v','Animated cover','None','Plain covers')+sec('ti','Profile title <small class="mute">(friends see it on the leaderboard)</small>','None','No title')+sec('fr','Name frame <small class="mute">(friends see it on the leaderboard)</small>','None','No frame')+'<div class="btns" style="margin-top:12px">')}}
+{const _sd=shelfDeck;shelfDeck=function(){_sd();const c=cosEq('v');if(c)app.querySelectorAll('.books').forEach(r=>r.classList.add('av-'+c))}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-equip]');if(!b)return;e.stopPropagation();e.preventDefault();
+ const id=b.dataset.equip,t=id?(SPEC_T[id]?'ti':SHOP[id]&&SHOP[id].t):b.dataset.k;if(!COS[t])return;if(id&&!(SPEC_T[id]?specOwn(id):owns(id)))return;const k=COSK[t];
+ S[k]=S[k]===id&&b.closest('.shop-c')?'':id;save();if(t!=='v')pubSoon();skinRe();setTimeout(()=>{const n=document.querySelector(`[data-equip="${id}"]`);if(n)n.focus()})},true);
+// Republish the profile when the title or frame you can show changes (e.g. once your wallet has loaded).
+let cosPub=null;{const _cn2=coinNav;coinNav=function(){_cn2();const s=myTitle()+'|'+myFrame();if(cosPub!==null&&s!==cosPub)pubSoon()}}
 
 function math(el){
 if(window.renderMathInElement){try{renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],macros:{'\\frac':'\\dfrac'},throwOnError:false})}catch(e){}}}
