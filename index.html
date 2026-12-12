@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://alevelrevisionhub.github.io/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Revision Hub: your cosy revision shelf, with Physics, Economics and Maths books on a wooden shelf">
+<meta property="og:image:alt" content="Revision Hub: your revision shelf, with Physics, Economics and Maths books on a wooden shelf">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1713'/%3E%3Crect x='10' y='50' width='44' height='5' rx='2' fill='%23b27c4a'/%3E%3Crect x='13' y='16' width='11' height='34' rx='2' fill='%233557c4'/%3E%3Crect x='26.5' y='9' width='11' height='41' rx='2' fill='%23c9512f'/%3E%3Crect x='40' y='19' width='11' height='31' rx='2' fill='%232b8463'/%3E%3Crect x='15' y='22' width='7' height='2' rx='1' fill='%23fff' opacity='.6'/%3E%3Crect x='28.5' y='15' width='7' height='2' rx='1' fill='%23fff' opacity='.6'/%3E%3Crect x='42' y='25' width='7' height='2' rx='1' fill='%23fff' opacity='.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -504,7 +504,7 @@ button.linkish:hover,button.linkish:active{transform:none}
 .ink{margin:10px 0 4px;border:1.5px dashed var(--line);border-radius:12px;padding:4px 12px 8px}.ink summary{cursor:pointer;font-weight:800;padding:8px 0}
 .ink-bar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.ink-bar .ink-b{min-height:34px;padding:0 10px;font-size:13px}.ink-b i{display:block;width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 2px #fffdf7,0 0 0 3.5px rgba(0,0,0,.25)}.ink-bar .ink-b[aria-pressed=true]{outline:2.5px solid var(--acc);outline-offset:1px}
 .ink-c{display:block;width:100%;min-height:60px;background:#fffdf7 repeating-linear-gradient(#fffdf7 0 31px,#dce4ee 31px 32px);border:1.5px solid #d8cbb6;border-radius:10px;touch-action:none;cursor:crosshair}
-.ink-n{margin:6px 0 0}.ink-ro{margin:8px 0}.ink-ro .ink-c{touch-action:auto;cursor:default}.ink-lock .ink-bar,.ink-lock canvas{pointer-events:none;opacity:.7}textarea[readonly]{opacity:.7}
+.ink-c,.ink-fs{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.ink-fs{position:fixed;inset:0;z-index:300;margin:0;border:0;border-radius:0;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 max(12px,env(safe-area-inset-right)) 40px max(12px,env(safe-area-inset-left))}.ink-fs>summary{display:none}.ink-fs .ink-bar{position:sticky;top:0;z-index:1;background:var(--bg);margin:0 0 8px;padding:max(10px,env(safe-area-inset-top)) 0 10px;border-bottom:1.5px solid var(--line)}.ink-fs .ink-n{display:none}html.ink-lockpg,html.ink-lockpg body{overflow:hidden}.ink-c{--pl:#dce4ee;background-color:#fffdf7!important;background-image:repeating-linear-gradient(transparent 0 31px,var(--pl) 31px 32px)!important}html.inkp-grid .ink-c{background-image:repeating-linear-gradient(transparent 0 31px,var(--pl) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,var(--pl) 31px 32px)!important}html.inkp-plain .ink-c{background-image:none!important}html.inkp-dark .ink-c{--pl:rgba(243,232,214,.13);background-color:#221c18!important;border-color:#3d322a!important}.ink-fs .ink-c{max-width:1100px;margin:0 auto}.fc .ink-ro{width:100%;align-self:stretch}.lb-nb{font-size:11px;font-weight:800;color:var(--mute);white-space:nowrap}.ink-n{margin:6px 0 0}.ink-ro{margin:8px 0}.ink-ro .ink-c{touch-action:auto;cursor:default}.ink-lock .ink-bar,.ink-lock canvas{pointer-events:none;opacity:.7}textarea[readonly]{opacity:.7}
 .es-pl{margin:10px 0}.es-pl summary{cursor:pointer;font-weight:700}.es-ro{background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:12px;padding:10px 14px;font-size:15px;margin-top:8px}.es-ro p{margin:4px 0}
 .es-lv{display:flex;flex-direction:column;gap:8px;margin:10px 0}.es-lvi{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}.es-lvi:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent)}.es-lvi span{display:flex;flex-direction:column}.es-lvi small{color:var(--mute)}
 .es-l{padding-left:18px}.es-l li{margin:6px 0}
@@ -719,6 +719,197 @@ button.linkish:hover,button.linkish:active{transform:none}
 .pl-row label{display:flex;gap:6px;align-items:center;font-size:14px}
 .pl-row select{min-height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px;font:inherit;font-size:14px;max-width:210px}
 @media (prefers-reduced-motion:reduce){.deco.r-mythic,.shop-c.r-mythic,.shop-c.r-mythic .shop-ic span,.books.pl-star::before,.pk-sw.pl-star{animation:none}}
+/* paper (notes, flashcards, explanations, practice sheets) follows light/dark mode */
+:root{--paper:light-dark(#f8f1e4,#272019);--pink:light-dark(#2b211a,#f1e5d2)}
+.page{--line:light-dark(#e2d5c0,#3f342b);--mute:light-dark(#7a6757,#b8a693);--card:light-dark(#fffaf2,#30271f)}
+.page::before{background:light-dark(rgba(217,83,74,.35),rgba(238,120,100,.28))}
+.page .hand{color:light-dark(#c4622a,#ee9a55)}
+.topic{border-top-color:light-dark(rgba(43,33,26,.16),rgba(241,229,210,.14))}
+.from{color:light-dark(#8a7868,#b09c88)}
+.page button,.sheet button{background:light-dark(#fffaf2,#30271f);color:light-dark(#2a1f18,#f1e5d2);border-color:light-dark(#dccdb8,#4a3d32);box-shadow:0 3px 0 light-dark(#dccdb8,#4a3d32)}
+.page .btn-p{background:var(--c);color:#fff;border-color:transparent;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 55%,#000)}
+.pg-nav{border-top-color:light-dark(#e2d5c0,#3f342b)}
+.pg-empty{color:light-dark(#75655a,#b3a290)}
+.fc .ans{border-top-color:light-dark(rgba(43,33,26,.2),rgba(241,229,210,.18))}
+.fc-tag{color:light-dark(#8a7766,#b09c88)}
+.sheet{--line:light-dark(#e2d5c0,#3f342b)}
+.sheet .fl{color:light-dark(#75655a,#b3a290)}
+.sheet input,.sheet textarea{background:light-dark(#fffdf8,#1f1914);color:light-dark(#2a1f18,#f1e5d2);border-color:light-dark(#dccdb8,#4a3d32)}
+/* ---------- overall polish ---------- */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scrollbar-color:color-mix(in srgb,var(--mute) 45%,transparent) transparent}
+h1,h2,h3,h4{text-wrap:balance}
+p,li,.lede{text-wrap:pretty}
+::selection{background:color-mix(in srgb,var(--acc) 38%,transparent)}
+nav.top{box-shadow:0 8px 20px -14px rgba(0,0,0,.5)}
+nav.top .wrap{scrollbar-width:none}
+nav.top .wrap::-webkit-scrollbar{display:none}
+nav.top a.tab{transition:background-color .15s,border-color .15s}
+nav.top a.tab:hover{background:color-mix(in srgb,var(--card) 65%,transparent)}
+nav.top a.tab[aria-current]{box-shadow:0 2px 0 var(--line)}
+button,.btn{transition:transform .12s ease,box-shadow .12s ease,background-color .15s,border-color .15s,filter .15s}
+button:not(:disabled):not(.btn-p):hover,.btn:not(.btn-p):hover{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.btn-p:not(:disabled):hover{filter:brightness(1.07)}
+.rag button[data-v="1"]:not([aria-pressed=true]){color:var(--r)}
+.rag button[data-v="2"]:not([aria-pressed=true]){color:color-mix(in srgb,var(--a) 80%,var(--ink))}
+.rag button[data-v="3"]:not([aria-pressed=true]){color:var(--g)}
+.hero .hand .subj-n{font-size:20px;opacity:.85}
+@keyframes pg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#app.pg-anim>section{animation:pg-in .3s cubic-bezier(.2,.7,.3,1) both}
+#app.pg-anim>section:nth-child(2){animation-delay:.05s}
+#app.pg-anim>section:nth-child(n+3){animation-delay:.1s}
+@media (prefers-reduced-motion:reduce){#app.pg-anim>section{animation:none}}
+/* ---------- UI upgrade ---------- */
+.stats{gap:10px}
+.stat{background:color-mix(in srgb,var(--card) 80%,transparent);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px 10px;min-width:104px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c,var(--acc));opacity:.85}
+.stats .exam{padding:10px 14px;border-radius:12px;border:1.5px dashed var(--line);margin-left:4px}
+.quiz{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px clamp(16px,3vw,30px) 26px;box-shadow:0 4px 0 var(--line)}
+.quiz .prog{height:10px;border-radius:6px;background:color-mix(in srgb,var(--line) 70%,transparent)}
+.quiz .prog i{border-radius:6px;transition:width .35s ease;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 60%,#fff))}
+.quiz>h2{font-size:22px!important;margin:6px 0 4px;max-width:none;text-wrap:pretty}
+.opts{counter-reset:opt}
+.opts button{counter-increment:opt;gap:14px;font-size:16.5px;background:var(--bg);min-height:58px;border-radius:14px}
+.opts button::before{content:counter(opt,upper-alpha);flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:800 14px Nunito,sans-serif;background:var(--card);border:1.5px solid var(--line);color:var(--mute);transition:background-color .15s,color .15s,border-color .15s}
+.opts button:not(:disabled):hover{border-color:var(--c)}
+.opts button:not(:disabled):hover::before{border-color:var(--c);color:var(--ink)}
+.opts button.ok::before{content:"✓";background:var(--g);border-color:var(--g);color:#fff}
+.opts button.no::before{content:"✕";background:var(--r);border-color:var(--r);color:#fff}
+.panel{box-shadow:0 4px 0 var(--line),0 14px 30px -22px rgba(0,0,0,.45)}
+.hero h1 em{background:linear-gradient(100deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#ffd36b));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.05em}
+.hero .btns .btn{border-radius:14px}
+.tc{border-radius:999px}
+.opts button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--bg))}
+.opts button[aria-pressed=true]::before{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (max-width:600px){.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{min-width:0;padding:10px 8px 8px;font-size:22px}.stat small{font-size:11px}.stats .exam{grid-column:1/-1;margin:0}.quiz{padding:16px 14px 20px}.quiz>h2{font-size:19px!important}}
+/* ---------- bookcase upgrade ---------- */
+.books{isolation:isolate}
+/* recessed back of the bookcase behind each row */
+.books::after{content:'';position:absolute;z-index:-2;left:calc(var(--bw)*-.12);right:calc(var(--bw)*-.12);top:6px;height:calc(18px + var(--bw)*1.5);border-radius:12px 12px 0 0;
+ background:linear-gradient(90deg,rgba(0,0,0,.22),transparent 7%,transparent 93%,rgba(0,0,0,.22)),linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.06) 60%,rgba(0,0,0,.14)),repeating-linear-gradient(90deg,transparent 0 calc(var(--bw)*.5),rgba(0,0,0,.05) calc(var(--bw)*.5) calc(var(--bw)*.5 + 1px));
+ box-shadow:inset 0 14px 22px -12px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.03)}
+/* thicker plank that overhangs the case, with a lit top edge and front lip */
+.books::before{left:calc(var(--bw)*-.18);right:calc(var(--bw)*-.18);height:24px;border-radius:5px 5px 7px 7px;z-index:-1}
+.books:not([class*=pl-]){--pk:linear-gradient(rgba(255,236,200,.35),rgba(255,236,200,0) 2px),linear-gradient(transparent 6px,rgba(0,0,0,.28) 6px 7px,transparent 7px calc(100% - 3px),rgba(0,0,0,.3) calc(100% - 3px)),repeating-linear-gradient(91deg,rgba(60,30,10,.12) 0 1px,transparent 1px 14px,rgba(255,220,170,.07) 14px 16px,transparent 16px 37px),repeating-linear-gradient(89deg,transparent 0 23px,rgba(60,30,10,.1) 23px 25px,transparent 25px 61px),linear-gradient(#c58f58 0 6px,#9a6438 6px 55%,#7c4d29);--pks:0 3px 0 rgba(0,0,0,.25),0 18px 26px -10px rgba(0,0,0,.6)}
+/* soft contact shadow where each book stands */
+.bcol{position:relative}
+.bcol::before{content:'';position:absolute;z-index:0;left:-6%;right:-14%;top:calc(var(--bw)*1.5 - 7px);height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);transition:opacity .45s,transform .45s;pointer-events:none}
+.bcol:hover::before,.bcol:focus-within::before{opacity:.45;transform:scaleX(.82)}
+.book{position:relative;z-index:1}
+/* cover finish: lit top edge, cloth sheen and pressed-in lettering */
+.cover{box-shadow:inset -3px 0 0 rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.08),8px 10px 20px rgba(0,0,0,.35)}
+.cover::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.13),rgba(255,255,255,0) 32%),linear-gradient(to top,rgba(0,0,0,.16),transparent 22%)}
+.cover h3{text-shadow:0 1px 0 rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.25)}
+.book:hover .cover,.book:focus-visible .cover{box-shadow:inset 3px 0 0 rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.22),-6px 10px 18px rgba(0,0,0,.35)}
+/* labels under each book become little tags */
+.books .cap{margin-top:34px;padding:5px 11px;border-radius:10px;background:color-mix(in srgb,var(--card) 85%,transparent);border:1.5px solid var(--line);font-size:13px;line-height:1.35;box-shadow:0 2px 0 var(--line)}
+@media(max-width:640px){.books .cap{padding:4px 6px;font-size:11px;margin-top:30px}.books::after{border-radius:8px 8px 0 0}.books::before{height:15px;border-radius:3px 3px 5px 5px}.books:not([class*=pl-]){--pk:linear-gradient(rgba(255,236,200,.35),rgba(255,236,200,0) 2px),repeating-linear-gradient(91deg,rgba(60,30,10,.12) 0 1px,transparent 1px 11px,rgba(255,220,170,.07) 11px 12px,transparent 12px 29px),linear-gradient(#c58f58 0 4px,#9a6438 4px 60%,#7c4d29)}.bcol::before{height:9px;top:calc(var(--bw)*1.5 - 5px)}}
+/* gilded raised spine bands and finer medallion */
+.cover .rb{left:0;right:0;height:calc(var(--bw)*.078);border:0;border-radius:0 3px 3px 0;
+ background:linear-gradient(color-mix(in srgb,var(--gd) 45%,#fff),var(--gd) 45%,color-mix(in srgb,var(--gd) 55%,#000)) 0 0/100% 1.6px no-repeat,
+ linear-gradient(color-mix(in srgb,var(--gd) 55%,#000),var(--gd) 55%,color-mix(in srgb,var(--gd) 45%,#fff)) 0 100%/100% 1.6px no-repeat,
+ radial-gradient(circle,color-mix(in srgb,var(--gd) 85%,#fff) 0 .7px,transparent 1.2px) 0 50%/calc(var(--bw)*.03) 100% repeat-x,
+ linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,0) 40%,rgba(0,0,0,.3)),var(--dk);
+ box-shadow:0 1px 1.5px rgba(0,0,0,.5),0 -1px 1px rgba(255,255,255,.08)}
+.cover .rb::after{width:calc(var(--bw)*.036);background:linear-gradient(135deg,color-mix(in srgb,var(--gd) 35%,#fff),var(--gd) 45%,color-mix(in srgb,var(--gd) 50%,#000));box-shadow:0 0 0 1.2px var(--dk),0 0 0 1.8px color-mix(in srgb,var(--gd) 70%,transparent),0 1px 2px rgba(0,0,0,.5)}
+.cover .med::before{content:'';position:absolute;inset:6%;border-radius:50%;border:1px dotted color-mix(in srgb,var(--gd) 75%,transparent);pointer-events:none}
+.cover .med{background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.07),rgba(0,0,0,.1) 55%,rgba(0,0,0,.28))}
+.cover .motif{stroke-linejoin:round;filter:drop-shadow(0 1px 0 rgba(0,0,0,.45)) drop-shadow(0 -.5px 0 rgba(255,255,255,.18))}
+.cover .rb::after{display:none}
+@media(max-width:640px){.cover .med::before{display:none}}
+.book:hover .cover::before,.book:focus-visible .cover::before{background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(0,0,0,.22) 85%,rgba(0,0,0,.35)),linear-gradient(to top,rgba(0,0,0,.16),transparent 22%)}
+/* spine joint: a rounded spine, then a pressed-in groove where the cover hinges */
+.cover .hinge{width:13%;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.18) 10%,rgba(255,255,255,.14) 30%,rgba(255,255,255,.04) 48%,rgba(0,0,0,.3) 62%,rgba(0,0,0,.6) 72%,rgba(0,0,0,.42) 78%,rgba(255,255,255,.3) 84%,rgba(255,255,255,.08) 91%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+
+/* ---------- open book, modelled on a real hardback ----------
+   back board (slightly larger than the pages) -> a fanned stack of ruled pages -> first page with notes -> front board.
+   Nothing but the front board rotates, so every page keeps the same top, bottom and ruled lines. */
+.bk{--T:calc(var(--bw)*.07);--ez:cubic-bezier(.2,.8,.2,1)}
+.bk::before{content:'';position:absolute;top:0;bottom:0;left:0;right:calc(var(--bw)*-.1);border-radius:3px 9px 9px 3px;pointer-events:none;transform:translateZ(-6px);opacity:0;transition:opacity .2s;
+ background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,.12) 18%,rgba(0,0,0,0) 40%,rgba(0,0,0,.2)),var(--dk);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),8px 10px 18px rgba(0,0,0,.4)}
+.pgs{position:absolute;top:5px;bottom:4px;left:3%;right:-5px;border-radius:2px 3px 3px 2px;pointer-events:none;transition:right .45s var(--ez);
+ background:linear-gradient(90deg,rgba(0,0,0,.2),transparent 9%,transparent 92%,rgba(0,0,0,.08)),repeating-linear-gradient(transparent 0 calc(var(--bw)*.075),#d9cbb2 calc(var(--bw)*.075) calc(var(--bw)*.075 + 1px)),var(--pc);
+ box-shadow:inset 0 0 0 1px #dccfb5,1px 0 1.5px rgba(0,0,0,.18)}
+.pgs1{--pc:#f6efe1}.pgs2{--pc:#efe6d3}.pgs3{--pc:#e8ddc8}
+.bk-pg{transition:box-shadow .5s;box-shadow:inset 0 0 0 1px #e4d6bd,1px 0 1.5px rgba(0,0,0,.15)}
+.bk-pg::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:0;transition:opacity .5s;
+ background:linear-gradient(90deg,rgba(0,0,0,.34),rgba(0,0,0,.1) 9%,rgba(255,255,255,.16) 14%,transparent 24%)}
+/* the front board is a slab: a second face, set back by the board's thickness, turns with it */
+.bk::after{content:'';position:absolute;inset:0;border-radius:3px 9px 9px 3px;pointer-events:none;transform-origin:left center;transform:rotateY(0deg) translateZ(calc(var(--T)*-1));transition:transform .6s cubic-bezier(.2,.8,.2,1) .14s;
+ background:linear-gradient(90deg,color-mix(in srgb,var(--dk) 80%,#000),var(--dk) 30%,color-mix(in srgb,var(--dk) 85%,#fff) 92%,color-mix(in srgb,var(--dk) 70%,#000));box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.book:hover .bk::after,.book:focus-visible .bk::after{transform:rotateY(-74deg) translateZ(calc(var(--T)*-1));transition-delay:0s}
+.book:hover .bk::before,.book:focus-visible .bk::before{opacity:1;transition-delay:.08s}
+.book:hover .pgs1,.book:focus-visible .pgs1{right:calc(-5px - var(--bw)*.025);transition-delay:.16s}
+.book:hover .pgs2,.book:focus-visible .pgs2{right:calc(-5px - var(--bw)*.045);transition-delay:.16s}
+.book:hover .pgs3,.book:focus-visible .pgs3{right:calc(-5px - var(--bw)*.065);transition-delay:.16s}
+.book:hover .bk-pg,.book:focus-visible .bk-pg{box-shadow:inset 0 0 0 1px #e4d6bd,2px 0 4px rgba(0,0,0,.22)}
+.book:hover .bk-pg::before,.book:focus-visible .bk-pg::before{opacity:1;transition-delay:.12s}
+.book:hover .cover,.book:focus-visible .cover{transform:rotateY(-74deg)}
+.book .cover{transition-delay:.14s}.book:hover .cover,.book:focus-visible .cover{transition-delay:0s}
+.minibook .bk::before,.minibook .bk::after,.minibook .pgs{display:none}
+.books.arr .book:hover .bk::after{transform:rotateY(0deg) translateZ(calc(var(--T)*-1))}
+.books.arr .book:hover .bk::before{opacity:0}
+.books.arr .book:hover .pgs{right:-5px}
+
+/* the cover board's outer edge: a face standing at right angles to the cover, hinged on the same spine and
+   turned by exactly the same angle, so it always meets both the front of the cover and its back face */
+.cfe{position:absolute;top:2px;bottom:2px;left:0;width:var(--T);pointer-events:none;transform-origin:left center;
+ transform:rotateY(0deg) translateX(var(--bw)) rotateY(90deg);transition:transform .6s cubic-bezier(.2,.8,.2,1) .14s;
+ background:linear-gradient(90deg,color-mix(in srgb,var(--dk) 80%,#fff),var(--dk) 35%,color-mix(in srgb,var(--dk) 70%,#000)),var(--dk);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(0,0,0,.3)}
+.book:hover .cfe,.book:focus-visible .cfe{transform:rotateY(-74deg) translateX(var(--bw)) rotateY(90deg);transition-delay:0s}
+.cover,.bk::after{border-radius:3px 4px 4px 3px}
+.cover .ct{border-top-right-radius:4px}.cover .cb{border-bottom-right-radius:4px}
+.minibook .cfe{display:none}
+.books.arr .book:hover .cfe{transform:rotateY(0deg) translateX(var(--bw)) rotateY(90deg)}
+/* back board a little wider than the fanned pages; more room between books so an open one never touches its neighbour */
+.bk::before{right:calc(-5px - var(--bw)*.105)}
+@media(min-width:900px){.books:not(.has-deco){gap:clamp(18px,3.8vw,58px)}}
+/* fuller notes written on the ruled lines */
+.bk-n2{--L:calc(var(--bw)*.075);position:absolute;left:19%;right:4%;top:0;bottom:2%;padding-top:calc(var(--L)*.34);overflow:hidden;font:600 calc(var(--L)*.84)/var(--L) Caveat,cursive;color:#2a4f9c;white-space:nowrap}
+.bk-n2 b{display:block;font-weight:700;color:#b0412e;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.bk-n2 span{display:block;overflow:hidden;text-overflow:clip}
+.bk-n2 svg{display:block;width:42%;height:calc(var(--L)*3);margin:0 0 0 auto;color:#4a4a4a;opacity:.7}
+/* click-to-open animation */
+#bk-fly{position:fixed;inset:0;z-index:1000;pointer-events:none}
+#bk-fly .bkf-bg{position:absolute;inset:0;background:var(--bg);opacity:0;transition:opacity .34s ease}
+#bk-fly.fade .bkf-bg{opacity:1}
+#bk-fly.out{opacity:0;transition:opacity .5s ease-out}
+#bk-fly .fly{position:absolute;display:block;margin:0;transform-origin:0 0;transition:transform .78s cubic-bezier(.3,.7,.2,1),opacity .34s ease;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+#bk-fly .fly .cover,#bk-fly .fly .cfe,#bk-fly .fly .bk::after{transition-duration:.78s;transition-delay:0s}
+#bk-fly .fly.op .cover{transform:rotateY(-172deg)}
+#bk-fly .fly.op .cfe{transform:rotateY(-172deg) translateX(var(--bw)) rotateY(90deg)}
+#bk-fly .fly.op .bk::after{transform:rotateY(-172deg) translateZ(calc(var(--T)*-1));background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 20%),repeating-linear-gradient(45deg,rgba(0,0,0,.03) 0 2px,transparent 2px 5px),#efe3cb;box-shadow:inset 0 0 0 calc(var(--bw)*.03) var(--dk)}
+#bk-fly .fly.op .bk::before{opacity:1;transition-delay:.1s}
+#bk-fly .fly.op .pgs1{right:calc(-5px - var(--bw)*.025)}#bk-fly .fly.op .pgs2{right:calc(-5px - var(--bw)*.045)}#bk-fly .fly.op .pgs3{right:calc(-5px - var(--bw)*.065)}
+#bk-fly .fly.op .bk-pg::before{opacity:.6}
+/* top bar spans the full width: logo far left, buttons far right, tabs scroll in the middle */
+nav.top #nav{max-width:none;margin:0;padding:10px clamp(12px,2vw,28px);overflow:visible;gap:10px}
+nav.top .brand{margin-right:0}
+.navtabs{flex:1 1 auto;min-width:0;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 4px;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.navtabs::-webkit-scrollbar{display:none}
+.navtabs>a.tab:first-child{margin-left:auto}.navtabs>a.tab:last-child{margin-right:auto}
+nav.top .nav-end{position:static;background:none;margin-left:0;padding-left:0}
+/* week bars: line up the bars themselves; labels that wrap onto two lines ("19 Oct") no longer push their bar up past one-line labels ("2 Nov") */
+.wk{align-items:start}.wk-c{text-align:center;line-height:1.25}
+/* small screens: logo + buttons on the first row, the subject tabs get a full-width swipeable row underneath */
+@media(max-width:760px){nav.top #nav{flex-wrap:wrap;row-gap:4px;padding-bottom:6px}nav.top .nav-end{margin-left:auto}.navtabs{order:3;flex-basis:100%}.navtabs>a.tab:first-child{margin-left:0}}
+/* badges: show about four rows and scroll the rest inside the panel, so the panel no longer runs far down the page */
+.bd-g{max-height:540px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent);padding-bottom:18px}
+/* subject breakdown on the Progress page */
+.sb-sub{margin:-4px 0 10px}
+.sb-l{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.sb-l a{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 3em;gap:10px;align-items:center;padding:5px 6px;border-radius:8px;text-decoration:none;color:inherit;font-size:14px;font-weight:700}
+.sb-l a:hover,.sb-l a:focus-visible{background:color-mix(in srgb,var(--line) 45%,transparent)}
+.sb-n{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-n i{flex:none;width:6px;height:14px;border-radius:2px}
+.sb-b{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--line)}
+.sb-b i{display:block;height:100%}
+.sb-l b{text-align:right;font-size:13px;color:var(--mute)}
+.sb-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;font-size:12px;font-weight:700;color:var(--mute)}
+.sb-key span{display:flex;align-items:center;gap:6px}.sb-key i{width:10px;height:10px;border-radius:3px}
+/* market diagram marks: labels get a halo so lines never run through them; gap/wedge labels in red */
+.dg-bg{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}.dg-gl{fill:var(--r)}.dg-ol{fill:var(--mute);opacity:.85}.dg-pt0{opacity:.55}
 </style>
 
 <!-- ===== Firebase settings: replace this block with the config from your Firebase project (see SETUP.md) ===== -->
@@ -3557,20 +3748,20 @@ const GRAPHS={
 '5.3':[{t:'Monopsony labour market',x:'Quantity of labour',y:'Wage',L:[[0,10,90,82,'S = ACL'],[0,10,50,90,'MCL','a'],[0,90,85,5,'MRP = D']],D:[[30.8,34.6,'Wm','Lm'],[44.4,45.6,'Wc','Lc']],O:[[30.8,59.2]],T:[[34,64,'MCL = MRP']]}],
 '5.4':[{t:'National minimum wage in a competitive market',x:'Quantity of labour',y:'Wage',L:[[0,90,80,10,'D'],[0,10,80,90,'S'],[0,62,95,62,'NMW','a',82,64]],D:[[40,50,'W*','L*'],[28,62,null,'Ld'],[52,62,null,'Ls']],T:[[29,67,'Unemployment']]}],
 '6.0':[{t:'Lorenz curve',x:'Cumulative % of population',y:'Cumulative % of income',F:[[[[0,0],[30,10],[55,25],[75,45],[90,68],[100,100]],'a',1]],L:[[0,0,100,100,'Line of equality',null,8,30]],P:[[[[0,0],[30,10],[55,25],[75,45],[90,68],[100,100]],'Lorenz curve','a',78,30]],T:[[58,46,'A'],[80,12,'B'],[2,96,'Gini = A ÷ (A + B)']]}],
-'7.2':[{t:'Negative production externality',x:'Quantity',y:'Costs, benefits',F:[[[[30,60],[40,70],[40,50]],'a']],L:[[0,10,75,85,'MPC'],[0,30,60,90,'MSC','a'],[0,90,80,10,'MPB = MSB']],D:[[40,50,'P','Q'],[30,60,'P*','Q*']],T:[[44,66,'Welfare loss','start','a']]},
-       {t:'Positive consumption externality',x:'Quantity',y:'Costs, benefits',F:[[[[40,50],[40,70],[50,60]],'b']],L:[[0,10,80,90,'MPC = MSC'],[0,90,80,10,'MPB'],[20,90,95,15,'MSB','b']],D:[[40,50,'P','Q'],[50,60,'P*','Q*']],T:[[22,75,'Welfare loss','start','b']]}],
+'7.2':[{t:'Negative production externality',x:'Quantity',y:'Costs, benefits',F:[[[[30,60],[40,70],[40,50]],'a']],L:[[0,10,75,85,'MPC'],[0,30,60,90,'MSC','a'],[0,90,80,10,'MPB = MSB']],D:[[40,50,'P','Q'],[30,60,'P*','Q*']],A:[[22,86,36,62]],T:[[6,88,'Welfare loss','start','a']]},
+       {t:'Positive consumption externality',x:'Quantity',y:'Costs, benefits',F:[[[[40,50],[40,70],[50,60]],'b']],L:[[0,10,80,90,'MPC = MSC'],[0,90,80,10,'MPB'],[20,90,95,15,'MSB','b']],D:[[40,50,'P','Q'],[50,60,'P*','Q*']],A:[[60,86,44,61]],T:[[50,88,'Welfare loss','start','b']]}],
 '7.3':[{t:'Merit good: under-consumption',x:'Quantity',y:'Costs, benefits',L:[[0,10,80,90,'S = MPC'],[0,90,80,10,'D (perceived MPB)'],[20,90,95,15,'MSB (true benefit)','b',62,58]],D:[[40,50,'P','Q'],[50,60,null,'Q*']]}],
 '9.1':[{t:'An increase in aggregate demand',...AS,L:[[10,80,85,5,'AD₁'],[25,85,95,15,'AD₂','a'],[5,15,80,90,'SRAS']],D:[[40,50,'P₁','Y₁'],[50,60,'P₂','Y₂']],A:[[64,26,80,26]]}],
 '9.3':[{t:'Cost-push: SRAS shifts left',...AS,L:[[10,80,85,5,'AD'],[5,15,80,90,'SRAS₁'],[0,30,60,90,'SRAS₂','a']],D:[[40,50,'P₁','Y₁'],[30,60,'P₂','Y₂']],A:[[63,75,47,75]]}],
-'9.4':[{t:'Classical LRAS',...AS,L:[[60,5,60,95,'LRAS','a',62,92],[15,80,90,5,'AD₁'],[25,90,95,20,'AD₂']],D:[[60,35,'P₁','Yfe'],[60,55,'P₂']],T:[[4,4,'More AD only raises prices in the long run']]},
-       {t:'Keynesian LRAS',...AS,P:[[[[5,25],[35,25],[50,30],[58,45],[62,65],[63,95]],'LRAS','a',65,92]],L:[[5,55,40,11,'AD₁'],[30,95,85,40,'AD₂']],D:[[63,0,null,'Yfe']],T:[[8,30,'Spare capacity'],[66,60,'Full capacity']]},
+'9.4':[{t:'Classical LRAS',...AS,L:[[60,5,60,95,'LRAS','a',62,92],[15,80,90,5,'AD₁'],[25,90,95,20,'AD₂']],D:[[60,35,'P₁','Yfe'],[60,55,'P₂']],T:[[3,14,'Long run: more AD only'],[3,7,'raises the price level']]},
+       {t:'Keynesian LRAS',...AS,P:[[[[5,25],[35,25],[50,30],[58,45],[62,65],[63,95]],'LRAS','a',65,92]],L:[[5,55,40,11,'AD₁'],[30,95,85,40,'AD₂']],D:[[63,0,null,'Yfe']],T:[[6,12,'Spare capacity'],[66,75,'Full capacity']]},
        {t:'Economic growth: LRAS shifts right',...AS,L:[[45,5,45,95,'LRAS₁'],[65,5,65,95,'LRAS₂','a'],[20,85,95,10,'AD']],A:[[47,80,63,80]],D:[[45,60,'P₁','Y₁'],[65,40,'P₂','Y₂']]}],
 '10.0':[{t:'The economic cycle and output gaps',x:'Time',y:'Real GDP',L:[[5,25,95,75,null,'m']],P:[[cyc,null,'a']],T:[[4,97,'Solid: actual GDP · dashed: trend growth'],[10,46,'Boom'],[30,24,'Recession'],[52,82,'Positive output gap'],[70,48,'Negative output gap']]}],
-'10.1':[{t:'Negative output gap on AD/AS',...AS,L:[[65,5,65,95,'LRAS','a',67,92],[10,75,80,5,'AD'],[5,15,85,95,'SRAS']],D:[[37.5,47.5,'P','Y'],[65,0,null,'Yfe']],T:[[42,8,'Negative output gap']]}],
+'10.1':[{t:'Negative output gap on AD/AS',...AS,L:[[65,5,65,95,'LRAS','a',67,92],[10,75,80,5,'AD'],[5,15,85,95,'SRAS']],D:[[37.5,47.5,'P','Y'],[65,0,null,'Yfe']],T:[[51,11,'Negative','middle'],[51,4.5,'output gap','middle']]}],
 '10.3':[{t:'Demand-pull inflation',...AS,L:[[10,80,85,5,'AD₁'],[25,85,95,15,'AD₂','a'],[5,15,80,90,'SRAS']],D:[[40,50,'P₁','Y₁'],[50,60,'P₂','Y₂']],A:[[64,26,80,26]]}],
 '10.4':[{t:'Short-run and long-run Phillips curves',x:'Unemployment (%)',y:'Inflation (%)',P:[[[[10,85],[20,55],[35,35],[55,22],[85,12]],'SRPC₁'],[[[18,95],[28,70],[43,52],[63,40],[90,32]],'SRPC₂','a']],L:[[40,4,40,98,'LRPC','b',42,94]],D:[[40,0,null,'NAIRU']],A:[[58,24,63,37]]}],
 '12.3':[{t:'Supply-side policy shifts LRAS right',...AS,L:[[45,5,45,95,'LRAS₁'],[65,5,65,95,'LRAS₂','a'],[20,85,95,10,'AD']],A:[[47,80,63,80]],D:[[45,60,'P₁','Y₁'],[65,40,'P₂','Y₂']]}],
-'13.2':[{t:'Effect of a tariff',...PQ,F:[[[[32,20],[58,20],[58,32],[32,32]],'a'],[[[20,20],[32,32],[32,20]],'m'],[[[58,32],[70,20],[58,20]],'m']],L:[[0,90,85,5,'D'],[5,5,85,85,'S domestic'],[0,20,95,20,'Pw','b',96,18],[0,32,95,32,'Pw + tariff','a',78,35]],D:[[20,20,null,'Q₁'],[32,32,null,'Q₂'],[58,32,null,'Q₃'],[70,20,null,'Q₄']],T:[[34,24,'Tariff revenue','start','a']]}],
+'13.2':[{t:'Effect of a tariff',...PQ,F:[[[[30,15],[60,15],[60,30],[30,30]],'a'],[[[15,15],[30,30],[30,15]],'m'],[[[60,30],[75,15],[60,15]],'m']],L:[[0,90,85,5,'D'],[5,5,85,85,'S domestic'],[0,15,95,15,'Pw','b',96,13],[0,30,95,30,'Pw + tariff','a',78,33]],D:[[15,15,null,'Q₁'],[30,30,null,'Q₂'],[60,30,null,'Q₃'],[75,15,null,'Q₄']],T:[[45,20,'Tariff revenue','middle','a']]}],
 '13.4':[{t:'The J-curve after a depreciation',x:'Time',y:'Current account balance',L:[[0,50,100,50,'0','m',2,52]],P:[[[[5,40],[20,38],[35,22],[50,30],[65,48],[80,62],[95,72]],null,'a']],D:[[20,38,null,'Depreciation']],T:[[30,12,'Worsens first (inelastic PED)'],[30,88,'Then improves (Marshall–Lerner)']]}],
 '13.5':[{t:'Appreciation of the pound (floating exchange rate)',x:'Quantity of £',y:'Price of £ in $',L:[[0,10,80,90,'S£'],[10,80,85,5,'D£₁'],[25,85,95,15,'D£₂','a']],D:[[40,50,'ER₁','Q₁'],[50,60,'ER₂','Q₂']],A:[[64,26,80,26]]}]};
 // AD/SRAS lines in the first AD/AS and exchange-rate diagrams meet exactly at the dropped points
@@ -5105,21 +5296,28 @@ function dgChart(D){const mac=D.m==='a',L=mac?{x:'Real GDP',y:'Price level',d:'A
  const line=(f,cls)=>{const pts=[];for(let q=0;q<=100;q+=2){const p=f(q);if(p>=0&&p<=100)pts.push(`${X(q).toFixed(1)},${Y(p).toFixed(1)}`)}return`<polyline class="${cls}" fill="none" points="${pts.join(' ')}"/>`};
  const [q0,p0]=eq(0,0,0),[q1,p1]=eq(D.ds,D.ss,t);let extra='',info='';
  if(sc==='max'||sc==='min'){const P=sc==='max'?Math.min(p1-D.pc/3,p1-2):Math.max(p1+D.pc/3,p1+2);const qd=D.ds+(90-P)/0.8,qs=D.ss+(P-10)/0.8;
-  extra=`<line x1="${X(0)}" x2="${X(100)}" y1="${Y(P)}" y2="${Y(P)}" class="dg-pc"/><text x="${X(100)}" y="${Y(P)-5}" text-anchor="end" class="dg-l">${sc==='max'?'Maximum price':'Minimum price'}</text>
-  <line x1="${X(Math.min(qd,qs))}" x2="${X(Math.max(qd,qs))}" y1="${Y(P)+10}" y2="${Y(P)+10}" class="dg-gap"/><text x="${X((qd+qs)/2)}" y="${Y(P)+24}" text-anchor="middle" class="dg-l">${qd>qs?'Shortage':'Surplus'}</text>`;
+  const lo=Math.min(qd,qs),hi=Math.max(qd,qs),mx=sc==="max",go=Math.max(0,(64-3*(hi-lo))/2.4);
+  extra=`<line x1="${X(0)}" x2="${X(100)}" y1="${Y(P)}" y2="${Y(P)}" class="dg-pc"/><text x="${X(0)+6}" y="${mx?Y(P)-7:Y(P)+15}" class="dg-l dg-bg">${mx?'Maximum price':'Minimum price'}</text>
+  <path d="M${X(qd)} ${Y(P)} V262 M${X(qs)} ${Y(P)} V262" class="dg-dash"/>
+  <line x1="${X(lo)}" x2="${X(hi)}" y1="${Y(P)}" y2="${Y(P)}" class="dg-gap"/><circle cx="${X(qd)}" cy="${Y(P)}" r="3.5" class="dg-pt"/><circle cx="${X(qs)}" cy="${Y(P)}" r="3.5" class="dg-pt"/>
+  <text x="${X((lo+hi)/2)}" y="${mx?Y(P)+16+go:Y(P)-8-go}" text-anchor="middle" class="dg-l dg-gl dg-bg">${qd>qs?'Shortage':'Surplus'}</text>
+  <text x="34" y="${Y(P)+4}" text-anchor="end" class="dg-l">${mx?'Pmax':'Pmin'}</text>
+  <text x="${X(lo)-2}" y="276" text-anchor="end" class="dg-l">${lo===qd?'Qd':'Qs'}</text><text x="${X(hi)+2}" y="276" class="dg-l">${hi===qd?'Qd':'Qs'}</text>`;
   info=`${sc==='max'?'Maximum':'Minimum'} price ${P.toFixed(0)}: quantity demanded ${qd.toFixed(0)}, quantity supplied ${qs.toFixed(0)}, so a ${qd>qs?'shortage':'surplus'} of ${Math.abs(qd-qs).toFixed(0)}.`}
- if(t){const pc=dP(q1,D.ds),pp=pc-t;extra+=`<line x1="${X(q1)}" x2="${X(q1)}" y1="${Y(Math.max(pc,pp))}" y2="${Y(Math.min(pc,pp))}" class="dg-gap"/>`;
+ if(t){const pc=dP(q1,D.ds),pp=pc-t;extra+=`<path d="M40 ${Y(pp)} H${X(q1)}" class="dg-dash"/><line x1="${X(q1)}" x2="${X(q1)}" y1="${Y(Math.max(pc,pp))}" y2="${Y(Math.min(pc,pp))}" class="dg-gap"/><circle cx="${X(q1)}" cy="${Y(pp)}" r="3.5" class="dg-pt"/>
+  <text x="34" y="${Y(pp)+4}" text-anchor="end" class="dg-l">Pp</text><text x="${X(q1)+7}" y="${Y((pc+pp)/2)+4}" class="dg-l dg-gl dg-bg">${t>0?'tax':'subsidy'}</text>`;
   info=`${t>0?'Tax':'Subsidy'} of ${Math.abs(t)} per unit: consumers pay ${pc.toFixed(0)}, producers receive ${pp.toFixed(0)}. Quantity ${q0>q1?'falls':'rises'} from ${q0.toFixed(0)} to ${q1.toFixed(0)}.`}
  const moved=D.ds||D.ss||t;
  if(!info)info=`Equilibrium: ${mac?'price level':'price'} ${p1.toFixed(0)}, ${mac?'real GDP':'quantity'} ${q1.toFixed(0)}${moved?` (was ${p0.toFixed(0)} and ${q0.toFixed(0)})`:''}.`;
  const dq=Math.min(98,D.ds+95/0.8*0.8),sq=Math.min(96,D.ss+(92-10-t)/0.8);
  return`<svg viewBox="0 0 360 290" class="dg" role="img" aria-label="${L.d} and ${L.s} diagram. ${esc(info)}">
   <path d="M40 10 V262 H350" class="dg-ax"/><text x="14" y="16" class="dg-l">${L.y}</text><text x="350" y="282" text-anchor="end" class="dg-l">${L.x}</text>
-  ${moved?line(q=>dP(q,0),'dg-old')+line(q=>sP(q,0,0),'dg-old'):''}
+  ${D.ds?line(q=>dP(q,0),'dg-old'):''}${t?line(q=>sP(q,D.ss,0),'dg-old'):D.ss?line(q=>sP(q,0,0),'dg-old'):''}
+  ${t?(()=>{const q=Math.min(96,D.ss+(92-10)/0.8);return`<text x="${X(q)+4}" y="${Y(Math.min(98,sP(q,D.ss,0)))+2}" class="dg-l dg-ol">${L.s}₁</text>`})():''}
   ${line(q=>dP(q,D.ds),'dg-d')}${line(q=>sP(q,D.ss,t),'dg-s')}
   <text x="${X(dq)+4}" y="${Y(Math.max(2,dP(dq,D.ds)))-4}" class="dg-l dg-dl">${D.ds?L.d+'₂':L.d}</text><text x="${X(sq)+4}" y="${Y(Math.min(98,sP(sq,D.ss,t)))+2}" class="dg-l dg-sl">${D.ss||t?L.s+'₂':L.s}</text>
-  <path d="M40 ${Y(p1)} H${X(q1)} V262" class="dg-dash"/><circle cx="${X(q1)}" cy="${Y(p1)}" r="4" class="dg-pt"/>
-  <text x="34" y="${Y(p1)+4}" text-anchor="end" class="dg-l">P${moved?'₂':''}</text><text x="${X(q1)}" y="276" text-anchor="middle" class="dg-l">Q${moved?'₂':''}</text>${extra}</svg><p class="dg-info" role="status">${esc(info)}</p>`}
+  ${sc==='max'||sc==='min'?`<circle cx="${X(q1)}" cy="${Y(p1)}" r="4" class="dg-pt dg-pt0"/>`:`<path d="M40 ${Y(p1)} H${X(q1)} V262" class="dg-dash"/><circle cx="${X(q1)}" cy="${Y(p1)}" r="4" class="dg-pt"/>
+  <text x="34" y="${Y(p1)+4}" text-anchor="end" class="dg-l">${t?'Pc':'P'+(moved?'₂':'')}</text><text x="${X(q1)}" y="276" text-anchor="middle" class="dg-l">Q${moved?'₂':''}</text>`}${extra}</svg><p class="dg-info" role="status">${esc(info)}</p>`}
 function diagramTab(k,pane){const D=st.dg||(st.dg={m:'m',ds:0,ss:0,sc:'free',tax:15,pc:30,task:null,res:''});if(DG2[D.m])return dg2Tab(k,pane,D);
  const mac=D.m==='a',L=mac?{d:'AD',s:'SRAS'}:{d:'D',s:'S'},dir=v=>v>0?'right':v<0?'left':'none';
  const tasks=DTASK.map((x,i)=>[x,i]).filter(([x])=>x[0]===D.m);
@@ -5266,7 +5464,7 @@ function home(){
  const totalDue=KEYS.reduce((t,k)=>t+stats(k).due,0);
  app.innerHTML=`<section class="band hero"><div class="wrap">
  <p class="hand">${S.profile&&S.profile.name?`<span style="font-size:30px">Hi ${esc(S.profile.name)}!</span><br>`:''}${KEYS.map(k=>esc(SUBJ[k].board.split(' ')[0]+' '+SUBJ[k].name)).join(' · ')}</p>
- <h1>Your cosy <em>revision shelf.</em></h1>
+ <h1>Your <em>revision shelf.</em></h1>
  <p class="lede">Pick a book to open it. Rate every topic, read the notes, learn the formulas, then test yourself with flashcards and quizzes.</p><div class="btns" style="margin-top:14px"><a class="btn btn-p" href="#plan">📅 Today’s plan</a><a class="btn" href="#weak">🎯 Weak spots</a><a class="btn" href="#progress">📈 Progress</a><a class="btn" href="#study">⏱ Timer &amp; friends</a><a class="btn" href="#search">🔍 Search</a></div>${streakHTML()}
  ${S.subjects&&S.subjects.length?'':`<div class="panel subj-first" id="subj-box"><h3>Which A-levels do you take?</h3><p class="mute small" style="margin-top:0">Tap the subjects you study. Only those will appear on your shelf, in your plan and in search. You can change this any time in Settings.</p>${subjPicker(true)}</div>`}
  ${(()=>{const SK=shelfKeys(),per=Math.ceil(KEYS.length/Math.ceil(KEYS.length/5)),rows=[];for(let i=0;i<KEYS.length;i+=per)rows.push(SK.slice(i,i+per));return rows})().map(row=>`<div class="books">${row.map(k=>{const s=stats(k),sj=SUBJ[k];return`<div class="bcol"><a class="book" href="#${k}" aria-label="Open ${sj.name}">${book(k)}</a><div class="cap"><b>${s.due}</b> <span class="cl">cards </span>due<span class="cq"><br>${s.q?`best quiz <b>${qBest(k)}%</b>`:'quiz not taken'}</span></div></div>`}).join('')}</div>`).join('')}
@@ -6330,7 +6528,7 @@ function studyStreak(){let n=0,i=activeDay(today())?0:1;while(activeDay(addDays(
 let pubT;
 function pubSoon(){if(ACC.mode!=='cloud'||!S.username)return;clearTimeout(pubT);pubT=setTimeout(pubProfile,4000)}
 async function pubProfile(){if(ACC.mode!=='cloud'||!S.username)return;const days={};for(let i=0;i<7;i++){const d=addDays(-i);days[d]=studyDay(d)}
- try{await ACC.db.collection('profiles').doc(ACC.uid).set({username:S.username,name:(S.profile&&S.profile.name)||'',days,total:studyTotal(),streak:studyStreak(),wk:monday(),wkSec:weekSecs(monday()),lwk:monday(1),lwkSec:weekSecs(monday(1)),bt:(S.bts||[]).slice(-10),btr:S.btr||{},title:myTitle(),frame:myFrame(),updated:Date.now()});cosPub=myTitle()+'|'+myFrame()}catch(e){}}
+ try{await ACC.db.collection('profiles').doc(ACC.uid).set({username:S.username,name:(S.profile&&S.profile.name)||'',days,total:studyTotal(),streak:studyStreak(),wk:monday(),wkSec:weekSecs(monday()),lwk:monday(1),lwkSec:weekSecs(monday(1)),bt:(S.bts||[]).slice(-10),btr:S.btr||{},title:myTitle(),frame:myFrame(),nb:myBadges(),updated:Date.now()});cosPub=myTitle()+'|'+myFrame()}catch(e){}}
 
 const FR={list:[],inc:[],out:[],prof:{},err:'',msg:''};
 const pairId=(a,b)=>a<b?a+'_'+b:b+'_'+a;
@@ -6372,9 +6570,9 @@ function friendsHTML(){
   <form id="un-f" class="inline" novalidate><label class="fl" style="flex:1">Username<input id="un" maxlength="21" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. sam_revises" value="${esc(S.username||'')}"></label><button>Save</button>${S.username?'<button type="button" id="un-x">Cancel</button>':''}</form>
   <p class="mute small">3–20 letters, numbers or underscores. Friends will also see your display name and how long you’ve revised.</p><p class="small" id="un-m" role="status"></p>`;
  const wkMode=st.lb!=='7';
- const me={username:S.username,today:studyDay(today()),week:wkMode?weekSecs(monday()):studyWeek(),last:weekSecs(monday(1)),streak:studyStreak(),me:true,ti:myTitle(),fr:myFrame()};
+ const me={username:S.username,today:studyDay(today()),week:wkMode?weekSecs(monday()):studyWeek(),last:weekSecs(monday(1)),streak:studyStreak(),me:true,ti:myTitle(),fr:myFrame(),nb:myBadges()};
  const rows=[me,...FR.list.map(f=>{const p=FR.prof[f.uid];let w=0;if(p&&p.days)for(let i=0;i<7;i++)w+=p.days[addDays(-i)]||0;
-  return{id:f.id,uid:f.uid,username:(p&&p.username)||f.username,name:p?p.name:'',today:p&&p.days?(p.days[today()]||0):0,week:wkMode?friendWeek(p,0):w,last:friendWeek(p,1),streak:p&&p.days&&p.days[today()]||p&&p.days&&p.days[addDays(-1)]?p.streak||0:0,ti:p&&p.title,fr:p&&p.frame}})].sort((a,b)=>b.week-a.week);
+  return{id:f.id,uid:f.uid,username:(p&&p.username)||f.username,name:p?p.name:'',today:p&&p.days?(p.days[today()]||0):0,week:wkMode?friendWeek(p,0):w,last:friendWeek(p,1),streak:p&&p.days&&p.days[today()]||p&&p.days&&p.days[addDays(-1)]?p.streak||0:0,ti:p&&p.title,fr:p&&p.frame,nb:p&&p.nb}})].sort((a,b)=>b.week-a.week);
  const top=Math.max(3600,...rows.map(r=>r.week));
  const win=rows.length>1?rows.slice().sort((a,b)=>b.last-a.last)[0]:null,left=7-((new Date().getDay()+6)%7);
  return`<h3>Friends</h3><p class="mute small">Your username is <b>@${esc(S.username)}</b>. <button class="linkish" id="un-edit">Change</button></p>
@@ -6385,7 +6583,7 @@ function friendsHTML(){
  ${battleHTML()}
  <div class="lb-h"><h4 class="fr-h">${wkMode?'This week’s challenge':'Last 7 days'}</h4><span class="seg seg-s" role="radiogroup" aria-label="Leaderboard period"><button role="radio" data-lb="w" aria-checked="${wkMode}">This week</button><button role="radio" data-lb="7" aria-checked="${!wkMode}">Last 7 days</button></span></div>
  ${wkMode?`<p class="mute small">Most revision since Monday wins. Resets in ${left} day${left>1?'s':''}.${win&&win.last>0?` Last week’s winner: <b>${win.me?'you 🏆':'@'+esc(win.username)+' 🏆'}</b> with ${hm(win.last)}.`:''}</p>`:''}${rows.length>1?'':`<p class="mute small">Add a friend to compare. Once they accept your request, you’ll both appear here.</p>`}
- <ol class="lb">${rows.map((r,i)=>`<li class="${r.me?'me':''}"><span class="lb-n">${i+1}</span><span class="lb-who"><span class="lb-nm"><b class="${nfCls(r.fr)}">${r.me?'You':'@'+esc(r.username)}</b>${tiChip(r.ti)}</span><small>${r.me?'@'+esc(r.username):r.name?esc(r.name):''}${r.me||r.name?' · ':''}today ${hm(r.today)}${r.streak?` · ${r.streak}-day streak`:''}</small><span class="lb-bar"><i style="width:${(100*r.week/top).toFixed(1)}%"></i></span></span><span class="lb-t">${hm(r.week)}</span>${r.me?'<span></span>':`<span class="lb-a"><button class="small-btn" data-bat="${esc(r.uid)}" aria-label="Challenge @${esc(r.username)} to a quiz battle" title="Quiz battle">⚔</button><button class="small-btn lb-x" data-unf="${esc(r.id)}" aria-label="Remove @${esc(r.username)} as a friend" title="Remove friend">✕</button></span>`}</li>`).join('')}</ol>
+ <ol class="lb">${rows.map((r,i)=>`<li class="${r.me?'me':''}"><span class="lb-n">${i+1}</span><span class="lb-who"><span class="lb-nm"><b class="${nfCls(r.fr)}">${r.me?'You':'@'+esc(r.username)}</b>${tiChip(r.ti)}${nbOk(r.nb)?`<span class="lb-nb" title="Badges earned">🏅 ${r.nb}</span>`:''}</span><small>${r.me?'@'+esc(r.username):r.name?esc(r.name):''}${r.me||r.name?' · ':''}today ${hm(r.today)}${r.streak?` · ${r.streak}-day streak`:''}</small><span class="lb-bar"><i style="width:${(100*r.week/top).toFixed(1)}%"></i></span></span><span class="lb-t">${hm(r.week)}</span>${r.me?'<span></span>':`<span class="lb-a"><button class="small-btn" data-bat="${esc(r.uid)}" aria-label="Challenge @${esc(r.username)} to a quiz battle" title="Quiz battle">⚔</button><button class="small-btn lb-x" data-unf="${esc(r.id)}" aria-label="Remove @${esc(r.username)} as a friend" title="Remove friend">✕</button></span>`}</li>`).join('')}</ol>
  <div class="btns"><button class="small-btn" id="fr-ref">Refresh</button></div>`}
 function wireFriends(){const p=document.getElementById('fr-panel');if(!p)return;const re=()=>{p.innerHTML=friendsHTML();wireFriends()},$=id=>document.getElementById(id);
  const fail=(el,x)=>{el.textContent=x&&x.mine?x.message:'Something went wrong. Check your connection and try again.'};
@@ -6876,7 +7074,7 @@ const DG2=(()=>{
   draw(v){const W=+v.w;let o=ax('Wage rate','Quantity of labour');
    if(v.ty==='comp'){const on=W>50,qd=(90-W)/.8,qs=(W-10)/.8;
     o+=curve(dP,'dg-d')+curve(sP,'dg-s')+end(dP,'D = MRP','dg-dl')+end(sP,'S','dg-sl');
-    if(on)o+=ln(0,W,100,W,'dg-pc')+tx(100,W,'Minimum wage','','end',0,-6)+ln(qd,W-5,qs,W-5,'dg-gap')+tx((qd+qs)/2,W-5,'Unemployment','','middle',0,16)+dot(qd,W);else o+=dsh(50,50,'W','L')+dot(50,50);
+    if(on)o+=ln(0,W,100,W,'dg-pc')+tx(100,W,'Minimum wage','','end',0,-6)+`<path d="M${f(X(qd))} ${f(Y(W))} V262 M${f(X(qs))} ${f(Y(W))} V262" class="dg-dash"/>`+ln(qd,W,qs,W,'dg-gap')+tx((qd+qs)/2,W,'Unemployment','dg-gl dg-bg','middle',0,-9)+dot(qd,W)+dot(qs,W);else o+=dsh(50,50,'W','L')+dot(50,50);
     return[o,on?`A minimum wage of ${W} is above the market wage of 50. Firms employ ${r0(qd)} workers but ${r0(qs)} want to work, so ${r0(qs-qd)} are unemployed.`:'The market clears at wage 50 and employment 50. Move the slider above 50 to see a minimum wage take effect.']}
    const mcl=q=>10+1.6*q,qm=80/2.4,wm=sP(qm),on=W>wm,L=on?(W<=50?(W-10)/.8:(90-W)/.8):qm;
    o+=curve(dP,'dg-d')+curve(sP,'dg-s')+curve(mcl,'dg-c3')+end(dP,'MRP = D','dg-dl')+end(sP,'ACL = S','dg-sl')+end(mcl,'MCL','dg-l3');
@@ -6944,28 +7142,40 @@ function inkPut(id,d){if(id[0]==='~'){if(d&&d.s.length)INKMEM[id]=d;else delete 
 function inkHTML(id,ro){const d=inkGet(id),has=d&&d.s&&d.s.length;
  if(ro)return has?`<div class="ink-ro" data-ink="${esc(id)}" data-ro="1"><canvas class="ink-c" aria-label="Your drawing"></canvas></div>`:'';
  return`<details class="ink" data-ink="${esc(id)}"${has?' open':''}><summary>✏️ Pen: write or draw by hand</summary>
- <div class="ink-bar" role="toolbar" aria-label="Pen tools">${INKC.map((c,i)=>`<button type="button" class="ink-b" data-it="c${i}" aria-pressed="${i===0}" aria-label="${['Black','Blue','Red','Green'][i]} pen"><i style="background:${c}"></i></button>`).join('')}<button type="button" class="ink-b" data-it="er" aria-pressed="false">Eraser</button><button type="button" class="ink-b" data-it="un">Undo</button><button type="button" class="ink-b" data-it="cl">Clear</button><button type="button" class="ink-b" data-it="mo">More space</button></div>
- <canvas class="ink-c" aria-label="Drawing space"></canvas><p class="mute small ink-n">Use a stylus, mouse or finger. Once you use a stylus, your finger scrolls instead of drawing. Drawings save on this device only.</p></details>`}
+ <div class="ink-bar" role="toolbar" aria-label="Pen tools">${INKC.map((c,i)=>`<button type="button" class="ink-b" data-it="c${i}" aria-pressed="${i===0}" aria-label="${['Black','Blue','Red','Green'][i]} pen"><i style="background:${c}"></i></button>`).join('')}<button type="button" class="ink-b" data-it="er" aria-pressed="false">Eraser</button><button type="button" class="ink-b" data-it="un">Undo</button><button type="button" class="ink-b" data-it="cl">Clear</button><button type="button" class="ink-b" data-it="mo">More space</button><button type="button" class="ink-b" data-it="fs" aria-pressed="false">⛶ Full screen</button><button type="button" class="ink-b" data-it="pl" title="Change the paper lines">${PPL[ppGet().ln]}</button><button type="button" class="ink-b" data-it="pt" title="Change the paper colour">${PPT[ppGet().th]}</button></div>
+ <canvas class="ink-c" aria-label="Drawing space"></canvas><p class="mute small ink-n">Use a stylus, mouse or finger. Once you use a stylus (like an Apple Pencil), your finger scrolls and only the stylus draws. The page grows as you write near the bottom. Full screen gives you the most room. Drawings save on this device only.</p></details>`}
 function inkWire(root){root.querySelectorAll('[data-ink]').forEach(el=>{if(el._ink)return;el._ink=1;
- const id=el.dataset.ink,ro=!!el.dataset.ro,cv=el.querySelector('canvas'),ctx=cv.getContext('2d');let d=inkGet(id)||{h:760,s:[]},tool='c0',cur=null,W=1;const hist=[];
+ const id=el.dataset.ink,ro=!!el.dataset.ro,cv=el.querySelector('canvas'),ctx=cv.getContext('2d');let d=inkGet(id)||{h:1414,s:[]},tool='c0',cur=null,W=1;const hist=[];
  const seg=(s,i)=>{ctx.lineWidth=s.w*(.55+s.p[i+2]/10);ctx.beginPath();ctx.moveTo(s.p[i-3],s.p[i-2]);ctx.lineTo(s.p[i],s.p[i+1]);ctx.stroke()};
- const one=s=>{ctx.strokeStyle=ctx.fillStyle=INKC[s.c]||INKC[0];ctx.lineCap=ctx.lineJoin='round';if(s.p.length<6){ctx.beginPath();ctx.arc(s.p[0],s.p[1],s.w*.7,0,7);ctx.fill();return}for(let i=3;i<s.p.length;i+=3)seg(s,i)};
+ const one=s=>{ctx.strokeStyle=ctx.fillStyle=inkCol(s.c);ctx.lineCap=ctx.lineJoin='round';if(s.p.length<6){ctx.beginPath();ctx.arc(s.p[0],s.p[1],s.w*.7,0,7);ctx.fill();return}for(let i=3;i<s.p.length;i+=3)seg(s,i)};
  const draw=()=>{ctx.clearRect(0,0,1000,d.h);d.s.forEach(one)};
  const size=()=>{const w=cv.clientWidth;if(!w)return;W=w/1000;const r=devicePixelRatio||1;cv.style.height=Math.round(d.h*W)+'px';cv.width=Math.round(w*r);cv.height=Math.round(d.h*W*r);ctx.setTransform(r*W,0,0,r*W,0,0);draw()};
- if(window.ResizeObserver)new ResizeObserver(size).observe(cv);el.addEventListener('toggle',size);size();if(ro)return;
+ el._redraw=size;if(window.ResizeObserver)new ResizeObserver(size).observe(cv);el.addEventListener('toggle',size);size();if(ro)return;
  const save=()=>inkPut(id,d),pos=e=>{const b=cv.getBoundingClientRect();return[Math.round((e.clientX-b.left)/W),Math.round((e.clientY-b.top)/W),Math.round((e.pointerType==='mouse'||!e.pressure?.5:e.pressure)*9)]};
  const ds=(q,ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((q[0]-ax)*dx+(q[1]-ay)*dy)/l)):0;return Math.hypot(q[0]-ax-t*dx,q[1]-ay-t*dy)};
  const erase=q=>{const n=d.s.length;d.s=d.s.filter(s=>{const p=s.p;if(p.length<6)return Math.hypot(p[0]-q[0],p[1]-q[1])>=14;for(let i=3;i<p.length;i+=3)if(ds(q,p[i-3],p[i-2],p[i],p[i+1])<14)return false;return true});if(d.s.length!==n)draw()};
  let pen=false;const skip=e=>e.pointerType==='touch'&&pen;
+ const stylus=e=>[...(e.changedTouches||[])].some(t=>t.touchType==='stylus');
+ cv.addEventListener('touchstart',e=>{if(stylus(e)||!pen)e.preventDefault()},{passive:false});
+ cv.addEventListener('touchmove',e=>{if(stylus(e)||(!pen&&cur))e.preventDefault()},{passive:false});
  cv.addEventListener('pointerdown',e=>{if(e.pointerType==='pen'&&!pen){pen=true;cv.style.touchAction='pan-y'}if(skip(e)||e.button>0)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}
   hist.push(d.s.slice());if(hist.length>60)hist.shift();const q=pos(e);if(tool==='er'){cur='er';erase(q)}else{cur={c:+tool[1],w:3,p:q};d.s.push(cur);one(cur)}});
- cv.addEventListener('pointermove',e=>{if(!cur||skip(e))return;e.preventDefault();((e.getCoalescedEvents&&e.getCoalescedEvents().length)?e.getCoalescedEvents():[e]).forEach(ev=>{const q=pos(ev);if(cur==='er')return erase(q);const p=cur.p,n=p.length;if(Math.hypot(q[0]-p[n-3],q[1]-p[n-2])<1.5)return;p.push(...q);ctx.strokeStyle=INKC[cur.c];ctx.lineCap='round';seg(cur,p.length-3)})});
- const up=()=>{if(cur){cur=null;save()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('pointermove',e=>{if(!cur||skip(e))return;e.preventDefault();((e.getCoalescedEvents&&e.getCoalescedEvents().length)?e.getCoalescedEvents():[e]).forEach(ev=>{const q=pos(ev);if(cur==='er')return erase(q);const p=cur.p,n=p.length;if(Math.hypot(q[0]-p[n-3],q[1]-p[n-2])<1.5)return;p.push(...q);ctx.strokeStyle=inkCol(cur.c);ctx.lineCap='round';seg(cur,p.length-3)})});
+ const up=()=>{if(cur){const s=cur;cur=null;if(s!=='er'){let lo=0;for(let i=1;i<s.p.length;i+=3)lo=Math.max(lo,s.p[i]);if(lo>d.h-140){d.h+=400;size()}}save()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  el.querySelector('.ink-bar').addEventListener('click',e=>{const b=e.target.closest('[data-it]');if(!b)return;e.stopPropagation();const t=b.dataset.it;
   if(t[0]==='c'||t==='er'){tool=t;el.querySelectorAll('[data-it^="c"],[data-it="er"]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
   else if(t==='un'){if(hist.length){d.s=hist.pop();draw();save()}}
   else if(t==='cl'){if(!d.s.length)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to clear';setTimeout(()=>{delete b.dataset.sure;b.textContent='Clear'},2500);return}hist.push(d.s.slice());d.s=[];draw();save();delete b.dataset.sure;b.textContent='Clear'}
-  else if(t==='mo'){d.h+=400;size();save()}})})}
+  else if(t==='mo'){d.h+=400;size();save()}
+  else if(t==='pl'||t==='pt')inkPaper(t)
+  else if(t==='fs')inkFs(el,!el.classList.contains('ink-fs'),()=>{const m=Math.ceil((innerHeight-90)/(cv.clientWidth/1000||1));if(d.h<m){d.h=m;size()}})})})}
+// Full-screen pad: covers the page, stops the page behind from scrolling, and closes with the button, Esc or leaving the page.
+function inkFs(el,on,grow){document.querySelectorAll('.ink-fs').forEach(x=>{if(x!==el){x.classList.remove('ink-fs');const b=x.querySelector('[data-it=fs]');if(b){b.setAttribute('aria-pressed','false');b.textContent='⛶ Full screen'}}});
+ el.classList.toggle('ink-fs',on);if(on)el.open=true;document.documentElement.classList.toggle('ink-lockpg',on);
+ const b=el.querySelector('[data-it=fs]');if(b){b.setAttribute('aria-pressed',String(on));b.textContent=on?'✕ Exit full screen':'⛶ Full screen'}
+ if(on){el.scrollTop=0;requestAnimationFrame(()=>grow&&grow())}else el.scrollIntoView({block:'nearest'})}
+addEventListener('keydown',e=>{const f=document.querySelector('.ink-fs');if(f&&e.key==='Escape')inkFs(f,false)});
+addEventListener('hashchange',()=>{document.documentElement.classList.remove('ink-lockpg')});
 
 var NOTEX={};
 NOTEX.physics={
@@ -7869,7 +8079,7 @@ addEventListener('DOMContentLoaded',()=>{a11yApply();ttogSet()});
   draw(v){const W=+v.w;let o=ax('Wage rate','Quantity of labour');
    if(v.ty==='comp'){const dl=+v.dl,sl=+v.sl,D=q=>90-.8*(q-dl),S=q=>10+.8*(q-sl),qe=(80+.8*dl+.8*sl)/1.6,we=D(qe),on=W>we+.5,qd=dl+(90-W)/.8,qs=sl+(W-10)/.8,mv=dl||sl;
     o+=(mv?curve(dP,'dg-old')+curve(sP,'dg-old'):'')+curve(D,'dg-d')+curve(S,'dg-s')+end(D,dl?'D₂ = MRP₂':'D = MRP','dg-dl')+end(S,sl?'S₂':'S','dg-sl');
-    if(on)o+=ln(0,W,100,W,'dg-pc')+tx(100,W,'Minimum wage','','end',0,-6)+ln(Math.max(0,qd),W-5,Math.min(100,qs),W-5,'dg-gap')+tx((qd+qs)/2,W-5,'Unemployment','','middle',0,16)+dot(qd,W);else o+=dsh(qe,we,'W','L')+dot(qe,we);
+    if(on)o+=ln(0,W,100,W,'dg-pc')+tx(100,W,'Minimum wage','','end',0,-6)+`<path d="M${f(X(Math.max(0,qd)))} ${f(Y(W))} V262 M${f(X(Math.min(100,qs)))} ${f(Y(W))} V262" class="dg-dash"/>`+ln(Math.max(0,qd),W,Math.min(100,qs),W,'dg-gap')+tx((Math.max(0,qd)+Math.min(100,qs))/2,W,'Unemployment','dg-gl dg-bg','middle',0,-9)+(qd>=0?dot(qd,W):"")+(qs<=100?dot(qs,W):"");else o+=dsh(qe,we,'W','L')+dot(qe,we);
     const why=(dl?` Labour demand ${dl>0?'rose':'fell'} (e.g. ${dl>0?'higher productivity or a higher price for the product raises MRP':'lower productivity or falling demand for the product'}).`:'')+(sl?` Labour supply ${sl>0?'rose':'fell'} (e.g. ${sl>0?'immigration, more training or lower benefits':'emigration, longer training or better pay elsewhere'}).`:'');
     return[o,on?`A minimum (or union) wage of ${W} is above the market wage of ${r0(we)}. Firms employ ${r0(qd)} workers but ${r0(qs)} want to work, so ${r0(qs-qd)} are unemployed.${why}`:`The market clears at wage ${r0(we)} with ${r0(qe)} employed.${mv?` It was 50 and 50.${why}`:' Shift demand or supply, or set a minimum wage above the market wage.'}`]}
    const mcl=q=>10+1.6*q,qm=80/2.4,wm=sP(qm),on=W>wm,L=on?(W<=50?(W-10)/.8:(90-W)/.8):qm;
@@ -7908,7 +8118,7 @@ addEventListener('DOMContentLoaded',()=>{a11yApply();ttogSet()});
   c:[{k:'ds',l:'Demand for the pound',min:-30,max:30,step:2,d:0,fm:sh},{k:'ss',l:'Supply of the pound',min:-30,max:30,step:2,d:0,fm:sh},{k:'pg',l:'Exchange rate system',o:[['fl','Floating'],['hi','Fixed above the market rate'],['lo','Fixed below the market rate']],d:'fl'}],
   tip:'Label the axes Price of £ (exchange rate) and Quantity of £. Demand for £ comes from foreigners buying UK exports and assets; supply comes from UK buyers of imports and foreign assets.',
   draw(v){const ds=+v.ds,ss=+v.ss,D=q=>90-.8*(q-ds),S=q=>10+.8*(q-ss),qe=(80+.8*ds+.8*ss)/1.6,e=D(qe),mv=ds||ss;let o=ax('Price of £','Quantity of £')+(mv?curve(dP,'dg-old')+curve(sP,'dg-old'):'')+curve(D,'dg-d')+curve(S,'dg-s')+end(D,ds?'D₂ of £':'D of £','dg-dl')+end(S,ss?'S₂ of £':'S of £','dg-sl');
-   if(v.pg!=='fl'){const pe=v.pg==='hi'?e+12:e-12,qd=ds+(90-pe)/.8,qs=ss+(pe-10)/.8;o+=ln(0,pe,100,pe,'dg-pc')+tx(100,pe,'Fixed rate','','end',0,-6)+ln(Math.min(qd,qs),pe-5,Math.max(qd,qs),pe-5,'dg-gap')+tx((qd+qs)/2,pe-5,qs>qd?'Excess supply':'Excess demand','','middle',0,16)+dot(qe,e);
+   if(v.pg!=='fl'){const pe=v.pg==='hi'?e+12:e-12,qd=ds+(90-pe)/.8,qs=ss+(pe-10)/.8;o+=ln(0,pe,100,pe,'dg-pc')+tx(100,pe,'Fixed rate','','end',0,-6)+`<path d="M${f(X(qd))} ${f(Y(pe))} V262 M${f(X(qs))} ${f(Y(pe))} V262" class="dg-dash"/>`+ln(Math.min(qd,qs),pe,Math.max(qd,qs),pe,'dg-gap')+tx((qd+qs)/2,pe,qs>qd?'Excess supply':'Excess demand','dg-gl dg-bg','middle',0,qs>qd?-9:18)+dot(qd,pe)+dot(qs,pe)+`<circle cx="${f(X(qe))}" cy="${f(Y(e))}" r="4" class="dg-pt dg-pt0"/>`;
     return[o,qs>qd?`At the fixed rate there is excess supply of £${r0(qs-qd)}. To hold the rate, the central bank must buy pounds using its foreign currency reserves, or raise interest rates to attract more demand for the pound.`:`At the fixed rate there is excess demand of £${r0(qd-qs)}. The central bank must sell pounds (building up foreign reserves), or cut interest rates, to stop the pound rising.`]}
    o+=dsh(qe,e,mv?'E₂':'E',mv?'Q₂':'Q')+dot(qe,e);
    const ch=e-50;return[o,`The exchange rate is ${r0(e)}${mv?` (was 50): the pound has ${Math.abs(ch)<.5?'not changed':ch>0?'appreciated':'depreciated'}`:''}. ${ds>0?'More demand for £ (e.g. higher UK interest rates attracting hot money, or more exports) ':ds<0?'Less demand for £ (e.g. lower interest rates or fewer exports) ':''}${ss>0?(ds?'and more supply of £ (e.g. more imports) ':'More supply of £ (e.g. more imports or UK investment abroad) '):ss<0?(ds?'and less supply of £ ':'Less supply of £ (e.g. fewer imports) '):''}${mv?'moved the rate.':'Shift demand or supply to see the pound appreciate or depreciate.'} A strong pound makes exports dearer and imports cheaper (SPICED).`]}},
@@ -8844,6 +9054,256 @@ let cosPub=null;{const _cn2=coinNav;coinNav=function(){_cn2();const s=myTitle()+
  // Keep studies in specification order.
  const O=['Social influence','Memory','Attachment',CL,'Approaches','Biopsychology','Relationships','Gender','Cognition & development','Schizophrenia','Eating behaviour','Stress','Aggression','Forensic psychology','Addiction'],r=t=>{const i=O.indexOf(t);return i<0?99:i};
  const s=L.map((x,i)=>[x,i]).sort((a,b)=>r(a[0][2])-r(b[0][2])||a[1]-b[1]).map(p=>p[0]);L.length=0;L.push(...s)}
+// ---------- pen paper: light/dark paper, lines/grid/plain ----------
+const INKD=['#f3e8d6','#86b4ff','#ff8f85','#62d69e'];
+const PPL={lines:'☰ Lines',grid:'▦ Grid',plain:'▢ Plain'},PPT={auto:'◐ Paper: auto',light:'☀️ Light paper',dark:'🌙 Dark paper'};
+const ppGet=()=>{const p=S.pp||{};return{th:PPT[p.th]?p.th:'auto',ln:PPL[p.ln]?p.ln:'lines'}};
+function ppDark(){const t=ppGet().th;if(t!=='auto')return t==='dark';const r=document.documentElement.dataset.theme;return r?r==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function inkCol(c){const L=ppDark()?INKD:INKC;return L[c]||L[0]}
+function ppApply(){const r=document.documentElement,p=ppGet(),dk=ppDark(),was=r.classList.contains('inkp-dark');
+ r.classList.toggle('inkp-dark',dk);r.classList.toggle('inkp-grid',p.ln==='grid');r.classList.toggle('inkp-plain',p.ln==='plain');
+ if(was!==dk)document.querySelectorAll('[data-ink]').forEach(el=>el._redraw&&el._redraw());
+ document.querySelectorAll('.ink-b[data-it=pl]').forEach(b=>b.textContent=PPL[p.ln]);document.querySelectorAll('.ink-b[data-it=pt]').forEach(b=>b.textContent=PPT[p.th])}
+function inkPaper(t){const p=ppGet();if(t==='pl')p.ln={lines:'grid',grid:'plain',plain:'lines'}[p.ln];else p.th={auto:'light',light:'dark',dark:'auto'}[p.th];S.pp=p;save();ppApply()}
+{const _at=applyTheme;applyTheme=function(t){_at(t);ppApply()}}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',ppApply)}catch(e){}
+
+// ---------- shared helpers for the daily challenge and mock exams ----------
+const qOpts=(q,rnd)=>{const o=q[1].map((x,j)=>j);for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
+const roughGrade=p=>p>=80?'A*':p>=70?'A':p>=60?'B':p>=50?'C':p>=40?'D':p>=30?'E':'U';
+const qRecord=(k,i,ok)=>{S.qw=S.qw||{};const w=S.qw[k]||(S.qw[k]={});if(ok){if(w[i]){w[i]--;if(!w[i])delete w[i]}}else w[i]=(w[i]||0)+1;qsrMark(k,i,ok);mlMark(k,i,ok);act('q');if(ok)act('qc')};
+
+// ---------- daily challenge: 5 questions a day from your subjects, the same for everyone with the same subjects ----------
+function dcList(d){const pool=[];KEYS.slice().sort().forEach(k=>(SUBJ[k].quiz||[]).forEach((q,i)=>pool.push([k,i])));const r=seedRng('dc|'+d+'|'+KEYS.slice().sort().join(',')),out=[];
+ for(let n=0;n<5&&pool.length;n++){const j=Math.floor(r()*pool.length);out.push(pool.splice(j,1)[0])}return out.map(([k,i])=>({k,i,o:qOpts(SUBJ[k].quiz[i],r)}))}
+const dcDone=d=>S.dc&&S.dc[d]!=null;
+function dcStreak(){let n=0,i=dcDone(today())?0:1;while(dcDone(addDays(-i))){n++;i++}return n}
+function dailyPage(){setTone(null);const d=today(),L=dcList(d),done=dcDone(d);
+ if(!st.dcq||st.dcq.d!==d)st.dcq={d,i:0,score:0,ans:null,res:[]};const Z=st.dcq;
+ const head=`<section class="band hero"><div class="wrap"><p class="hand">Daily challenge · ${esc(d)}</p><h1>Five questions, <em>once a day.</em></h1><p class="lede">The same five for everyone who takes your subjects. Finish it every day to build a streak.</p><p class="mute">🔥 Daily streak: <b>${dcStreak()}</b> day${dcStreak()===1?'':'s'}</p></div></section>`;
+ if(!L.length){app.innerHTML=head+`<section class="band"><div class="wrap"><div class="panel">Pick your subjects on the home page first.</div></div></section>`;return}
+ if(done&&Z.i<L.length){app.innerHTML=head+`<section class="band"><div class="wrap"><div class="quiz empty"><h2>${S.dc[d]} / 5 today</h2><p class="mute">Come back tomorrow for five new questions.</p><div class="btns"><a class="btn btn-p" href="#mock">🎓 Try a mock exam</a><a class="btn" href="#mistakes">🔁 Mistake log</a></div></div></div></section>`;return}
+ if(Z.i>=L.length){if(!done){S.dc=S.dc||{};S.dc[d]=Z.score;const ks=Object.keys(S.dc).sort();while(ks.length>90)delete S.dc[ks.shift()];coinEarn(10+3*Z.score+(Z.score===5?5:0),'the daily challenge');save();checkBadges()}
+  app.innerHTML=head+`<section class="band"><div class="wrap"><div class="quiz empty"><h2>${Z.score} / 5</h2><p class="mute">${Z.score===5?'Perfect!':'Questions you missed are in your mistake log.'} Come back tomorrow for five more.</p><div class="btns"><a class="btn btn-p" href="#home">Back to the shelf</a><a class="btn" href="#mock">🎓 Mock exam</a></div></div></div></section>`;return}
+ const it=L[Z.i],q=SUBJ[it.k].quiz[it.i],a=Z.ans;
+ app.innerHTML=head+`<section class="band"><div class="wrap"><div class="quiz"><div class="prog"><i style="width:${100*Z.i/5}%"></i></div><p class="mute">Question ${Z.i+1} of 5 · ${esc(SUBJ[it.k].name)}${q[4]?' · '+esc(q[4]):''} · score ${Z.score}</p>
+ <h2 style="font-family:Nunito;font-weight:700;font-size:20px;line-height:1.5">${esc(q[0])}</h2><div class="opts">${it.o.map(o=>`<button data-dco="${o}" class="${a===null?'':o===q[2]?'ok':o===a?'no':''}" ${a!==null?'disabled':''}>${esc(q[1][o])}</button>`).join('')}</div>
+ ${a!==null?`<div class="expl"><b>${a===q[2]?'Correct.':'Not quite.'}</b> ${esc(q[3])}</div><div class="btns" style="justify-content:flex-end"><button class="btn-p" id="dc-n">${Z.i<4?'Next question':'See score'}</button></div>`:''}</div></div></section>`;
+ math(app);
+ app.onclick=e=>{const b=e.target.closest('[data-dco]');if(b&&Z.ans===null){Z.ans=+b.dataset.dco;const ok=Z.ans===q[2];if(ok)Z.score++;qRecord(it.k,it.i,ok);save();dailyPage();return}
+  if(e.target.closest('#dc-n')){Z.i++;Z.ans=null;dailyPage();scrollTo(0,0)}}}
+
+// ---------- mock exam: timed, mixed questions, no answers shown until the end ----------
+function mockPage(){setTone(null);const M=st.mk;
+ if(!M){const k0=KEYS.includes(st.mkK)?st.mkK:KEYS[0];
+  app.innerHTML=`<section class="band hero"><div class="wrap"><p class="hand">Mock exam</p><h1>Exam conditions, <em>no peeking.</em></h1><p class="lede">Mixed questions from the whole course against the clock. You only see the answers at the end.</p></div></section>
+  <section class="band"><div class="wrap"><div class="panel" style="max-width:640px">${KEYS.length?`<label class="fl">Subject<select id="mk-k">${KEYS.map(k=>`<option value="${k}"${k===k0?' selected':''}>${esc(SUBJ[k].name)} (${esc(SUBJ[k].board)})</option>`).join('')}</select></label>
+  <label class="fl">Length<select id="mk-n"><option value="20">Short · 20 questions, 25 minutes</option><option value="40">Full · 40 questions, 50 minutes</option></select></label>
+  <div class="btns"><button class="btn-p" id="mk-go">Start the mock</button></div>${Object.keys(S.mock||{}).length?`<h4>Your best mocks</h4><ul class="list">${Object.entries(S.mock).filter(([k])=>SUBJ[k]).map(([k,v])=>`<li><span class="dot" style="background:var(${SUBJ[k].col})"></span><span>${esc(SUBJ[k].name)}: <b>${v.best}%</b> (rough grade ${roughGrade(v.best)})</span></li>`).join('')}</ul>`:''}`:'<p>Pick your subjects on the home page first.</p>'}</div></div></section>`;
+  const g=document.getElementById('mk-go');if(g)g.onclick=()=>{const k=document.getElementById('mk-k').value,n=+document.getElementById('mk-n').value,qs=SUBJ[k].quiz||[];if(!qs.length)return toast('No questions for this subject yet');
+   const list=shuffle(qs.map((q,i)=>i)).slice(0,n);st.mkK=k;st.mk={k,list,o:list.map(i=>shuffle(qs[i][1].map((x,j)=>j))),ans:list.map(()=>null),i:0,end:Date.now()+n*75e3,done:false};mockPage();scrollTo(0,0)};return}
+ const qs=SUBJ[M.k].quiz;
+ if(M.done){const n=M.list.length,sc=M.list.filter((qi,j)=>M.ans[j]===qs[qi][2]).length,pct=Math.round(100*sc/n);
+  app.innerHTML=`<section class="band hero"><div class="wrap"><p class="hand">Mock exam · ${esc(SUBJ[M.k].name)}</p><h1>${sc} / ${n} <em>(${pct}%)</em></h1><p class="lede">Rough grade: <b>${roughGrade(pct)}</b>. This is only a guide based on multiple-choice questions, not real grade boundaries.</p><div class="btns"><button class="btn btn-p" id="mk-new">New mock</button><a class="btn" href="#mistakes">🔁 Mistake log</a></div></div></section>
+  <section class="band"><div class="wrap">${M.list.map((qi,j)=>{const q=qs[qi],a=M.ans[j];if(a===q[2])return'';return`<div class="panel" style="margin-bottom:12px"><p class="mute small" style="margin:0">Question ${j+1}${q[4]?' · '+esc(q[4]):''}</p><h3 style="font-family:Nunito;font-size:17px">${esc(q[0])}</h3><p>${a===null?'<b>Not answered.</b>':'Your answer: '+esc(q[1][a])}<br>Correct: <b>${esc(q[1][q[2]])}</b></p><p class="small mute">${esc(q[3])}</p></div>`}).join('')||'<div class="panel">Every answer was right. Brilliant!</div>'}</div></section>`;
+  math(app);document.getElementById('mk-new').onclick=()=>{st.mk=null;mockPage()};return}
+ const qi=M.list[M.i],q=qs[qi],a=M.ans[M.i],left=Math.max(0,M.end-Date.now()),answered=M.ans.filter(x=>x!==null).length;
+ app.innerHTML=`<section class="band"><div class="wrap"><div class="quiz"><p class="mute" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>${esc(SUBJ[M.k].name)} mock · question ${M.i+1} of ${M.list.length} · ${answered} answered</span><b id="mk-t">⏱ ${fmtT(Math.ceil(left/1000))}</b></p><div class="prog"><i style="width:${100*(M.i+1)/M.list.length}%"></i></div>
+ <h2 style="font-family:Nunito;font-weight:700;font-size:20px;line-height:1.5">${esc(q[0])}</h2><div class="opts">${M.o[M.i].map(o=>`<button data-mko="${o}" aria-pressed="${a===o}" style="${a===o?'border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)':''}">${esc(q[1][o])}</button>`).join('')}</div>
+ <div class="btns" style="justify-content:space-between"><button id="mk-p" ${M.i?'':'disabled'}>← Back</button><span><button id="mk-s">Hand in</button> ${M.i+1<M.list.length?'<button class="btn-p" id="mk-x">Next →</button>':''}</span></div></div></div></section>`;
+ math(app);
+ app.onclick=e=>{const b=e.target.closest('[data-mko]');if(b){M.ans[M.i]=+b.dataset.mko;if(M.i+1<M.list.length)M.i++;mockPage();return}
+  if(e.target.closest('#mk-p')){M.i--;mockPage()}else if(e.target.closest('#mk-x')){M.i++;mockPage()}
+  else if(e.target.closest('#mk-s')){const s=e.target.closest('#mk-s'),un=M.list.length-M.ans.filter(x=>x!==null).length;if(un&&!s.dataset.sure){s.dataset.sure=1;s.textContent=`${un} unanswered. Tap again to hand in`;return}mockFinish();mockPage();scrollTo(0,0)}}}
+function mockFinish(){const M=st.mk;if(!M||M.done)return;M.done=true;const qs=SUBJ[M.k].quiz;let sc=0;M.list.forEach((qi,j)=>{const ok=M.ans[j]===qs[qi][2];if(ok)sc++;if(M.ans[j]!==null||!ok)qRecord(M.k,qi,ok)});
+ const pct=Math.round(100*sc/M.list.length);S.mock=S.mock||{};const o=S.mock[M.k]||{};S.mock[M.k]={best:Math.max(o.best||0,pct),last:pct,n:(o.n||0)+1};coinEarn(M.list.length+sc,'finishing a mock exam');save();checkBadges()}
+setInterval(()=>{const M=st.mk;if(!M||M.done||st.view!=='mock')return;const left=M.end-Date.now(),t=document.getElementById('mk-t');if(left<=0){mockFinish();toast('Time’s up! Your mock has been handed in.');mockPage();return}if(t)t.textContent='⏱ '+fmtT(Math.ceil(left/1000))},1000);
+
+// ---------- handwritten flashcards (the drawings stay on this device) ----------
+const pcId=(id,s)=>'cd|'+id+'|'+s;
+{const _mh=myHTML;myHTML=function(k){return _mh(k).replace('<form id="my-f"',`<details class="pmt" id="pc-box"${st.pcOpen?' open':''} style="margin:0 0 12px"><summary>✏️ Draw a card by hand</summary><label class="fl">Label for the card (optional)<input id="pc-t" maxlength="80" placeholder="e.g. Neuron diagram"></label><p class="small" style="margin:8px 0 0"><b>Front</b></p>${inkHTML('~pcf')}<p class="small" style="margin:8px 0 0"><b>Back</b></p>${inkHTML('~pcb')}<div class="btns"><button type="button" class="btn-p" id="pc-save">Save handwritten card</button></div><p class="mute small">Drawings are saved on this device. On other devices the card shows its label only.</p></details><form id="my-f"`)}}
+{const _wm=wireMy;wireMy=function(k,pane,redraw){_wm(k,pane,redraw);const box=document.getElementById('pc-box');if(!box)return;box.ontoggle=()=>{st.pcOpen=box.open};inkWire(box);
+ document.getElementById('pc-save').onclick=()=>{const f=INKMEM['~pcf'],b=INKMEM['~pcb'];if(!f||!f.s.length||!b||!b.s.length)return toast('Draw something on both the front and the back');
+  const id=Date.now().toString(36),lab=document.getElementById('pc-t').value.trim().slice(0,80);inkPut(pcId(id,'f'),f);inkPut(pcId(id,'b'),b);delete INKMEM['~pcf'];delete INKMEM['~pcb'];
+  S.my=S.my||{};(S.my[k]=S.my[k]||[]).push(['✏️ '+(lab||'Handwritten card'),'✏️ Handwritten answer',id]);S.flags=S.flags||{};S.flags.penc=today();syncMy(k);save();st.queue=null;toast('Handwritten card added');checkBadges();redraw()}}}
+{const _cd=cards;cards=function(k,pane){_cd(k,pane);const Q=st.queue;if(!Q||!Q.list.length)return;const c=SUBJ[k].cards[Q.list[0]];if(!c||!c[3]||!inkGet(pcId(c[3],'f')))return;
+ const fc=pane.querySelector('.fc');if(!fc)return;const qd=fc.querySelector('.q');if(qd)qd.insertAdjacentHTML('afterend',inkHTML(pcId(c[3],'f'),true));const an=fc.querySelector('.ans');if(an)an.insertAdjacentHTML('afterend',inkHTML(pcId(c[3],'b'),true));inkWire(fc)}}
+
+// ---------- extra badges ----------
+BADGES.push(['daily1','📆','Daily challenger','Finish a daily challenge',()=>Object.keys(S.dc||{}).length>=1],
+ ['daily7','🗓️','Daily habit','Finish the daily challenge 7 days in a row',()=>dcStreak()>=7],
+ ['mock1','🎓','Mock exam','Hand in a mock exam',()=>Object.keys(S.mock||{}).length>=1],
+ ['mock80','🏅','Mock star','Score 80% or more in a mock exam',()=>Object.values(S.mock||{}).some(v=>v.best>=80)],
+ ['penc','✏️','Hand-drawn','Draw your own flashcard',()=>!!(S.flags&&S.flags.penc)]);
+const myBadges=()=>Math.min(99,Object.keys(S.badges||{}).filter(id=>BADGES.some(b=>b[0]===id)).length);
+const nbOk=v=>Number.isInteger(v)&&v>0&&v<100;
+
+// ---------- home: daily challenge and mock buttons, and what to focus on before your next exam ----------
+{const _hm=home;home=function(){_hm();const hd=app.querySelector('.hero .hand');if(hd&&KEYS.length>5){const g=hd.querySelector('span');hd.innerHTML=(g?g.outerHTML+'<br>':'')+`<span class="subj-n">${KEYS.length} A-levels on your shelf</span>`}
+ const b=app.querySelector('.hero .btns');if(b&&!b.querySelector('[href="#daily"]'))b.insertAdjacentHTML('afterbegin',`<a class="btn${dcDone(today())?'':' btn-p'}" href="#daily">📆 Daily challenge${dcDone(today())?' ✓':''}</a><a class="btn" href="#mock">🎓 Mock exam</a>`);
+ const nx=KEYS.map(k=>({k,x:nextExam(k)})).filter(o=>o.x).sort((a,b)=>a.x.d<b.x.d?-1:1)[0];if(!nx)return;const k=nx.k,red=[];SUBJ[k].spec.forEach((s,i)=>s[1].forEach((p,j)=>{if(S.rag[k+'-'+i+'-'+j]==1)red.push(p)}));
+ const pnl=[...app.querySelectorAll('.panel h3')].find(h=>h.textContent==='Exam countdown');if(!pnl)return;const ul=pnl.parentElement.querySelector('ul');if(ul)ul.insertAdjacentHTML('afterend',`<p class="small" style="margin:12px 0 0"><b>Next up: ${esc(SUBJ[k].name)}.</b> ${red.length?`Focus first on: ${red.slice(0,3).map(esc).join(' · ')}`:'No red topics. Keep reviewing your cards and try a mock exam.'}</p>`)}}
+
+// ---------- routes ----------
+{const _rt=route;route=function(){const h=(location.hash||'#home').slice(1);ppApply();if(h!==st.view){app.classList.remove('pg-anim');void app.offsetWidth;app.classList.add('pg-anim');clearTimeout(route.t);route.t=setTimeout(()=>app.classList.remove('pg-anim'),500)}
+ if(h==='daily'||h==='mock'){if(st.ws)closeWS();applySubj();app.onclick=app.onchange=null;renderNav(h);(h==='daily'?dailyPage:mockPage)();st.view=h;return}
+ _rt()}}
+// ---------- sharper economics diagrams ----------
+// Smooth curves without kinks or overshoots (centripetal Catmull-Rom, worked out in screen units).
+gSpline=function(p){const P=p.map(q=>[+GX(q[0]),+GY(q[1])]),f=v=>v.toFixed(1);if(P.length<3)return'M'+P.map(q=>f(q[0])+' '+f(q[1])).join(' L');
+ const at=i=>i<0?[2*P[0][0]-P[1][0],2*P[0][1]-P[1][1]]:i>=P.length?[2*P[P.length-1][0]-P[P.length-2][0],2*P[P.length-1][1]-P[P.length-2][1]]:P[i];
+ let d=`M${f(P[0][0])} ${f(P[0][1])}`;
+ for(let i=0;i<P.length-1;i++){const p0=at(i-1),p1=P[i],p2=P[i+1],p3=at(i+2),D=(a,b)=>Math.max(1e-4,Math.hypot(b[0]-a[0],b[1]-a[1])),d1=D(p0,p1),d2=D(p1,p2),d3=D(p2,p3),r1=Math.sqrt(d1),r2=Math.sqrt(d2),r3=Math.sqrt(d3);
+  const c1=[0,1].map(k=>(d1*p2[k]-d2*p0[k]+(2*d1+3*r1*r2+d2)*p1[k])/(3*r1*(r1+r2))),c2=[0,1].map(k=>(d3*p1[k]-d2*p3[k]+(2*d3+3*r3*r2+d2)*p2[k])/(3*r3*(r3+r2)));
+  d+=` C${f(c1[0])} ${f(c1[1])} ${f(c2[0])} ${f(c2[1])} ${f(p2[0])} ${f(p2[1])}`}return d};
+// Neater arrowheads.
+{const _g=graph;graph=function(g){const cut=(a,b)=>{const k=2.5/Math.max(1e-6,Math.abs(b[0]-a[0])),j=2.5/Math.max(1e-6,Math.abs(b[1]-a[1]));if(a[0]===0&&a[1]>0&&b[0]!==0&&b[1]!==a[1])return[2.5,a[1]+(b[1]-a[1])*k];if(a[1]===0&&a[0]>0&&b[1]!==0&&b[0]!==a[0])return[a[0]+(b[0]-a[0])*j,2.5];return a};
+ if(g.L)g=Object.assign({},g,{L:g.L.map(l=>{const a=cut([l[0],l[1]],[l[2],l[3]]),b=cut([l[2],l[3]],[l[0],l[1]]);return[a[0],a[1],b[0],b[1],...l.slice(4)]})});return _g(g).replace('<marker id="gah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>','<marker id="gah" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="6.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.6 L12 5 L0 9.4 L3 5 Z" fill="currentColor"/></marker>')}}
+// Move any label that sits on a line, a point or another label to the nearest clear spot.
+function egTidy(svg){if(svg.dataset.tidy)return;let bb0;try{bb0=svg.getBBox()}catch(e){return}if(!bb0.width)return;svg.dataset.tidy=1;
+ const pts=[];svg.querySelectorAll('.gc,.gx,.ga,.gd').forEach(p=>{let L=0;try{L=p.getTotalLength()}catch(e){}for(let s=0;s<=L;s+=3){const q=p.getPointAtLength(s);pts.push([q.x,q.y])}});
+ svg.querySelectorAll('.go').forEach(c=>{const x=+c.getAttribute('cx'),y=+c.getAttribute('cy');for(let a=0;a<6.3;a+=.8)pts.push([x+4*Math.cos(a),y+4*Math.sin(a)]);pts.push([x,y])});
+ const placed=[];svg.querySelectorAll('text.gt').forEach(t=>{try{placed.push(t.getBBox())}catch(e){}});
+ const hit=(b,dx,dy)=>{const x0=b.x+dx-1.5,x1=b.x+b.width+dx+1.5,y0=b.y+dy-1,y1=b.y+b.height+dy+1;let n=0;pts.forEach(q=>{if(q[0]>x0&&q[0]<x1&&q[1]>y0&&q[1]<y1)n++});
+  placed.forEach(o=>{const w=Math.min(x1,o.x+o.width)-Math.max(x0,o.x),h=Math.min(y1,o.y+o.height)-Math.max(y0,o.y);if(w>0&&h>0)n+=w*h/4});
+  if(x0<-6||x1>346||y0<-6||y1>240)n+=50;return n};
+ svg.querySelectorAll('text.gl').forEach(t=>{let b;try{b=t.getBBox()}catch(e){return}let best=[0,0],sc=hit(b,0,0);
+  if(sc>0)for(const r of[3,5,8,11,14,18])for(let a=0;a<16;a++){const dx=Math.round(r*Math.cos(a*Math.PI/8)*10)/10,dy=Math.round(r*Math.sin(a*Math.PI/8)*10)/10,s=hit(b,dx,dy)+r*.02;if(s<sc){sc=s;best=[dx,dy]}if(sc<.5)break}
+  if(best[0]||best[1]){t.setAttribute('x',(+t.getAttribute('x')+best[0]).toFixed(1));t.setAttribute('y',(+t.getAttribute('y')+best[1]).toFixed(1))}
+  placed.push({x:b.x+best[0],y:b.y+best[1],width:b.width,height:b.height})});
+ // Grow the drawing area if any label still reaches past the edge, so nothing spills outside the diagram's box.
+ try{const c=svg.getBBox(),x0=Math.min(0,Math.floor(c.x-3)),y0=Math.min(0,Math.floor(c.y-3)),x1=Math.max(340,Math.ceil(c.x+c.width+3)),y1=Math.max(236,Math.ceil(c.y+c.height+3));if(x0||y0||x1>340||y1>236)svg.setAttribute('viewBox',x0+' '+y0+' '+(x1-x0)+' '+(y1-y0))}catch(e){}}
+const egRun=()=>document.querySelectorAll('figure.eg svg:not([data-tidy])').forEach(egTidy);
+new MutationObserver(()=>requestAnimationFrame(egRun)).observe(document.getElementById('app'),{childList:true,subtree:true});
+document.addEventListener('toggle',()=>requestAnimationFrame(egRun),true);
+{const s=document.createElement('style');s.textContent=`
+.eg{--gi:light-dark(#2a1f18,#f1e5d2);--gm:light-dark(#75655a,#b8a693);--ga:light-dark(#b8441c,#ff9a72);--gb:light-dark(#2d4bae,#93abff);--gbg:light-dark(#fffdf8,#221c17);background:var(--gbg);border-color:light-dark(#dccdb8,#3f342b);padding:12px 12px 10px}
+.eg svg{shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
+.eg .gx{stroke-width:1.5;stroke-linejoin:round}
+.eg .gc{stroke-width:2.6;stroke-linejoin:round}
+.eg .ga{stroke-width:1.7;stroke-linecap:round}
+.eg .gd{stroke-width:1.1;stroke-dasharray:2.5 3.5;stroke-linecap:round}
+.eg .gf{opacity:.22}
+.eg .go{stroke:var(--gbg);stroke-width:1.6;paint-order:stroke}
+.eg text{paint-order:stroke;stroke:var(--gbg);stroke-width:3.2px;stroke-linejoin:round;letter-spacing:.01em}
+.eg .gt{font-weight:700}.eg .gs{font-size:10px}
+.eg figcaption{margin-top:6px}`;document.head.append(s)}
+/* finer cover pictures; subjects sharing a picture (other exam boards) follow their base subject */
+{const T='stroke-width="1.6"',F='fill="currentColor"',FA='fill="currentColor" fill-opacity=".22"';
+ const person=(x,y)=>`<circle cx="${x}" cy="${y}" r="7"/><path d="M${x-12} ${y+21} C${x-12} ${y+10} ${x+12} ${y+10} ${x+12} ${y+21}"/>`;
+ const NM={
+ physics:`<ellipse cx="50" cy="50" rx="40" ry="14" ${T}/><ellipse cx="50" cy="50" rx="40" ry="14" transform="rotate(60 50 50)" ${T}/><ellipse cx="50" cy="50" rx="40" ry="14" transform="rotate(-60 50 50)" ${T}/><circle cx="50" cy="50" r="9" ${FA}/><circle cx="50" cy="50" r="5" ${F}/><circle cx="90" cy="50" r="3.4" ${F}/><circle cx="30" cy="15.4" r="3.4" ${F}/><circle cx="30" cy="84.6" r="3.4" ${F}/>`,
+ economics:`<path d="M16 10 V86 H92"/><path d="M11 17 L16 9 L21 17 M85 81 L93 86 L85 91" ${T}/><path d="M24 22 L86 80"/><path d="M24 80 L86 22" opacity=".85"/><path d="M55 51 V86 M16 51 H55" stroke-dasharray="2.5 4" ${T} opacity=".75"/><path d="M16 51 L55 51 L24 22 Z" ${FA} stroke="none"/><circle cx="55" cy="51" r="4.2" ${F}/>`,
+ maths:`<path d="M14 86 H94 M14 90 V8"/><path d="M30 86 V50 C44 46 54 26 70 24 V86 Z" ${FA} stroke="none"/><path d="M30 86 V50 M70 86 V24" ${T} stroke-dasharray="2.5 3.5" opacity=".7"/><path d="M14 66 C20 58 24 52 30 50 C44 46 54 26 70 24 C80 23 86 30 94 18"/><circle cx="30" cy="50" r="3.2" ${F}/><circle cx="70" cy="24" r="3.2" ${F}/>`,
+ psychology:`<path d="M54 92 V75 H41 C35 75 31 71 31 65 V59 L22 56 L31 43 C31 22 46 8 63 8 C81 8 93 22 93 40 C93 54 85 62 83 72 V92"/><path d="M47 33 C47 23 61 21 65 29 C73 25 81 33 77 41 C83 47 77 57 69 55 C65 61 55 61 53 55 C45 57 41 49 45 43 C39 39 41 31 47 33 Z" ${FA} ${T}/><path d="M56 30 C58 36 54 40 60 44 M68 40 C64 44 66 48 62 51 M50 46 C54 46 56 50 54 54" ${T} opacity=".8"/>`,
+ biology:`<path d="M32 8 C32 28 68 28 68 50 S32 72 32 92"/><path d="M68 8 C68 28 32 28 32 50 S68 72 68 92" opacity=".6"/><path d="M38 17 H62 M39 40 H61 M39 60 H61 M38 83 H62" ${T} opacity=".8"/><circle cx="38" cy="17" r="2.2" ${F}/><circle cx="62" cy="40" r="2.2" ${F}/><circle cx="62" cy="60" r="2.2" ${F}/><circle cx="38" cy="83" r="2.2" ${F}/>`,
+ chemistry:`<path d="M38 10 H62 M43 10 V36 C24 42 16 60 22 74 C30 92 70 92 78 74 C84 60 76 42 57 36 V10"/><path d="M21 64 C34 58 50 70 79 62 C80 70 78 74 76 78 C68 90 32 90 24 78 C22 74 21 70 21 64 Z" ${FA} stroke="none"/><path d="M50 60 l7 4 v8 l-7 4 l-7 -4 v-8 z" ${T}/><circle cx="62" cy="50" r="3" ${T}/><circle cx="38" cy="54" r="2" ${F}/><circle cx="56" cy="24" r="2" ${F} opacity=".7"/>`,
+ business:`<path d="M10 90 H94"/><rect x="18" y="66" width="12" height="24" rx="2" ${FA} ${T}/><rect x="38" y="54" width="12" height="36" rx="2" ${FA} ${T}/><rect x="58" y="42" width="12" height="48" rx="2" ${FA} ${T}/><rect x="78" y="28" width="12" height="62" rx="2" ${FA} ${T}/><path d="M14 54 L36 38 L54 44 L86 12"/><path d="M73 12 H87 V26"/><circle cx="36" cy="38" r="3" ${F}/><circle cx="54" cy="44" r="3" ${F}/>`,
+ sociology:`${person(50,20)}${person(22,60)}${person(78,60)}<path d="M41 44 L31 54 M59 44 L69 54 M38 86 H62" ${T} stroke-dasharray="2.5 3.5" opacity=".75"/><circle cx="50" cy="62" r="4" ${F}/>`,
+ history:`<path d="M12 30 L50 9 L88 30 Z"/><circle cx="50" cy="22" r="3.2" ${T}/><path d="M14 36 H86 M16 41 H84" ${T}/><path d="M22 45 V78 M38 45 V78 M62 45 V78 M78 45 V78" stroke-width="4" opacity=".6"/><path d="M18 45 H26 M34 45 H42 M58 45 H66 M74 45 H82 M18 78 H26 M34 78 H42 M58 78 H66 M74 78 H82" ${T}/><path d="M12 82 H88 M8 88 H92 M4 94 H96" ${T}/>`,
+ englit:`<path d="M50 46 C40 40 24 40 12 44 V86 C24 82 40 82 50 88 C60 82 76 82 88 86 V44 C76 40 60 40 50 46 Z"/><path d="M50 46 V88" opacity=".6"/><path d="M20 54 H40 M20 62 H40 M20 70 H36 M60 54 H80 M60 62 H80" ${T} opacity=".55"/><path d="M88 6 C68 8 58 20 55 34 C64 27 78 22 88 6 Z" ${FA} ${T}/><path d="M55 34 L50 44 M60 26 L74 16" ${T}/>`,
+ geography:`<circle cx="46" cy="54" r="36"/><ellipse cx="46" cy="54" rx="15" ry="36" ${T}/><path d="M10 54 H82 M15 36 H77 M15 72 H77" ${T} opacity=".7"/><path d="M74 44 C65 33 63 29 63 24 a11 11 0 0 1 22 0 c0 5 -2 9 -11 20 Z" fill="currentColor" fill-opacity=".35"/><circle cx="74" cy="24" r="3.5" ${F}/>`,
+ compsci:`<rect x="28" y="28" width="44" height="44" rx="6"/><rect x="36" y="36" width="28" height="28" rx="3" ${T} opacity=".55"/><path d="M40 28 V16 M50 28 V16 M60 28 V16 M40 72 V84 M50 72 V84 M60 72 V84 M28 40 H16 M28 50 H16 M28 60 H16 M72 40 H84 M72 50 H84 M72 60 H84" ${T} opacity=".75"/><g ${F}><circle cx="40" cy="14" r="2.2"/><circle cx="50" cy="14" r="2.2"/><circle cx="60" cy="14" r="2.2"/><circle cx="40" cy="86" r="2.2"/><circle cx="50" cy="86" r="2.2"/><circle cx="60" cy="86" r="2.2"/><circle cx="14" cy="40" r="2.2"/><circle cx="14" cy="50" r="2.2"/><circle cx="14" cy="60" r="2.2"/><circle cx="86" cy="40" r="2.2"/><circle cx="86" cy="50" r="2.2"/><circle cx="86" cy="60" r="2.2"/></g><path d="M45 45 L40 50 L45 55 M55 45 L60 50 L55 55" ${T}/>`,
+ politics:`<path d="M37 48 V12 H63 V48" ${FA}/><path d="M43 30 L49 36 L58 22" ${T}/><rect x="18" y="46" width="64" height="42" rx="4"/><path d="M32 46 H68" stroke-width="5"/><path d="M18 60 H82" ${T} opacity=".5"/><circle cx="50" cy="74" r="4" ${F}/>`,
+ furthermaths:`<path d="M24 16 H14 V84 H24 M76 16 H86 V84 H76"/><g ${F}><circle cx="32" cy="32" r="3.6"/><circle cx="50" cy="32" r="3.6" opacity=".55"/><circle cx="68" cy="32" r="3.6" opacity=".55"/><circle cx="32" cy="50" r="3.6" opacity=".55"/><circle cx="50" cy="50" r="3.6"/><circle cx="68" cy="50" r="3.6" opacity=".55"/><circle cx="32" cy="68" r="3.6" opacity=".55"/><circle cx="50" cy="68" r="3.6" opacity=".55"/><circle cx="68" cy="68" r="3.6"/></g><path d="M32 32 L68 68" ${T} opacity=".6"/>`,
+ rs:`<path d="M50 14 C59 26 59 35 50 40 C41 35 41 26 50 14 Z" ${FA}/><path d="M50 26 C53 31 53 34 50 36 C47 34 47 31 50 26 Z" ${F}/><rect x="40" y="44" width="20" height="42" rx="2"/><path d="M50 40 V44" ${T}/><path d="M26 90 H74 M30 86 H70" ${T}/><path d="M28 24 L22 20 M72 24 L78 20 M26 40 H18 M74 40 H82" ${T} opacity=".7"/>`,
+ law:`<circle cx="50" cy="12" r="4" ${F}/><path d="M50 16 V86 M32 92 H68 M40 86 H60"/><path d="M16 26 H84"/><path d="M18 26 L8 54 M18 26 L28 54 M82 26 L72 54 M82 26 L92 54" ${T}/><path d="M5 54 C9 67 27 67 31 54 Z M69 54 C73 67 91 67 95 54 Z" ${FA}/>`,
+ englang:`<path d="M18 14 H62 a6 6 0 0 1 6 6 V46 a6 6 0 0 1 -6 6 H32 L20 64 V52 H18 a6 6 0 0 1 -6 -6 V20 a6 6 0 0 1 6 -6 Z"/><path d="M22 26 H58 M22 36 H50" ${T} opacity=".7"/><path d="M50 62 H82 a6 6 0 0 1 6 6 V80 a6 6 0 0 1 -6 6 H80 V96 L68 86 H50 a6 6 0 0 1 -6 -6 V68 a6 6 0 0 1 6 -6 Z" ${FA}/><circle cx="56" cy="74" r="2.4" ${F}/><circle cx="66" cy="74" r="2.4" ${F}/><circle cx="76" cy="74" r="2.4" ${F}/>`};
+ const old=Object.assign({},MOTIF);Object.assign(MOTIF,NM);
+ for(const k in old)if(!NM[k]){const b=Object.keys(NM).find(b=>old[b]===old[k]);if(b)MOTIF[k]=NM[b]}}
+/* the fanned pages that sit under the first page of every book */
+{const _bk=book;book=function(){return _bk.apply(this,arguments).replace('<div class="bk-pg"','<i class="cfe" aria-hidden="true"></i><i class="pgs pgs3" aria-hidden="true"></i><i class="pgs pgs2" aria-hidden="true"></i><i class="pgs pgs1" aria-hidden="true"></i><div class="bk-pg"')}}
+/* fuller handwritten notes inside each book: a titled page of revision notes on the ruled lines; the open cover hides the left part */
+{const NB={
+physics:['Waves & quanta',['• v = fλ for every wave','• stationary wave: nodes + antinodes','• E = hf  and  c = fλ','• photoelectric: hf = φ + Ek(max)','• below threshold f → no electrons','Q: why does intensity not matter?','• de Broglie: λ = h ÷ mv']],
+economics:['Market failure',['• externality = cost/benefit to 3rd party','• MSC = MPC + external cost','• welfare loss triangle (Q vs Q*)','• merit goods are under-consumed','• fixes: tax, subsidy, regulation','• gov failure? info gaps!','• PED = %ΔQd ÷ %ΔP']],
+maths:['Differentiation',['• d/dx (xⁿ) = nxⁿ⁻¹','• chain rule: dy/du × du/dx','• product rule: u′v + uv′','• stationary point: dy/dx = 0','• d²y/dx² > 0 → minimum','• tangent: y − y₁ = m(x − x₁)','• ∫ xⁿ dx = xⁿ⁺¹ ÷ (n+1) + c']],
+psychology:['Social influence',['• Asch: about 37% conformed','• Milgram: 65% went to 450V','• agentic vs autonomous state','• Zimbardo: roles + uniforms','• minority influence: consistency','AO3: ecological validity?','• ethics: deception, withdrawal']],
+biology:['Cell division',['• mitosis: PMAT → 2 identical cells','• meiosis: 4 haploid cells, variation','• crossing over in prophase I','• cycle: G1 → S → G2 → M','• checkpoints stop damaged DNA','• cancer = uncontrolled mitosis','• base pairs: A–T, C–G']],
+chemistry:['Energetics',['• ΔH = bonds broken − bonds made','• exothermic → ΔH negative','• q = mcΔT','• Hess: the route doesn’t matter','• ΔG = ΔH − TΔS','• feasible when ΔG ≤ 0','• PV = nRT']],
+business:['Finance',['• contribution = price − VC','• break-even = FC ÷ contribution','• margin of safety','• cash flow ≠ profit!','• ROCE = op. profit ÷ capital','• SWOT → strategy','• Porter’s 5 forces']],
+sociology:['Education',['• functionalists: meritocracy','• Marxists: it’s a myth','• Willis: “the lads” resist','• labelling → self-fulfilling prophecy','• material vs cultural deprivation','• marketisation: league tables','eval: interactionists?']],
+history:['Russia 1917',['• Feb: the Tsar abdicates','• Provisional Govt + Soviet','• April Theses: peace, land, bread','• Oct: Bolsheviks take power','• civil war 1918–21','• War Communism → NEP','causes vs consequences']],
+englit:['Tragedy',['• tragic hero → hamartia','• hubris → downfall','• catharsis for the audience','• context: patriarchy','• motifs: blood, light, storms','• AO2: form + structure','• quote → method → effect']],
+geography:['Water cycle',['• stores: oceans, ice, groundwater','• flows: evaporation, runoff','• hydrograph: lag time','• urban areas → flashier peak','• drainage basin = open system','• carbon cycle stores','• feedback loops (+ / −)']],
+compsci:['Algorithms',['• binary search: O(log n)','• merge sort: O(n log n)','• bubble sort: O(n²)','• stack = LIFO, queue = FIFO','• recursion needs a base case','def f(n): return n*f(n-1)','• Big O = worst case']],
+politics:['UK democracy',['• FPTP vs PR','• safe seats, wasted votes','• referendums, e.g. 2016','• pressure groups: insider/outsider','• checks + balances','• UK vs US constitution','• Lords = revising chamber']],
+furthermaths:['Complex numbers',['• z = a + bi,  i² = −1','• |z| = √(a² + b²)','• arg z = tan⁻¹(b ÷ a)','• z z* = |z|²','• de Moivre: (cos θ + i sin θ)ⁿ','• det M = ad − bc','• M⁻¹ = adj M ÷ det M']],
+rs:['Arguments for God',['• Aquinas: the 5 ways','• cosmological: first cause','• teleological: design','• Hume: the analogy is weak','• ontological: Anselm','• Kant: existence ≠ predicate','• categorical imperative']],
+law:['Criminal liability',['• actus reus + mens rea','• factual causation: “but for”','• legal: operating + substantial','• intention: R v Woollin','• recklessness: Cunningham','• strict liability offences','• duty → breach → damage']],
+englang:['Child language',['• Chomsky: the LAD','• Skinner: imitation + reward','• Halliday’s 7 functions','• holophrastic → telegraphic','• overgeneralising: “goed”','• phonology / lexis / grammar','• CDS: caregiver speech']]};
+ scribHTML=function(k){const g=typeof sibOf==='function'&&sibOf(k),key=NB[k]?k:(g&&NB[g[0]]?g[0]:null),n=key&&NB[key];if(!n)return'';
+  const sv=typeof SCRIB!=='undefined'&&SCRIB[key]?SCRIB[key][1]:'';const ink=['#2a4f9c','#3a3a3a'];
+  return`<div class="bk-n2" aria-hidden="true"><b>${esc(n[0])}</b>${n[1].map((l,i)=>`<span style="color:${ink[i%3===2?1:0]}">${esc(l)}</span>`).join('')}${sv?`<svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${sv}</svg>`:''}<b class="td">To do:</b><span>☐ past paper Q's (timed!)</span><span>☐ redo flashcards I got wrong</span><span style="color:#3a3a3a">☐ ask my teacher about this</span></div>`}}
+
+/* clicking a book: it flies to the middle of the screen, opens fully and zooms in, then fades into that subject's page */
+{let busy=false;
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.book');
+  if(!a||busy||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.closest('.books.arr'))return;
+  const href=a.getAttribute('href');if(!href||href[0]!=='#')return;
+  e.preventDefault();busy=true;
+  const r=a.getBoundingClientRect(),W=innerWidth,H=innerHeight;
+  const ov=document.createElement('div');ov.id='bk-fly';ov.innerHTML='<div class="bkf-bg"></div>';
+  const c=a.cloneNode(true);c.removeAttribute('href');c.removeAttribute('aria-label');c.setAttribute('aria-hidden','true');c.classList.add('fly');
+  c.style.cssText=`--bw:${r.width}px;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+  ov.appendChild(c);document.body.appendChild(ov);a.style.visibility='hidden';
+  const s=Math.min(H*.66/r.height,W*.4/r.width),dx=W/2-r.left,dy=(H-r.height*s)/2-r.top;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.classList.add('op');c.style.transform=`translate(${dx}px,${dy}px) scale(${s})`}));
+  /* then it rushes into the camera, aimed at the notes page, until the page fills the whole screen; only then does it fade into the subject */
+  const S=Math.max(W,H)/(r.width*.45),px=r.width*.02,py=r.height*.5;
+  setTimeout(()=>{c.style.transition='transform .62s cubic-bezier(.55,0,.85,.35)';c.style.filter='none';c.style.transform=`translate(${W/2-r.left-px*S}px,${H/2-r.top-py*S}px) scale(${S})`;setTimeout(()=>ov.classList.add("fade"),120)},860);
+  setTimeout(()=>{location.hash=href;scrollTo(0,0);setTimeout(()=>{ov.classList.add('out');a.style.visibility='';setTimeout(()=>{ov.remove();busy=false},560)},40)},1120);
+ },true)}
+/* top bar: logo pinned far left, buttons pinned far right, subject tabs in their own strip between them that scrolls
+   sideways (wheel or swipe) when there are too many, so a tab can never slide underneath the buttons */
+{const _rn2=renderNav;const tidyNav=()=>{if(!nav||nav.querySelector('.navtabs'))return;const tabs=[...nav.querySelectorAll(':scope > a.tab')];if(!tabs.length)return;
+  const s=document.createElement('span');s.className='navtabs';tabs[0].before(s);tabs.forEach(a=>s.appendChild(a));
+  const cur=s.querySelector('[aria-current]');if(cur&&s.scrollWidth>s.clientWidth)s.scrollLeft=cur.offsetLeft-s.clientWidth/2+cur.offsetWidth/2;
+  s.addEventListener('wheel',e=>{if(s.scrollWidth>s.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})};
+ renderNav=function(){const r=_rn2.apply(this,arguments);tidyNav();return r};tidyNav()}
+/* Progress page: "Subject breakdown" – one bar per subject on the shelf showing how much of its spec is green, amber, red or not rated yet */
+{const _pp=progressPage;progressPage=function(){const r=_pp.apply(this,arguments);try{
+  const keys=(typeof shelfKeys==='function'?shelfKeys():KEYS).filter(k=>SUBJ[k]&&SUBJ[k].spec);
+  const rows=keys.map(k=>{let n=0,re=0,am=0,gr=0;SUBJ[k].spec.forEach((s,i)=>s[1].forEach((p,j)=>{n++;const v=S.rag[k+'-'+i+'-'+j]||0;if(v==1)re++;else if(v==2)am++;else if(v==3)gr++}));
+   const pc=x=>n?100*x/n:0;return{k,n,re,am,gr,G:Math.round(pc(gr)),w:[pc(gr),pc(am),pc(re)]}});
+  if(!rows.length)return r;
+  const need=rows.slice().sort((a,b)=>(a.gr/a.n)-(b.gr/b.n)||(b.re-a.re))[0];
+  const heat=[...app.querySelectorAll('.sgrid>.panel')].find(p=>/Every day/.test((p.querySelector('h3')||{}).textContent||''));
+  const html=`<div class="panel sb-p"><h3>Subject breakdown</h3><p class="mute small sb-sub">How much of each spec you’ve rated. Most to do: <b>${esc(SUBJ[need.k].name)}</b>.</p>
+   <ul class="sb-l">${rows.map(o=>`<li><a href="#${o.k}" title="${esc(SUBJ[o.k].name)}: ${o.gr} green, ${o.am} amber, ${o.re} red, ${o.n-o.gr-o.am-o.re} not rated (of ${o.n} topics)"><span class="sb-n"><i style="background:var(${SUBJ[o.k].col})"></i>${esc(SUBJ[o.k].name)}</span><span class="sb-b" aria-hidden="true"><i style="width:${o.w[0]}%;background:var(--g)"></i><i style="width:${o.w[1]}%;background:var(--a)"></i><i style="width:${o.w[2]}%;background:var(--r)"></i></span><b>${o.G}%</b></a></li>`).join('')}</ul>
+   <p class="sb-key"><span><i style="background:var(--g)"></i>Green</span><span><i style="background:var(--a)"></i>Amber</span><span><i style="background:var(--r)"></i>Red</span><span><i style="background:var(--line)"></i>Not rated</span></p></div>`;
+  if(heat)heat.insertAdjacentHTML('afterend',html);
+ }catch(e){}return r}}
+/* interactive diagrams (Diagrams tab): after every redraw, pull apart axis labels that sit on top of each other (P* / Pm, Q* / Qm…)
+   and move any curve label that overlaps a line, a point or another label to the nearest clear spot */
+function dgTidy(svg){if(svg.dataset.tidy)return;try{if(!svg.getBBox().width)return}catch(e){return}svg.dataset.tidy=1;
+ const T=[...svg.querySelectorAll('text')],num=(t,a)=>+t.getAttribute(a)||0,bb=t=>{try{return t.getBBox()}catch(e){return null}};
+ const axT=T.filter(t=>(num(t,'y')<=18&&num(t,'x')<=20)||num(t,'y')>=280);
+ const xt=T.filter(t=>!axT.includes(t)&&Math.abs(num(t,'y')-276)<1);
+ const yt=T.filter(t=>!axT.includes(t)&&!xt.includes(t)&&t.getAttribute('text-anchor')==='end'&&num(t,'x')<=36);
+ const spread=(L,ax)=>{if(L.length<2)return;const it=L.map(t=>{const b=bb(t);return b&&{t,s:ax==='x'?b.x:b.y,l:ax==='x'?b.width:b.height,d:0}}).filter(Boolean).sort((a,b)=>a.s-b.s);
+  for(let pass=0;pass<12;pass++){let moved=false;for(let i=1;i<it.length;i++){const a=it[i-1],b=it[i],ov=(a.s+a.d+a.l+3)-(b.s+b.d);if(ov>0){a.d-=ov/2;b.d+=ov/2;moved=true}}if(!moved)break}
+  it.forEach(o=>{if(o.d)o.t.setAttribute(ax,(num(o.t,ax)+o.d).toFixed(1))})};
+ spread(xt,'x');spread(yt,'y');
+ const ov=(a,b,g=2)=>a&&b&&a.x<b.x+b.width+g&&b.x<a.x+a.width+g&&a.y<b.y+b.height&&b.y<a.y+a.height;
+ // a tick label under the x-axis title ("Quantity", "Tax rate") pushes the title down below the ticks
+ axT.filter(t=>num(t,'y')>=280).forEach(a=>{if(xt.some(x=>ov(bb(x),bb(a),3)))a.setAttribute('y',294)});
+ // a y-axis tick touching an x-axis tick at the origin moves up out of the way
+ yt.forEach(y=>{const b=bb(y);xt.forEach(x=>{const c=bb(x);if(ov(b,c,1))y.setAttribute('y',(num(y,'y')-(b.y+b.height-c.y)-2).toFixed(1))})});
+ const pts=[];svg.querySelectorAll('path,polyline,line,polygon').forEach(p=>{let L=0;try{L=p.getTotalLength()}catch(e){}for(let s=0;s<=L;s+=3){const q=p.getPointAtLength(s);pts.push([q.x,q.y])}});
+ svg.querySelectorAll('circle').forEach(c=>{const x=num(c,'cx'),y=num(c,'cy'),r=(num(c,'r')||4)+1;for(let a=0;a<6.3;a+=.8)pts.push([x+r*Math.cos(a),y+r*Math.sin(a)]);pts.push([x,y])});
+ const placed=[...axT,...xt,...yt].map(bb).filter(Boolean);
+ const hit=(b,dx,dy)=>{const x0=b.x+dx-1.5,x1=b.x+b.width+dx+1.5,y0=b.y+dy-1,y1=b.y+b.height+dy+1;let n=0;pts.forEach(q=>{if(q[0]>x0&&q[0]<x1&&q[1]>y0&&q[1]<y1)n++});
+  placed.forEach(o=>{const w=Math.min(x1,o.x+o.width)-Math.max(x0,o.x),h=Math.min(y1,o.y+o.height)-Math.max(y0,o.y);if(w>0&&h>0)n+=w*h/4});
+  if(x0<42||x1>358||y0<2||y1>262)n+=50;return n};
+ T.filter(t=>![...axT,...xt,...yt].includes(t)).forEach(t=>{const b=bb(t);if(!b)return;let best=[0,0],sc=hit(b,0,0);
+  if(sc>0)for(const r of[3,5,8,11,14,18,23,28])for(let a=0;a<16;a++){const dx=Math.round(r*Math.cos(a*Math.PI/8)*10)/10,dy=Math.round(r*Math.sin(a*Math.PI/8)*10)/10,s=hit(b,dx,dy)+r*.02;if(s<sc){sc=s;best=[dx,dy]}if(sc<.5)break}
+  if(best[0]||best[1]){t.setAttribute('x',(num(t,'x')+best[0]).toFixed(1));t.setAttribute('y',(num(t,'y')+best[1]).toFixed(1))}
+  placed.push({x:b.x+best[0],y:b.y+best[1],width:b.width,height:b.height})});
+ // grow the drawing area if anything still reaches past the edge
+ try{const c=svg.getBBox(),v=svg.viewBox.baseVal,x0=Math.min(v.x,Math.floor(c.x-3)),y0=Math.min(v.y,Math.floor(c.y-3)),x1=Math.max(v.x+v.width,Math.ceil(c.x+c.width+3)),y1=Math.max(v.y+v.height,Math.ceil(c.y+c.height+3));if(x0<v.x||y0<v.y||x1>v.x+v.width||y1>v.y+v.height)svg.setAttribute('viewBox',x0+' '+y0+' '+(x1-x0)+' '+(y1-y0))}catch(e){}}
+{const run=()=>document.querySelectorAll('#app svg.dg:not([data-tidy])').forEach(dgTidy);
+ new MutationObserver(()=>requestAnimationFrame(run)).observe(document.getElementById('app'),{childList:true,subtree:true})}
 
 function math(el){
 if(window.renderMathInElement){try{renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],macros:{'\\frac':'\\dfrac'},throwOnError:false})}catch(e){}}}
