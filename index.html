@@ -1270,6 +1270,8 @@ button.wl-ppt-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 :root.wl #app .flash .fc.wl-in-rm{animation:wl-fadein .2s ease both}
 @keyframes wl-fadein{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.wl-going>.wl-stamp{animation:none}}
+.at-chk{display:flex;gap:9px;align-items:center;margin:16px 0 4px;font-weight:700;font-size:14px;cursor:pointer}
+.at-chk input{width:18px;height:18px;accent-color:var(--acc);margin:0}
 @keyframes wl-stick{from{transform:translateY(-16px) rotate(calc(var(--r,0deg)*3)) scale(1.04)}to{transform:rotate(var(--r,0deg))}}
 @media (prefers-reduced-motion:reduce){.wl-n,.wl-card{animation:none}.wl-n,.wl-tab{transition:none}}
 @media (max-width:900px){.wl-wall{grid-template-columns:1fr}.wl-side{display:grid;gap:0}.wl-card{max-width:420px}}
@@ -9873,6 +9875,26 @@ function wlSwipeWire(k,pane){if(pane.dataset.wlsw===k)return;pane.dataset.wlsw=k
   if(e.type==='pointerup'&&Math.abs(d.dx)>110)grade(pane.dataset.wlsw,pane,d.dx>0?'2':'0');else{d.fc.style.transition='transform .25s ease';d.fc.style.transform='';setTimeout(()=>{d.fc.style.transition=''},260)}};
  pane.addEventListener('pointerup',end);pane.addEventListener('pointercancel',end)}
 {const _csw=cards;cards=function(k,pane){_csw(k,pane);if(pane)wlSwipeWire(k,pane)}}
+/* ---------- automatic revision time: active use of revision pages counts, no timer needed ---------- */
+// Counts seconds while a subject page (or daily challenge, mock, weak spots, mistake log) is open, the tab is visible,
+// and there has been a click, key, scroll or touch in the last 3 minutes. Saved into S.study like the timer, every 30 s.
+// Paused while the manual timer runs, so time is never counted twice.
+const AT={on(){try{return localStorage.getItem('revhub_auto')!=='off'}catch(e){return true}},set(b){try{b?localStorage.removeItem('revhub_auto'):localStorage.setItem('revhub_auto','off')}catch(e){}},last:Date.now(),acc:0,subj:null,tick:Date.now(),flushT:Date.now()};
+const AT_IDLE=180e3,AT_TOOLS=['daily','mock','weak','mistakes'];
+['pointerdown','pointermove','keydown','wheel','scroll','touchstart','input'].forEach(t=>addEventListener(t,()=>{AT.last=Date.now()},{passive:true,capture:true}));
+function atSubj(){const h=location.hash.slice(1).split(/[?&/]/)[0];if(!h)return null;if(KEYS.includes(h))return h;const b=h.split('-')[0];if(KEYS.includes(b))return b;return AT_TOOLS.includes(h)?'other':null}
+function atFlush(){const sec=Math.floor(AT.acc);if(sec<1||!AT.subj)return;AT.acc-=sec;if(!tmReady())return;
+ const d=today();S.study=S.study||{};const day=S.study[d]||(S.study[d]={});day[AT.subj]=(day[AT.subj]||0)+sec;save();pubSoon()}
+setInterval(()=>{const n=Date.now(),dt=Math.min(5,Math.max(0,(n-AT.tick)/1000)),s=atSubj(),v=TM.get();AT.tick=n;
+ if(s!==AT.subj){atFlush();AT.acc=0;AT.subj=s}
+ if(s&&AT.on()&&!document.hidden&&!(v&&v.run)&&n-AT.last<AT_IDLE)AT.acc+=dt;
+ if(n-AT.flushT>30e3){AT.flushT=n;atFlush()}},1000);
+addEventListener('visibilitychange',()=>{if(document.hidden)atFlush()});addEventListener('pagehide',()=>atFlush());
+{const _spA=studyPage;studyPage=function(...a){_spA.apply(this,a);
+ const l=app.querySelector('.hero .lede');if(l)l.textContent='Time you spend actively revising on the site now counts by itself, by subject. Use the timer for revision away from the site, like a textbook or a paper exam.';
+ const tp=document.getElementById('tm-clock')?.closest('.panel');if(tp&&!document.getElementById('at-on')){
+  tp.insertAdjacentHTML('beforeend','<label class="at-chk"><input type="checkbox" id="at-on"> Count time on revision pages automatically</label><p class="mute small">It counts while you use notes, flashcards, quizzes, past papers and other subject pages, and stops after 3 minutes with no clicks, scrolling or typing. It pauses while the timer runs, so nothing is counted twice.</p>');
+  const c=document.getElementById('at-on');c.checked=AT.on();c.onchange=()=>{atFlush();AT.set(c.checked)}}}}
 const WL_PG=/^#(?!home($|[?/&]))./;
 {const _wr=route;route=function(){const r=document.documentElement,p=WL_PG.test(location.hash);r.classList.remove('wl','wlp');if(p)r.classList.add('wl','wlp');_wr()}}
 
