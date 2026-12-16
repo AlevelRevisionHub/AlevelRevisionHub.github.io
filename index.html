@@ -1272,6 +1272,14 @@ button.wl-ppt-c:hover{outline:2px solid var(--ink);outline-offset:1px}
 @media (prefers-reduced-motion:reduce){.wl-going>.wl-stamp{animation:none}}
 .at-chk{display:flex;gap:9px;align-items:center;margin:16px 0 4px;font-weight:700;font-size:14px;cursor:pointer}
 .at-chk input{width:18px;height:18px;accent-color:var(--acc);margin:0}
+/* ---------- wall: R/A/G buttons show which one is picked ---------- */
+:root.wl #app .rag button[data-v="1"][aria-pressed=true]{background:var(--r)!important;color:#fff!important;border-color:var(--r)!important;box-shadow:0 3px 0 #9c3a33!important}
+:root.wl #app .rag button[data-v="2"][aria-pressed=true]{background:var(--a)!important;color:#2a1f18!important;border-color:var(--a)!important;box-shadow:0 3px 0 #a87420!important}
+:root.wl #app .rag button[data-v="3"][aria-pressed=true]{background:var(--g)!important;color:#fff!important;border-color:var(--g)!important;box-shadow:0 3px 0 #2b6f4a!important}
+/* ---------- wall: diagram note for the other diagrams, and search jump ---------- */
+:root.wl #app .wl-dg2 .dg-info{display:none}
+:root.wl #app .topic.wl-found{scroll-margin-top:96px;border-radius:12px;outline:2.5px solid color-mix(in srgb,#ffe066 75%,transparent);outline-offset:6px}
+mark.wl-mk{background:light-dark(#ffe066,color-mix(in srgb,#ffe066 45%,transparent));color:inherit;border-radius:3px;padding:0 2px}
 @keyframes wl-stick{from{transform:translateY(-16px) rotate(calc(var(--r,0deg)*3)) scale(1.04)}to{transform:rotate(var(--r,0deg))}}
 @media (prefers-reduced-motion:reduce){.wl-n,.wl-card{animation:none}.wl-n,.wl-tab{transition:none}}
 @media (max-width:900px){.wl-wall{grid-template-columns:1fr}.wl-side{display:grid;gap:0}.wl-card{max-width:420px}}
@@ -5307,14 +5315,14 @@ function searchPage(){setTone(null);
    sj.cards.forEach(c=>{if(hit(c[0]+' '+c[1]))cd.push(c)});
    const n=nt.length+fm.length+cd.length;total+=n;if(!n)return'';
    return`<section class="gs-s"><h2><span class="dot" style="background:var(${sj.col})"></span> ${sj.name} <span class="mute small">${n} result${n>1?'s':''}</span></h2>
-   ${nt.length?`<h4>Notes</h4><div class="gs-l">${nt.slice(0,8).map(([i,j,p,sec])=>`<a class="gs-i" href="#${k}-notes" data-go="n|${k}|${i}"><b>${esc(p)}</b><small>${esc(sec.replace(/^[\d.]+\s*·\s*/,''))} · ${esc(snip(note(k,i,j),terms[0]))}</small></a>`).join('')}${nt.length>8?`<a class="gs-more" href="#${k}-notes" data-ns="${k}">See all ${nt.length} matching topics in ${sj.name} notes →</a>`:''}</div>`:''}
+   ${nt.length?`<h4>Notes</h4><div class="gs-l">${nt.slice(0,8).map(([i,j,p,sec])=>`<a class="gs-i" href="#${k}-notes" data-go="n|${k}|${i}" data-pt="${j}"><b>${esc(p)}</b><small>${esc(sec.replace(/^[\d.]+\s*·\s*/,''))} · ${esc(snip(note(k,i,j),terms[0]))}</small></a>`).join('')}${nt.length>8?`<a class="gs-more" href="#${k}-notes" data-ns="${k}">See all ${nt.length} matching topics in ${sj.name} notes →</a>`:''}</div>`:''}
    ${fm.length?`<h4>Formulas</h4><div class="gs-f">${fm.slice(0,6).map(([g,f])=>`<a class="gs-i" href="#${k}-formulas" data-fs="1"><b>${esc(f[0])}</b><span class="gs-tex">\\(${esc(f[1])}\\)</span></a>`).join('')}</div>`:''}
    ${cd.length?`<h4>Flashcards</h4><div class="gs-l">${cd.slice(0,6).map(c=>`<details class="gs-c"><summary>${esc(c[0])}</summary><div>${esc(c[1])}</div></details>`).join('')}${cd.length>6?`<p class="mute small">and ${cd.length-6} more cards</p>`:''}</div>`:''}</section>`}).join('');
   cnt.textContent=total?`${total} result${total>1?'s':''} for “${raw}”`:'';
   out.innerHTML=html||`<p class="mute">Nothing matches “${esc(raw)}”. Try a shorter word or check the spelling.</p>`;math(out)};
  let t;inp.oninput=()=>{clearTimeout(t);t=setTimeout(run,180)};run();inp.focus();
  out.onclick=e=>{const a=e.target.closest('a');if(!a)return;const q=inp.value.trim();
-  if(a.dataset.go)goTo(a.dataset.go);if(a.dataset.ns){st.nsearch=q}if(a.dataset.fs){st.search=q}}}
+  if(a.dataset.go){goTo(a.dataset.go);const g=a.dataset.go.split("|");if(a.dataset.pt!=null)st.gsJump={k:g[1],i:+g[2],j:+a.dataset.pt,q}}if(a.dataset.ns){st.nsearch=q}if(a.dataset.fs){st.search=q}}}
 addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.matches('input,textarea,select')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();location.hash='search'}});
 
 /* ---------- grade estimates (June 2026 boundaries: AQA notional component boundaries, OCR component boundaries) ---------- */
@@ -9895,6 +9903,27 @@ addEventListener('visibilitychange',()=>{if(document.hidden)atFlush()});addEvent
  const tp=document.getElementById('tm-clock')?.closest('.panel');if(tp&&!document.getElementById('at-on')){
   tp.insertAdjacentHTML('beforeend','<label class="at-chk"><input type="checkbox" id="at-on"> Count time on revision pages automatically</label><p class="mute small">It counts while you use notes, flashcards, quizzes, past papers and other subject pages, and stops after 3 minutes with no clicks, scrolling or typing. It pauses while the timer runs, so nothing is counted twice.</p>');
   const c=document.getElementById('at-on');c.checked=AT.on();c.onchange=()=>{atFlush();AT.set(c.checked)}}}}
+/* ---------- wall: "What just happened?" note for every economics diagram ---------- */
+function wlDg2Note(){const D=st.dg,G=D&&DG2[D.m],n=document.getElementById('wl-dgn');if(!G||!n)return;const V=(D.v||{})[D.m]||{},info=G.draw(V)[1];
+ const L=D.last&&D.last.m===D.m?G.c.find(c=>c.k===D.last.k):null;let lead='This is the starting diagram. Change something on the left to see what happens.';
+ if(L){if(L.o){const o=L.o.find(x=>x[0]===V[L.k]);lead='Now showing: '+(o?o[1]:'')+'.'}else lead=L.l+' is now '+L.fm(V[L.k])+'.'}
+ n.querySelector('.wl-dgn-a').textContent=lead+' '+info;const t=n.querySelector('.wl-dgn-t');t.textContent='In the exam: '+G.tip;t.hidden=false}
+{const _dt2=diagramTab;diagramTab=function(k,pane){_dt2(k,pane);const D=st.dg;if(!D||!DG2[D.m]||pane.querySelector('#wl-dgn'))return;const ps=pane.querySelectorAll('.sk-g > .panel');if(ps.length<2)return;
+ const p2=ps[1],h4=[...p2.querySelectorAll('h4')].pop();if(h4){const nx=h4.nextElementSibling;h4.remove();if(nx&&nx.matches('p.small'))nx.remove()}
+ const col=document.createElement('div');col.className='wl-skcol';p2.before(col);col.append(p2);
+ col.insertAdjacentHTML('beforeend','<div class="wl-dgn" id="wl-dgn" role="status" aria-live="polite"><h3>What just happened?</h3><p class="wl-dgn-a"></p><p class="wl-dgn-t"></p></div>');pane.classList.add('wl-dg2');wlDg2Note();
+ if(!pane.dataset.wldg2){pane.dataset.wldg2=1;const mark=e=>{const el=e.target.closest('[data-k]'),d=st.dg;if(el&&d&&DG2[d.m]){d.last={m:d.m,k:el.dataset.k};setTimeout(wlDg2Note,0)}};
+  pane.addEventListener('input',mark);pane.addEventListener('change',mark);pane.addEventListener('click',e=>{if(e.target.closest('#dg-reset')&&st.dg)st.dg.last=null},true)}}}
+
+/* ---------- wall: jump to (and highlight) the topic picked in Search ---------- */
+function wlMark(root,terms){const ts=terms.filter(t=>t.length>1).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));if(!ts.length)return;const re=new RegExp('('+ts.join('|')+')','gi'),nodes=[];
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.katex,.rag,button,script,style,mark')?NodeFilter.FILTER_REJECT:re.test(n.nodeValue)?(re.lastIndex=0,NodeFilter.FILTER_ACCEPT):NodeFilter.FILTER_SKIP});
+ while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(re).forEach((s,x)=>{if(!s)return;if(x%2){const m=document.createElement('mark');m.className='wl-mk';m.textContent=s;f.append(m)}else f.append(document.createTextNode(s))});n.replaceWith(f)})}
+{const _ntJ=notes;notes=function(k,pane){_ntJ(k,pane);const J=st.gsJump;if(!J||J.k!==k)return;st.gsJump=null;
+ setTimeout(()=>{const b=pane.querySelector(`.rag button[data-id="${k}-${J.i}-${J.j}"]`),tp=b&&b.closest('.topic');if(!tp)return;
+  tp.querySelectorAll('details').forEach(d=>d.open=true);wlMark(tp,String(J.q||'').toLowerCase().split(/\s+/));tp.classList.add('wl-found');
+  tp.scrollIntoView({block:'start',behavior:WL_RM.matches?'auto':'smooth'});tp.classList.remove('wl-flash');void tp.offsetWidth;tp.classList.add('wl-flash')},120)}}
 const WL_PG=/^#(?!home($|[?/&]))./;
 {const _wr=route;route=function(){const r=document.documentElement,p=WL_PG.test(location.hash);r.classList.remove('wl','wlp');if(p)r.classList.add('wl','wlp');_wr()}}
 
