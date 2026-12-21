@@ -1300,6 +1300,11 @@ details.fulln[open]>summary::before,details.nt details.fulln[open]>summary::befo
 .fn-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:16px -14px 0;padding:10px 14px;border-top:2px dashed var(--line,#bbb);font-weight:700;font-size:14px}
 .fn-end span::before{content:'■ ';opacity:.6}
 :root.wl #app .fn-close,.fn-close{border:1.5px solid var(--ink)!important;background:transparent!important;color:var(--ink)!important;border-radius:999px!important;padding:5px 12px!important;font:700 13px/1.2 Nunito,sans-serif!important;cursor:pointer;box-shadow:none!important;transform:none!important;min-height:0!important}
+.yr{font-size:.72em;font-weight:700;opacity:.62;white-space:nowrap;letter-spacing:.01em}
+.yr-f{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin-left:10px}.yr-f .chip{min-height:34px;padding:0 12px}
+.yr-row{margin:10px 0 4px}.yr-row .yr-f{margin-left:0}
+.vids{margin:14px 0 4px;padding:12px 14px;border:1.5px solid var(--line,rgba(0,0,0,.15));border-radius:12px}
+.vids-h{margin:0 0 6px;font-weight:700;font-size:.92em}.vids ul{margin:0 0 6px;padding-left:18px}.vids li{margin:3px 0}.vids-more{font-size:.86em}
 @keyframes wl-stick{from{transform:translateY(-16px) rotate(calc(var(--r,0deg)*3)) scale(1.04)}to{transform:rotate(var(--r,0deg))}}
 @media (prefers-reduced-motion:reduce){.wl-n,.wl-card{animation:none}.wl-n,.wl-tab{transition:none}}
 @media (max-width:900px){.wl-wall{grid-template-columns:1fr}.wl-side{display:grid;gap:0}.wl-card{max-width:420px}}
@@ -5784,7 +5789,7 @@ const note=(k,i,j)=>noteRaw(k,i,j).replace(/\*\*/g,'');
 function bullets(t){const toks=[];const s=t.replace(/\\\(.+?\\\)/g,m=>{toks.push(m);return'\u0000'+(toks.length-1)+'\u0001'});
  return s.split(/(?<!\be\.g\.)(?<!\bi\.e\.)(?<=[.!?])\s+(?=[A-Z0-9“"(\u0000])/).map(p=>p.replace(/\u0000(\d+)\u0001/g,(m,i)=>toks[+i]))}
 const nbLi=b=>{const m=b.match(/^(Exam tip|Common mistake):\s*/),t=esc(m?b.slice(m[0].length):b).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');return m?`<li class="${m[1]=='Exam tip'?'nb-tip':'nb-warn'}"><b>${m[1]}:</b> ${t}</li>`:`<li>${t}</li>`};
-const noteHTML=(k,i,j)=>`<ul class="nb">${bullets(noteRaw(k,i,j)).map(nbLi).join('')}</ul>${graphsHTML(k,i,j)}${fullHTML(k,i,j)}`;
+const noteHTML=(k,i,j)=>`<ul class="nb">${bullets(noteRaw(k,i,j)).map(nbLi).join('')}</ul>${graphsHTML(k,i,j)}${vidHTML(k,i,j)}${fullHTML(k,i,j)}`;
 const ALLK=Object.keys(SUBJ),KEYS=ALLK.slice(),TABS=[['','Checklist'],['notes','Notes'],['formulas','Formulas'],['cards','Flashcards'],['quiz','Quiz'],['skills','Exam skills'],['diagrams','Diagrams','economics'],['practicals','Practicals',k=>!!PRACT[k]],['evidence','Evidence',k=>!!EVID[k]],['nea','Coursework',k=>!!NEA[k]],['papers','Past papers']];
 const INT=[0,1,3,7,14,30];
 const blank=()=>({rag:{},cards:{},quiz:{},exam:{},papers:{},custom:{},profile:null});
@@ -6165,11 +6170,12 @@ function barIn(k,i){const all=SUBJ[k].spec[i][1].map((p,j)=>S.rag[k+'-'+i+'-'+j]
 function hero(k){const s=stats(k),a=document.getElementById('h-sec'),b=document.getElementById('h-red');if(a)a.firstChild.textContent=Math.round(100*s.g/s.n)+'%';if(b)b.firstChild.textContent=s.r}
 function checklist(k,pane){
  const sp=SUBJ[k].spec,f=st.filter;
- pane.innerHTML=`<div class="tools"><span class="mute" style="margin-right:6px">Show</span>${[['all','All'],['0','Unrated'],['1','Red'],['2','Amber'],['3','Green']].map(x=>`<button class="chip" data-f="${x[0]}" aria-pressed="${f===x[0]}">${x[1]}</button>`).join('')}<button id="xall" style="margin-left:auto">Open all notes</button></div><p class="mute" style="margin:-6px 0 16px;font-size:14px">Click a topic to read its notes, then rate how confident you feel.</p>`+
- sp.map((s,i)=>{const pts=s[1].map((p,j)=>[p,j,S.rag[k+'-'+i+'-'+j]||0]).filter(x=>f==='all'||String(x[2])===f);if(!pts.length)return'';
-  return`<details class="sec" open><summary>${esc(s[0])}<span class="bar" data-sec="${i}" aria-hidden="true" style="background:${barIn(k,i)}"></span></summary>${pts.map(([p,j,v])=>`<div class="pt"><details class="nt"><summary>${esc(p)}</summary><div class="note">${noteHTML(k,i,j)}</div></details><div class="rag" role="group" aria-label="Confidence">${[[1,'R'],[2,'A'],[3,'G']].map(b=>`<button data-id="${k}-${i}-${j}" data-v="${b[0]}" aria-pressed="${v==b[0]}" aria-label="${['','Red','Amber','Green'][b[0]]}">${b[1]}</button>`).join('')}</div></div>`).join('')}</details>`}).join('')||`<p class="empty mute">No topics match this filter.</p>`;
+ pane.innerHTML=`<div class="tools"><span class="mute" style="margin-right:6px">Show</span>${[['all','All'],['0','Unrated'],['1','Red'],['2','Amber'],['3','Green']].map(x=>`<button class="chip" data-f="${x[0]}" aria-pressed="${f===x[0]}">${x[1]}</button>`).join('')}${yrChips()}<button id="xall" style="margin-left:auto">Open all notes</button></div><p class="mute" style="margin:-6px 0 16px;font-size:14px">Click a topic to read its notes, then rate how confident you feel.</p>`+
+ sp.map((s,i)=>{const pts=s[1].map((p,j)=>[p,j,S.rag[k+'-'+i+'-'+j]||0]).filter(x=>(f==='all'||String(x[2])===f)&&yrShow(k,i,x[1]));if(!pts.length)return'';
+  return`<details class="sec" open><summary>${esc(s[0])}<span class="bar" data-sec="${i}" aria-hidden="true" style="background:${barIn(k,i)}"></span></summary>${pts.map(([p,j,v])=>`<div class="pt"><details class="nt"><summary>${esc(p)}${yrTag(k,i,j)}</summary><div class="note">${noteHTML(k,i,j)}</div></details><div class="rag" role="group" aria-label="Confidence">${[[1,'R'],[2,'A'],[3,'G']].map(b=>`<button data-id="${k}-${i}-${j}" data-v="${b[0]}" aria-pressed="${v==b[0]}" aria-label="${['','Red','Amber','Green'][b[0]]}">${b[1]}</button>`).join('')}</div></div>`).join('')}</details>`}).join('')||`<p class="empty mute">No topics match this filter.</p>`;
  pane.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.f){st.filter=b.dataset.f;return checklist(k,pane)}
+  if(b.dataset.yr){S.yrF=b.dataset.yr;save();return checklist(k,pane)}
   if(b.id==='xall'){const open=!b.dataset.open;pane.querySelectorAll('details.nt').forEach(d=>d.open=open);b.dataset.open=open?'1':'';b.textContent=open?'Close all notes':'Open all notes';return}
   if(b.dataset.id){const v=+b.dataset.v,id=b.dataset.id;const was=S.rag[id];S.rag[id]=S.rag[id]==v?0:v;if(S.rag[id]==3&&was!=3)act('g');save();
    b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(S.rag[id]==+x.dataset.v)));
@@ -6180,20 +6186,21 @@ function checklist(k,pane){
 function notes(k,pane){
  const sp=SUBJ[k].spec;st.ch=st.ch||{};
  const code=s=>(s.match(/^([\d.]+)\s*·\s*/)||[])[1]||'',name=s=>s.replace(/^[\d.]+\s*·\s*/,'');
- pane.innerHTML=`<div class="reader"><aside class="toc"><input type="search" id="ns" placeholder="Search all notes" value="${esc(st.nsearch||'')}" aria-label="Search notes"><div class="toc-list" id="tl"></div></aside><article class="page" id="pg"></article></div>`;
+ pane.innerHTML=`<div class="reader"><aside class="toc"><input type="search" id="ns" placeholder="Search all notes" value="${esc(st.nsearch||'')}" aria-label="Search notes"><div class="yr-row" id="yrr">${yrChips()}</div><div class="toc-list" id="tl"></div></aside><article class="page" id="pg"></article></div>`;
  const tl=document.getElementById('tl'),pg=document.getElementById('pg');
  const rag=(id)=>{const v=S.rag[id]||0;return`<div class="rag" role="group" aria-label="Confidence">${[[1,'R'],[2,'A'],[3,'G']].map(b=>`<button data-id="${id}" data-v="${b[0]}" aria-pressed="${v==b[0]}" aria-label="${['','Red','Amber','Green'][b[0]]}">${b[1]}</button>`).join('')}</div>`};
- const topic=(i,j)=>`<div class="topic"><div class="topic-h"><h3>${esc(sp[i][1][j])}</h3>${rag(k+'-'+i+'-'+j)}</div>${noteHTML(k,i,j)}</div>`;
- const drawToc=()=>{const ch=st.ch[k]||0,q=(st.nsearch||'').trim();
-  tl.innerHTML=sp.map((s,i)=>`<button class="tc${i===ch&&!q?' on':''}" data-ch="${i}"><span>${esc(name(s[0]))}</span><span class="tc-b" data-sec="${i}" style="background:${barIn(k,i)}"></span></button>`).join('')};
+ const vis=i=>sp[i][1].some((p,j)=>yrShow(k,i,j)),fixCh=()=>{const c=st.ch[k]||0;if(!vis(c)){const v=sp.findIndex((s,i)=>vis(i));if(v>=0)st.ch[k]=v}};
+ const topic=(i,j)=>`<div class="topic"><div class="topic-h"><h3>${esc(sp[i][1][j])}${yrTag(k,i,j)}</h3>${rag(k+'-'+i+'-'+j)}</div>${noteHTML(k,i,j)}</div>`;
+ const drawToc=()=>{fixCh();const ch=st.ch[k]||0,q=(st.nsearch||'').trim();
+  tl.innerHTML=sp.map((s,i)=>!vis(i)?'':`<button class="tc${i===ch&&!q?' on':''}" data-ch="${i}"><span>${esc(name(s[0]))}</span><span class="tc-b" data-sec="${i}" style="background:${barIn(k,i)}"></span></button>`).join('')};
  const drawPage=()=>{if(st.blurt&&st.blurt.k===k)return blurtView(k,pg,()=>{drawToc();drawPage()});const ch=st.ch[k]||0,q=(st.nsearch||'').trim().toLowerCase();
-  if(q){const res=[];sp.forEach((s,i)=>s[1].forEach((p,j)=>{if((p+' '+note(k,i,j)).toLowerCase().includes(q))res.push([i,j])}));
+  if(q){const res=[];sp.forEach((s,i)=>s[1].forEach((p,j)=>{if(yrShow(k,i,j)&&(p+' '+note(k,i,j)).toLowerCase().includes(q))res.push([i,j])}));
    pg.innerHTML=`<p class="hand">Search results</p><h2>${res.length} topic${res.length===1?'':'s'} match “${esc(st.nsearch.trim())}”</h2>`+(res.length?res.map(([i,j])=>`<p class="from">${esc(name(sp[i][0]))}</p>${topic(i,j)}`).join(''):`<p class="pg-empty">Try another word, or clear the search to browse by chapter.</p>`)}
-  else{const s=sp[ch],c=code(s[0]);
+  else{const s=sp[ch],c=code(s[0]);let pv=ch-1;while(pv>=0&&!vis(pv))pv--;let nx=ch+1;while(nx<sp.length&&!vis(nx))nx++;if(nx>=sp.length)nx=-1;
    const bl=(S.blurt||{})[k+'-'+ch];
    pg.innerHTML=`<p class="hand">Chapter ${ch+1} of ${sp.length}${c?' · spec '+esc(c):''}</p><h2>${esc(name(s[0]))}</h2><div class="pg-bar" data-sec="${ch}" style="background:${barIn(k,ch)}"></div>
-   <div class="pg-act"><button class="small-btn" data-blurt="${ch}">🧠 Blurt this chapter</button><button class="small-btn" data-print="${ch}">🖨 Print chapter</button>${bl?`<span class="mute small">Last blurt: ${bl.got}/${bl.n} remembered</span>`:''}</div>${s[1].map((p,j)=>topic(ch,j)).join('')}
-   <div class="pg-nav">${ch>0?`<button data-go="${ch-1}">← ${esc(name(sp[ch-1][0]))}</button>`:'<span></span>'}${ch<sp.length-1?`<button class="btn-p" data-go="${ch+1}">${esc(name(sp[ch+1][0]))} →</button>`:''}</div>`}
+   <div class="pg-act"><button class="small-btn" data-blurt="${ch}">🧠 Blurt this chapter</button><button class="small-btn" data-print="${ch}">🖨 Print chapter</button>${bl?`<span class="mute small">Last blurt: ${bl.got}/${bl.n} remembered</span>`:''}</div>${s[1].map((p,j)=>yrShow(k,ch,j)?topic(ch,j):'').join('')}
+   <div class="pg-nav">${pv>=0?`<button data-go="${pv}">← ${esc(name(sp[pv][0]))}</button>`:'<span></span>'}${nx>=0?`<button class="btn-p" data-go="${nx}">${esc(name(sp[nx][0]))} →</button>`:''}</div>`}
   math(pg)};
  const go=i=>{st.blurt=null;st.ch[k]=i;st.nsearch='';document.getElementById('ns').value='';drawToc();drawPage();const y=pane.getBoundingClientRect().top+scrollY-80;if(scrollY>y)scrollTo(0,y)};
  tl.onclick=e=>{const b=e.target.closest('button[data-ch]');if(b)go(+b.dataset.ch)};
@@ -6204,6 +6211,7 @@ function notes(k,pane){
   if(b.dataset.id){const v=+b.dataset.v,id=b.dataset.id,i=+id.split('-')[1];const was=S.rag[id];S.rag[id]=S.rag[id]==v?0:v;if(S.rag[id]==3&&was!=3)act('g');save();
    b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(S.rag[id]==+x.dataset.v)));
    pane.querySelectorAll(`[data-sec="${i}"]`).forEach(el=>el.style.background=barIn(k,i));hero(k)}};
+ document.getElementById('yrr').onclick=e=>{const b=e.target.closest('button[data-yr]');if(!b)return;S.yrF=b.dataset.yr;save();document.getElementById('yrr').innerHTML=yrChips();drawToc();drawPage()};
  let tm;document.getElementById('ns').oninput=e=>{st.nsearch=e.target.value;clearTimeout(tm);tm=setTimeout(()=>{drawToc();drawPage()},200)};
  drawToc();drawPage();
 }
@@ -11389,6 +11397,112 @@ function jumpBar(){const app=document.getElementById('app');if(!app)return;
  jumpBar()}}
 {const _sp=studyPage;studyPage=function(){_sp.apply(this,arguments);jumpBar();clearTimeout(st.jumpT);st.jumpT=setTimeout(()=>{if(location.hash==='#study')jumpBar()},900)}}
 
+/* ---------- Year 1 / Year 2 tags. One string per section, one letter per topic: 1, 2 or b (both years). A shorter string repeats its last letter. */
+const YR={
+ physics:['1','1','1','1','1','2','2','2','2','1b2'],
+ economics:['1','2','1','111112','1222b22','2','2','11111221','1','1','111121','222b22','1b21','2','b'],
+ maths:['1112','111122b','112','12222','1221222','1','1b22bb','bb2222','2','b1b','11b11212b','111b1222','2'],
+ psychology:['1','1','1','1','1111222','2','11111b1b2','2','2','2','2','2','2','2','2','2','2','b'],
+ biology:['b','1','1','1','1','1','1','1','1','1','1','1','1','2','2','2','2','2','2','2','2','2','2','2','2','b'],
+ chemistry:['b','1','1','1','2','2'],
+ business:['1','1','1','1','1','1','2','2','2','2'],
+ sociology:['1','1','1','2','1','2','2','b'],
+ history:['1','1','2','2','1','1','2','2','bbb2'],
+ englit:['1','1','1','2','bb2'],
+ geography:['1','1','2','2','1','2','b2'],
+ compsci:['1b11','bbb1b','b','b','1','1','b21b','21b22','2'],
+ politics:['1','1','1','2','2','2','2','b'],
+ chemaqa:['1','2','111222','1','2'],
+ bioaqa:['1','1','1','1','2','2','2','2'],
+ phyocr:['b','1','1','1','2','2'],
+ matedx:['b11b2b','bbb2','1bb2b','11bbb','1bb2'],
+ matqa:['b11b2b','bbb2','1bb2b','11bbb','1bb2'],
+ psyocr:['1','1','1','b','2'],
+ furthermaths:['b12b11','1b2b2b','2','112b212','b1212'],
+ rs:['111111222','111111222','1111112222'],
+ law:['1','122212222','11221','2','2'],
+ fmmei:['b12b11','bb1b2','b2','11111222','11111222','b','b','b'],
+ ecoedx:['1','1','2','2'],
+ csaqa:['b21','b','1b222','b11','1b22'],
+ englang:['1','2','1','2','2b22']
+};
+function yrOf(k,i,j){const s=(YR[k]||[])[i];if(!s)return'';return s[j]||s[s.length-1]}
+function yrTag(k,i,j){const y=yrOf(k,i,j);if(!y)return'';const t=y==='b'?'Y1 & Y2':'Y'+y;return` <span class="yr yr${y}" title="${y==='b'?'Taught across Year 1 and Year 2':'Year '+y+' content'}">(${t})</span>`}
+function yrShow(k,i,j){const f=S.yrF||'all';if(f==='all')return true;const y=yrOf(k,i,j);return!y||y==='b'||y===f}
+function yrChips(){const f=S.yrF||'all';return`<span class="yr-f" role="group" aria-label="Show topics by year"><span class="mute">Year</span>${[['all','Both'],['1','Y1'],['2','Y2']].map(x=>`<button type="button" class="chip" data-yr="${x[0]}" aria-pressed="${f===x[0]}">${x[1]}</button>`).join('')}</span>`}
+
+/* ---------- TLMaths video lessons for OCR MEI Maths (key 'maths'). [section][topic] = [[videoId, title], ...], TLMaths page path */
+const TLV={
+'0-0':[['_REBwAie_Tk','A1-06 Introducing proof by deduction'],'as-only/a-proof/a1-proof'],
+'0-1':[['1amtOenZEwU','A1-04 Introducing proof by exhaustion'],'as-only/a-proof/a1-proof'],
+'0-2':[['Q9esB3ZSAPc','A1-08 Introducing disproof by counter-example'],'as-only/a-proof/a1-proof'],
+'0-3':[['67vevv_5PTM','A1-10 Introducing proof by contradiction'],'2nd-year-only/a-proof/a1-proof'],
+'1-0':[['HlPnLOPmapE','B1-01 The laws of indices'],['mXhqvQybskw','B2-01 Introducing and simplifying surds'],'as-only/b-algebra-functions/b2-surds'],
+'1-1':[['bURDMR3JiFI','B3-08 Completing the square'],['PUo0zoEdHl8','B3-17 Using the discriminant'],'as-only/b-algebra-functions/b3-quadratics'],
+'1-2':[['aSId_Kgjzfg','B4-03 One linear and one quadratic equation'],['_ODyxUiPUW0','B5-01 Inequalities and set notation'],'as-only/b-algebra-functions/b5-inequalities'],
+'1-3':[['lyMwX8_QZIc','B6-11 Introducing the factor theorem'],['Q3Kbp-NWe4Y','B6-06 Polynomial long division'],'as-only/b-algebra-functions/b6-polynomials'],
+'1-4':[['0Qdf8lYpWng','B10-03 Introducing partial fractions'],'2nd-year-only/b-algebra-functions/b10-algebraic-fractions'],
+'1-5':[['Kc-fVGvPRQg','B8-02 Domain and range of a function'],['PFyN9_DI95U','B8-11 Inverse functions'],'2nd-year-only/b-algebra-functions/b8-functions'],
+'1-6':[['dKL6Tw6X4Io','B9-01 Graph transformations'],['sWlo7qZPFsw','B7-05 Introducing the modulus function'],'2nd-year-only/b-algebra-functions/b9-graph-transformations'],
+'2-0':[['c0JP8SVmKMY','C1-00 Introducing coordinate geometry'],'as-only/c-coordinate-geometry/c1-coordinate-geometry'],
+'2-1':[['G6C0lbELl2Y','C2-01 The equation of a circle'],'as-only/c-coordinate-geometry/c2-circles'],
+'2-2':[['Y0egyRdVWL8','C3-01 Introducing parametric equations'],'2nd-year-only/c-coordinate-geometry/c3-parametric-equations'],
+'3-0':[['Bw-9_Rq2bp4','D1-01 Pascal’s triangle and nCr'],['Tmr5Ehmnkuk','D1-08 Expanding (1+x)^n'],'as-only/d-sequences-series/d1-binomial-expansion'],
+'3-1':[['orkTMVDJios','D1-21 First four terms of (1+x)^(−1)'],['9jHo7X-_1As','D1-26 Range of validity'],'2nd-year-only/d-sequences-series/d1-binomial-expansion'],
+'3-2':[['A3_bVGyzoe4','D4-01 Arithmetic sequences'],['7zDVw3DHXOA','D4-06 Arithmetic series'],'2nd-year-only/d-sequences-series/d4-arithmetic-sequences'],
+'3-3':[['QX1QjCsdPug','D5-01 Geometric sequences'],['Ud0vZp7RPx4','D5-08 Sum to infinity'],'2nd-year-only/d-sequences-series/d5-geometric-sequences'],
+'3-4':[['wkdMcYfknw8','D3-01 Sigma notation'],['TZbZtm-WT_o','D2-02 Recurrence relations'],'2nd-year-only/d-sequences-series/d2-sequences'],
+'4-0':[['Kvxoa97K1GQ','E1-08 Using the sine rule'],['fD-2lg5w7oI','E1-11 Using the cosine rule'],'as-only/e-trigonometry/e1-trigonometry'],
+'4-1':[['nzGDeZS2FF0','E1-15 Introducing radians'],['GARPV9zxse8','E1-19 Sector area in radians'],'2nd-year-only/e-trigonometry/e1-trigonometry'],
+'4-2':[['I8WYe64BTQM','E2-01 Small-angle approximations'],'2nd-year-only/e-trigonometry/e2-small-angle-approximation'],
+'4-3':[['PHARBTwF89k','E3-01 Sketching sin, cos and tan'],['0amNVKUqgns','E7-01 Solving sin(x) = 1/2'],'as-only/e-trigonometry/e7-trig-equations'],
+'4-4':[['zXRy32ahN94','E4-01 Introducing cosec, sec and cot'],['YPgh0UVydR8','E4-08 Introducing arcsin(x)'],'2nd-year-only/e-trigonometry/e4-further-trigonometry'],
+'4-5':[['KaxRZkO0aPY','E6-01 Proving the compound angle formulae'],['9GmeJEPTXJo','E6-11 Double angle formulae'],'2nd-year-only/e-trigonometry/e6-compound-angles-equivalent-forms'],
+'4-6':[['Nfyfp0dP9io','E6-16 Writing a cosθ + b sinθ as R cos(θ − α)'],'2nd-year-only/e-trigonometry/e6-compound-angles-equivalent-forms'],
+'5-0':[['F492MeO74fE','F3-01 Introducing logarithms'],['M3TVZT05XOA','F4-01 The laws of logarithms'],'as-only/f-exponentials-logarithms/f4-laws-of-logarithms'],
+'5-1':[['b4wX-maNuFw','F1-15 Introducing e'],['AZNOpZZZe_U','F3-13 The natural logarithm ln(x)'],'as-only/f-exponentials-logarithms/f1-exponentials'],
+'5-2':[['PJAxQN9cxf4','F7-01 Exponential growth and decay'],'as-only/f-exponentials-logarithms/f7-exponential-growth-decay'],
+'5-3':[['6QI6QcearEw','F6-01 Reduction to linear form'],'as-only/f-exponentials-logarithms/f6-reduction-to-linear-form'],
+'6-0':[['nvDCkvc9Ldc','G1-11 Differentiation from first principles'],'as-only/g-differentiation/g1-differentiation-from-first-principles'],
+'6-1':[['UIa3bdYeRxE','G2-01 Differentiating x^n'],['5JNBFgIE4CA','G2-06 Differentiating e^(kx)'],'2nd-year-only/g-differentiation/g2-differentiation'],
+'6-2':[['BIu0m2DObAA','G4-01 The chain rule'],['eeXTgSniNiI','G4-10 The product rule'],'2nd-year-only/g-differentiation/g4-further-differentiation'],
+'6-3':[['x-_E9rX3SzY','G5-02 Implicit differentiation'],['UD-jviVsfO4','G5-07 Parametric differentiation'],'2nd-year-only/g-differentiation/g5-implicit-differentiation-parametric-differentiation'],
+'6-4':[['0u3ZEutUbe8','G3-07 Stationary points'],['x5YidHm2uEU','G1-20 Convex and concave curves'],'2nd-year-only/g-differentiation/g3-gradients'],
+'6-5':[['4AQ2gTAUZqM','G3-02 Tangents and normals'],['JHFJC0vmfU0','G4-05 Connected rates of change'],'as-only/g-differentiation/g3-gradients'],
+'7-0':[['ZFz5ybkKVIY','H2-01 Integrating ax^n'],['ahKY8m2B_yA','H5-01 Reversing the chain rule'],'2nd-year-only/h-integration/h5-further-integration'],
+'7-1':[['CLfl_qbzckg','H3-02 Exact area under a curve'],['g__q9RkcOk8','H3-11 Area between curves and lines'],'as-only/h-integration/h3-definite-integrals'],
+'7-2':[['GzEx5x_ph2g','H5-12 Integration by substitution'],'2nd-year-only/h-integration/h5-further-integration'],
+'7-3':[['MeHuy4OAuus','H5-26 Integration by parts'],'2nd-year-only/h-integration/h5-further-integration'],
+'7-4':[['VSJVe8gnAN4','H6-01 Integrating partial fractions'],'2nd-year-only/h-integration/h6-integration-with-partial-fractions'],
+'7-5':[['h9Q-_W7_YG4','H7-01 Introducing differential equations'],['v66blKhKN4g','H8-01 A worded example'],'2nd-year-only/h-integration/h7-differential-equations'],
+'8-0':[['gjrOBrW5jAg','I1-01 The change of sign method'],'2nd-year-only/i-numerical-methods/i1-the-change-of-sign-method'],
+'8-1':[['KYzK6da04Oo','I2-01 The x = g(x) method'],'2nd-year-only/i-numerical-methods/i2-the-xgx-method-the-newton-raphson-method'],
+'8-2':[['ep8wI-p5Zbg','I2-06 The Newton–Raphson method'],'2nd-year-only/i-numerical-methods/i2-the-xgx-method-the-newton-raphson-method'],
+'8-3':[['3zueEN_CSOQ','I3-03 The trapezium rule'],['IQEe5AUUxd4','I3-05 Overestimate or underestimate?'],'2nd-year-only/i-numerical-methods/i3-numerical-integration'],
+'9-0':[['iobbAP7-zvE','J1-01 What is a vector?'],['n-8x9wbCJj4','J1-05 3D vectors'],'2nd-year-only/j-vectors/j1-introducing-vectors'],
+'9-1':[['Hj_JjZajo6E','J2-01 Magnitude of a 2D vector'],'as-only/j-vectors/j2-magnitude-direction-of-a-vector'],
+'9-2':[['6JLjLaK0UG0','J4-01 Position vectors'],['NVm3pn1PGgk','J5-01 Vectors problem 1'],'as-only/j-vectors/j5-vector-problems'],
+'10-0':[['W702aS8eXuM','K1-01 Population vs sample'],['quv5CNmstdU','K1-05 Simple random sampling'],'as-only/k-statistical-sampling/k1-the-large-data-set-sampling-methods'],
+'10-1':[['iQMSpU0bxTc','L1-01 Introduction to data presentation'],['eZB1TdtO7zQ','L3-11 Variance and standard deviation'],'as-only/l-data-presentation-interpretation/l3-central-tendency-variation'],
+'10-2':[['PNAMJO5vRkc','M1-01 Basic probability'],['xU16N2kj0ko','M2-01 Conditional probability'],'2nd-year-only/m-probability/m2-conditional-probability'],
+'10-3':[['GKE_IIEO8sE','N1-01 Discrete random variables'],'as-only/n-statistical-distributions/n1-discrete-random-variables-the-binomial-distribution'],
+'10-4':[['yDIrj7_eCM0','N1-15 The binomial distribution'],'as-only/n-statistical-distributions/n1-discrete-random-variables-the-binomial-distribution'],
+'10-5':[['5b6AM-enBPo','N2-02 The normal distribution'],'2nd-year-only/n-statistical-distributions/n2-the-normal-distribution'],
+'10-6':[['0BrvofGYgCY','O1-01 Hypothesis testing: an introduction'],['TKRdk3NYkz8','O2-01 Binomial hypothesis test'],'as-only/o-hypothesis-testing/o2-binomial-hypothesis-testing'],
+'10-7':[['M13X5JYWgcc','O3-01 Sample means hypothesis testing'],['u9qI49EG2UY','O1-05 PMCC hypothesis testing'],'2nd-year-only/o-hypothesis-testing/o3-sample-means-hypothesis-testing'],
+'10-8':[['fkeDWAjY_kg','L2-01 Bivariate data'],['hbvePCiu_wc','L2-04 The PMCC'],'as-only/l-data-presentation-interpretation/l2-scatter-graphs'],
+'11-0':[['2iYw2zcvZpk','P1-01 SI units and derived quantities'],['Q6bz6tbunY8','R1-02 Simplifying assumptions'],'as-only/p-quantities-units-in-mechanics/p1-quantities-units-in-mechanics'],
+'11-1':[['EoPzhaLdSYo','Q3-01 Deriving the suvat formulae'],['0fpDALtkKus','Q2-01 Displacement–time graphs'],'as-only/q-kinematics/q3-suvat'],
+'11-2':[['Jc1FC7Kpu8c','Q4-01 Calculus in kinematics'],'as-only/q-kinematics/q4-calculus-in-kinematics'],
+'11-3':[['qaDq5sJ7-p8','R1-01 What is a force?'],['7XtlQNGtmrQ','R2-01 Newton’s second law'],'as-only/r-forces-newtons-laws/r2-newtons-second-law'],
+'11-4':[['xuSLp529XFg','R4-05 Pulley problems'],'as-only/r-forces-newtons-laws/r4-newtons-third-law-and-pulleys'],
+'11-5':[['nBBfgR_vIfw','R6-01 The coefficient of friction'],'2nd-year-only/r-forces-and-newtons-laws/r6-the-coefficient-of-friction'],
+'11-6':[['x65XXk7n4xU','Q5-01 Introducing projectiles'],'2nd-year-only/q-kinematics/q5-projectiles'],
+'11-7':[['0TFemygToUs','S1-01 What is a moment?'],'2nd-year-only/s-moments/s1-moments']
+};
+function vidHTML(k,i,j){if(k!=='maths')return'';const v=TLV[i+'-'+j];if(!v)return'';
+ const page=v[v.length-1],vids=v.slice(0,-1).filter(x=>/^[\w-]{11}$/.test(x[0]));if(!vids.length)return'';
+ return`<div class="vids"><p class="vids-h">▶ Video lessons from TLMaths</p><ul>${vids.map(x=>`<li><a href="https://www.youtube.com/watch?v=${x[0]}" target="_blank" rel="noopener noreferrer">${esc(x[1])} ↗</a></li>`).join('')}</ul>${/^[a-z0-9\/-]+$/.test(page)?`<a class="vids-more" href="https://www.tlmaths.com/home/a-level-maths/${page}" target="_blank" rel="noopener noreferrer">More TLMaths videos on this topic ↗</a>`:''}</div>`}
 const WL_PG=/^#(?!home($|[?/&]))./;
 {const _wr=route;route=function(){const r=document.documentElement,p=WL_PG.test(location.hash);r.classList.remove('wl','wlp');if(p)r.classList.add('wl','wlp');_wr()}}
 
