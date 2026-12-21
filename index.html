@@ -1305,6 +1305,7 @@ details.fulln[open]>summary::before,details.nt details.fulln[open]>summary::befo
 .yr-row{margin:10px 0 4px}.yr-row .yr-f{margin-left:0}
 .vids{margin:14px 0 4px;padding:12px 14px;border:1.5px solid var(--line,rgba(0,0,0,.15));border-radius:12px}
 .vids-h{margin:0 0 6px;font-weight:700;font-size:.92em}.vids ul{margin:0 0 6px;padding-left:18px}.vids li{margin:3px 0}.vids-more{font-size:.86em}
+.qs{margin:10px 0 4px;padding:12px 14px;border:1.5px solid var(--line,rgba(0,0,0,.15));border-radius:12px}.qs ul{margin:0 0 8px;padding-left:18px}.qs li{margin:3px 0}.qs-h{margin:8px 0 4px;font-weight:600;font-size:.9em}.qs-h .mute{font-weight:400}.qs-tip{margin:2px 0 0;font-size:.84em;line-height:1.45}
 @keyframes wl-stick{from{transform:translateY(-16px) rotate(calc(var(--r,0deg)*3)) scale(1.04)}to{transform:rotate(var(--r,0deg))}}
 @media (prefers-reduced-motion:reduce){.wl-n,.wl-card{animation:none}.wl-n,.wl-tab{transition:none}}
 @media (max-width:900px){.wl-wall{grid-template-columns:1fr}.wl-side{display:grid;gap:0}.wl-card{max-width:420px}}
@@ -5789,7 +5790,7 @@ const note=(k,i,j)=>noteRaw(k,i,j).replace(/\*\*/g,'');
 function bullets(t){const toks=[];const s=t.replace(/\\\(.+?\\\)/g,m=>{toks.push(m);return'\u0000'+(toks.length-1)+'\u0001'});
  return s.split(/(?<!\be\.g\.)(?<!\bi\.e\.)(?<=[.!?])\s+(?=[A-Z0-9“"(\u0000])/).map(p=>p.replace(/\u0000(\d+)\u0001/g,(m,i)=>toks[+i]))}
 const nbLi=b=>{const m=b.match(/^(Exam tip|Common mistake):\s*/),t=esc(m?b.slice(m[0].length):b).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');return m?`<li class="${m[1]=='Exam tip'?'nb-tip':'nb-warn'}"><b>${m[1]}:</b> ${t}</li>`:`<li>${t}</li>`};
-const noteHTML=(k,i,j)=>`<ul class="nb">${bullets(noteRaw(k,i,j)).map(nbLi).join('')}</ul>${graphsHTML(k,i,j)}${vidHTML(k,i,j)}${fullHTML(k,i,j)}`;
+const noteHTML=(k,i,j)=>`<ul class="nb">${bullets(noteRaw(k,i,j)).map(nbLi).join('')}</ul>${graphsHTML(k,i,j)}${vidHTML(k,i,j)}${qsHTML(k,i,j)}${fullHTML(k,i,j)}`;
 const ALLK=Object.keys(SUBJ),KEYS=ALLK.slice(),TABS=[['','Checklist'],['notes','Notes'],['formulas','Formulas'],['cards','Flashcards'],['quiz','Quiz'],['skills','Exam skills'],['diagrams','Diagrams','economics'],['practicals','Practicals',k=>!!PRACT[k]],['evidence','Evidence',k=>!!EVID[k]],['nea','Coursework',k=>!!NEA[k]],['papers','Past papers']];
 const INT=[0,1,3,7,14,30];
 const blank=()=>({rag:{},cards:{},quiz:{},exam:{},papers:{},custom:{},profile:null});
@@ -11503,6 +11504,84 @@ const TLV={
 function vidHTML(k,i,j){if(k!=='maths')return'';const v=TLV[i+'-'+j];if(!v)return'';
  const page=v[v.length-1],vids=v.slice(0,-1).filter(x=>/^[\w-]{11}$/.test(x[0]));if(!vids.length)return'';
  return`<div class="vids"><p class="vids-h">▶ Video lessons from TLMaths</p><ul>${vids.map(x=>`<li><a href="https://www.youtube.com/watch?v=${x[0]}" target="_blank" rel="noopener noreferrer">${esc(x[1])} ↗</a></li>`).join('')}</ul>${/^[a-z0-9\/-]+$/.test(page)?`<a class="vids-more" href="https://www.tlmaths.com/home/a-level-maths/${page}" target="_blank" rel="noopener noreferrer">More TLMaths videos on this topic ↗</a>`:''}</div>`}
+/* Practice (PMT, OCR MEI exam questions by topic) and challenge (MadAsMaths, difficulty-rated booklets) links for each OCR MEI maths topic. Paths only; hosts are fixed in qsHTML. */
+const QP={P1:'Pure/Proof-1/OCR-MEI-Set-A/',P2:'Pure/Proof-2/OCR-MEI-Set-A/',A1:'Pure/Algebra-and-Functions-1/OCR-MEI-Set-A/',A2:'Pure/Algebra-and-Functions-2/OCR-MEI-Set-A/',C1:'Pure/Coordinate-Geometry-1/OCR-MEI-Set-A/',C2:'Pure/Coordinate-Geometry-2/OCR-MEI-Set-A/',S1:'Pure/Sequences-and-Series-1/OCR-MEI-Set-A/',S2:'Pure/Sequences-and-Series-2/OCR-MEI-Set-A/',T1:'Pure/Trigonometry-1/OCR-MEI-Set-A/',T2:'Pure/Trigonometry-2/OCR-MEI-Set-A/',E1:'Pure/Exponentials-and-Logarithms-1/OCR-MEI-Set-A/',D1:'Pure/Differentiation-1/OCR-MEI-Set-A/',D2:'Pure/Differentiation-2/OCR-MEI-Set-A/',I1:'Pure/Integration-1/OCR-MEI-Set-A/',I2:'Pure/Integration-2/OCR-MEI-Set-A/',N2:'Pure/Numerical-Methods-2/OCR-MEI-Set-A/',V1:'Pure/Vectors-1/OCR-MEI-Set-A/',V2:'Pure/Vectors-2/OCR-MEI-Set-A/',SA:'Statistics/Statistical-Sampling-1/OCR-MEI-Set-A/',DP:'Statistics/Data-Presentation-and-Interpretation-1/OCR-MEI-Set-A/',PR1:'Statistics/Probability-1/OCR-MEI-Set-A/',PR2:'Statistics/Probability-2/OCR-MEI-Set-A/',SD1:'Statistics/Statistical-Distributions-1/OCR-MEI-Set-A/',SD2:'Statistics/Statistical-Distributions-2/OCR-MEI-Set-A/',H1:'Statistics/Hypothesis-Testing-1/OCR-MEI-Set-A/',H2:'Statistics/Hypothesis-Testing-2/OCR-MEI-Set-A/',K1:'Mechanics/Kinematics-1/OCR-MEI-Set-A/',K2:'Mechanics/Kinematics-2/OCR-MEI-Set-A/',F1:'Mechanics/Forces-and-Newtons-Laws-1/OCR-MEI-Set-A/',F2:'Mechanics/Forces-and-Newtons-Laws-2/OCR-MEI-Set-A/',
+ b:'basic_topics/various/',bc:'basic_topics/calculus/',sv:'standard_topics/various/',si:'standard_topics/integration/',st:'standard_topics/trigonometry/',fv:'further_topics/various/',ms:'mechanics/',ss:'statistics/'};
+const QS_PF=[['P1','Proof (Yr. 1)'],['P2','Proof (Yr. 2)']],QS_CF=[['fv','proof_general','Proof']];
+const QS_TRIG=['st','trigonometry_exam_questions','Trigonometry exam questions'];
+const QS_INT=['si','integration_structured_exam_questions_part_i','Structured integration questions'];
+const QS_NUM=[[['N2','Solution of Equations']],[['sv','numerical_solutions_of_equations','Numerical solutions of equations']]];
+const QS_VEC=[['V1','Vectors (Yr. 1)'],['V2','Vectors (Yr. 2)']];
+const QS_LOG=['E1','Exponentials and Logarithms, Exponential Growth and Decay'];
+const QS={
+'0-0':[QS_PF,QS_CF],'0-1':[QS_PF,QS_CF],'0-2':[QS_PF,QS_CF],'0-3':[QS_PF,QS_CF],
+'1-0':[[['A1','Surds and Indices']],[['b','indices_exam_questions','Indices'],['b','surd_exam_questions','Surds']]],
+'1-1':[[['A1','Solution of Equations']],[['b','quadratics_exam_questions','Quadratics'],['b','discriminant_exam_questions','The discriminant']]],
+'1-2':[[['A1','Inequalitites'],['A1','Solution of Equations']],[['b','inequalities_exam_questions','Inequalities'],['b','equations_exam_questions_i','Equations']]],
+'1-3':[[['A1','Polynomials']],[['b','polynomials_exam_questions_intro','Polynomials'],['b','cubics_exam_questions','Cubics']]],
+'1-4':[[['A2','Partial Fractions'],['A2','Rational Expressions']],[['b','algebraic_fractions_exam_questions','Algebraic fractions']]],
+'1-5':[[['A2','The Language of Functions']],[['sv','function_exam_questions','Functions']]],
+'1-6':[[['A1','Graphs (Yr. 1)'],['A2','Graphs (Yr. 2)'],['A2','The Modulus Function']],[['sv','transformations_of_graphs_exam_questions','Graph transformations'],['sv','modulus_function_exam_questions','The modulus function']]],
+'2-0':[[['C1','Straight Lines']],[['b','line_coordinate_geometry_exam_questions','Straight lines']]],
+'2-1':[[['C1','Curves']],[['b','circle_coordinate_geometry_exam_questions','Circles']]],
+'2-2':[[['C2','Parametric Equations']],[['sv','parametric_equations_exam_questions','Parametric equations']]],
+'3-0':[[['S1','Binomial Expansions (Yr. 1)']],[['b','binomial_expansions_exam_questions','Binomial expansions']]],
+'3-1':[[['S2','Binomial Expansions (Yr. 2)']],[['sv','binomial_series_expansions_exam_questions','Binomial series']]],
+'3-2':[[['S2','Arithmetic Series']],[['b','arithmetic_series_exam_questions','Arithmetic series']]],
+'3-3':[[['S2','Geometric Series']],[['b','geometric_series','Geometric series'],['b','geometric_series_worded_questions','Geometric series in context']]],
+'3-4':[[['S2','Sequences']],[['b','recurrence_relations','Recurrence relations'],['b','series_mixed_exam_questions','Mixed series']]],
+'4-0':[[['T1','Area of Triangles - Sine and Cosine Rules']],[['b','geometric_mensuration','Geometric mensuration']]],
+'4-1':[[['T2','Radians']],[['b','geometric_mensuration','Geometric mensuration']]],
+'4-2':[[['T2','Radians'],['T2','Proofs and Problems']],[QS_TRIG]],
+'4-3':[[['T1','Equations'],['T1','Identities']],[QS_TRIG]],
+'4-4':[[['T2','Secant, Cosecant, Cotangenet']],[['st','trigonometric_inverse_functions','Inverse trig functions'],QS_TRIG]],
+'4-5':[[['T2','Compound Angle Formulae'],['T2','Proofs and Problems']],[QS_TRIG]],
+'4-6':[[['T2','Compound Angle Formulae']],[QS_TRIG]],
+'5-0':[[QS_LOG],[['b','logarithms_exam_questions','Logarithms']]],
+'5-1':[[['E1','Exponentials and Natural Logarithms']],[['sv','exponentials_logarithms_exam_questions','Exponentials and logarithms']]],
+'5-2':[[QS_LOG],[['sv','exponentials_logarithms_exam_questions','Exponentials and logarithms']]],
+'5-3':[[QS_LOG],[['sv','exponentials_logarithms_exam_questions','Exponentials and logarithms']]],
+'6-0':[[['D1','Basic Differentiation']],[['bc','calculus_introduction_exam_questions','Introductory calculus']]],
+'6-1':[[['D1','Basic Differentiation']],[['sv','differentiation_ii_exam_questions','Differentiation']]],
+'6-2':[[['D2','Product, Quotient and Chain Rules']],[['sv','differentiation_ii_exam_questions','Differentiation']]],
+'6-3':[[['D2','Implicit Differentiation'],['C2','Parametric Equations']],[['sv','implicit_equations_exam_questions','Implicit equations'],['sv','parametric_equations_exam_questions','Parametric equations']]],
+'6-4':[[['D1','Applications of Differentiation to Functions and Graphs (Yr. 1)'],['D2','Applications of Differentiation to Functions and Graphs (Yr. 2)']],[['bc','differentiation_optimization_problems','Optimisation'],['sv','curve_sketching_exam_questions','Curve sketching']]],
+'6-5':[[['D1','Applications of Differentiation to Functions and Graphs (Yr. 1)']],[['sv','related_rates_of_change','Connected rates of change'],['sv','differentiation_ii_exam_questions','Differentiation']]],
+'7-0':[[['I1','Integration as the Reverse of Differentiation and Area Under a Curve (Yr. 1)'],['I2','Integration as Inverse of Differentiation and to Find Area Under a Curve (Yr. 2)']],[QS_INT]],
+'7-1':[[['I1','Integration as the Reverse of Differentiation and Area Under a Curve (Yr. 1)'],['I2','Integration as Inverse of Differentiation and to Find Area Under a Curve (Yr. 2)']],[['si','integration_areas','Areas'],['si','parametric_integration_exam_questions','Parametric integration']]],
+'7-2':[[['I2','Integration by Substitution']],[QS_INT]],
+'7-3':[[['I2','Integration by Parts']],[QS_INT]],
+'7-4':[[['A2','Partial Fractions'],['I2','Integration as Inverse of Differentiation and to Find Area Under a Curve (Yr. 2)']],[QS_INT]],
+'7-5':[[['I2','Differential Equations']],[['si','odes_context_modelling','Differential equations in context']]],
+'8-0':QS_NUM,'8-1':QS_NUM,'8-2':QS_NUM,
+'8-3':[[['N2','Numerical Integration']],[['si','integration_numerical','Numerical integration']]],
+'9-0':[QS_VEC,[['b','vector_algebra_introduction','Vectors']]],
+'9-1':[QS_VEC,[['b','vector_algebra_introduction','Vectors']]],
+'9-2':[QS_VEC,[['b','vector_algebra_introduction','Vectors'],['ms','m1_vectors_applications','Vectors in mechanics']]],
+'10-0':[[['SA','Sampling'],['SA','Sampling methods']],[]],
+'10-1':[[['DP','Data Presentation and Interpretation']],[['ss','data_analysis_exam_questions','Data analysis']]],
+'10-2':[[['PR1','Probability (Yr. 1)'],['PR2','Probability (Yr. 2)']],[['ss','probability','Probability']]],
+'10-3':[[['SD1','Discrete Probability Distributions']],[['ss','discrete_random_variables','Discrete random variables']]],
+'10-4':[[['SD1','Binomial Distribution']],[]],
+'10-5':[[['SD2','Normal Distribution']],[['ss','hypothesis_testing_normal_distribution','Normal distribution and tests']]],
+'10-6':[[['H1','Hypothesis Testing for Binomial Probabilities']],[]],
+'10-7':[[['H2','Hypothesis Testing for Normal Mean'],['H2','Hypothesis Testing for Correlation and Association']],[['ss','hypothesis_testing_normal_distribution','Normal distribution and tests'],['ss','correlation_and_regression','Correlation and regression']]],
+'10-8':[[['H2','Hypothesis Testing for Correlation and Association']],[['ss','correlation_and_regression','Correlation and regression']]],
+'11-0':[[['F1','Forces']],[]],
+'11-1':[[['K1','Motion in 1 Dimension, Kinematics Graphs and Constant Acceleration Formulae']],[['ms','m1_kinematics','Kinematics'],['ms','m1_kinematic_graphs','Kinematics graphs']]],
+'11-2':[[['K1','Calculus in Kinematics']],[['ms','m1_m2_kinematics_using_calculus','Kinematics using calculus']]],
+'11-3':[[['F1','Forces'],['F1',"Newton's Laws of Motion (Yr. 1)"],['F2','Vector Treatment of Forces']],[['ms','m1_dynamics','Dynamics'],['ms','m1_resultants','Resultant forces']]],
+'11-4':[[['F1',"Newton's Laws of Motion (Yr. 1)"],['F2',"Newton's Laws of Motion (Yr. 2)"]],[['ms','m1_connected_particles','Connected particles']]],
+'11-5':[[['F2','Frictional Force and Normal Contact Force']],[['ms','m1_dynamics','Dynamics']]],
+'11-6':[[['K2','Motion Under Gravity in Two Dimensions'],['K2','Motion in 2 Dimensions']],[['ms','m1_m2_projectiles','Projectiles']]],
+'11-7':[[['F2','Rigid Bodies in Equilibrium']],[['ms','m1_m2_moments','Moments']]]};
+const qsPmt=x=>/^(Pure|Statistics|Mechanics)\//.test(QP[x[0]]||'')?'https://www.physicsandmathstutor.com/pdf-pages/?pdf='+encodeURIComponent('https://pmt.physicsandmathstutor.com/download/Maths/A-level/'+QP[x[0]]+x[1]+'.pdf'):'';
+const qsMad=x=>/^[a-z_]+\/([a-z_]+\/)?$/.test(QP[x[0]]||'')&&/^[a-z0-9_]+$/.test(x[1])?'https://madasmaths.com/archive/maths_booklets/'+QP[x[0]]+x[1]+'.pdf':'';
+function qsHTML(k,i,j){if(k!=='maths')return'';const q=QS[i+'-'+j];if(!q)return'';
+ const li=(u,t)=>u?`<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a></li>`:'';
+ const p=q[0].map(x=>li(qsPmt(x),x[1])).join(''),c=q[1].map(x=>li(qsMad(x),x[2])).join('');
+ return`<div class="qs"><p class="vids-h">✎ Questions</p>${p?`<p class="qs-h">Practice questions <span class="mute">(PMT: real OCR MEI exam questions)</span></p><ul>${p}</ul>`:''}${c?`<p class="qs-h">Challenge questions <span class="mute">(MadAsMaths: harder)</span></p><ul>${c}</ul><p class="qs-tip mute">Each MadAsMaths question has a difficulty rating from (*) to (*****). Questions get harder through the booklet. For a real stretch, go for the (****) and (*****) ones.</p>`:`<p class="qs-tip mute">No harder MadAsMaths booklet matches this topic yet. Once the PMT questions feel easy, try the hardest questions in past papers.</p>`}</div>`}
+
 const WL_PG=/^#(?!home($|[?/&]))./;
 {const _wr=route;route=function(){const r=document.documentElement,p=WL_PG.test(location.hash);r.classList.remove('wl','wlp');if(p)r.classList.add('wl','wlp');_wr()}}
 
