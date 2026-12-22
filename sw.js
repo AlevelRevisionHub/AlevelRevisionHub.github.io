@@ -1,8 +1,9 @@
 // Revision Hub service worker: keeps the site working offline.
-// Pages: try the network first (so updates show straight away), fall back to the saved copy.
+// Pages: try the network first (so updates show straight away). Offline, or after 4 seconds on a slow connection, use the saved copy.
+// Note files (full-notes.js, more-notes.js): saved copy first. Their address changes whenever their content does.
 // Fonts, KaTeX and the Firebase library: use the saved copy first.
 // Account sign-in and saving (googleapis.com) are never cached.
-const V = 'revhub-v1';
+const V = 'revhub-v2';
 const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const CDN = ['cdnjs.cloudflare.com', 'www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -44,10 +45,27 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (r.mode === 'navigate' && u.origin === location.origin) {
-    e.respondWith(fetch(r).then(res => {
-      if (res.ok && /\/(index\.html)?$/.test(u.pathname)) { const copy = res.clone(); caches.open(V).then(c => c.put('./', copy)); }
+    if (!/\/(index\.html)?$/.test(u.pathname)) return;
+    const net = fetch(r).then(res => {
+      if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(V).then(c => c.put('./', copy))); }
       return res;
-    }).catch(() => caches.match('./')));
+    });
+    const saved = () => caches.match('./');
+    const slow = new Promise(z => setTimeout(z, 4000)).then(saved).then(hit => hit || net);
+    e.respondWith(Promise.race([net, slow]).catch(() => saved().then(hit => hit || Response.error())));
+    return;
+  }
+  if (u.origin === location.origin && /\/(full|more)-notes\.js$/.test(u.pathname)) {
+    e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => {
+      if (res.ok) {
+        const copy = res.clone();
+        e.waitUntil(caches.open(V).then(async c => {
+          for (const k of await c.keys()) if (new URL(k.url).pathname === u.pathname) await c.delete(k);
+          await c.put(r, copy);
+        }));
+      }
+      return res;
+    })));
     return;
   }
   if (u.origin === location.origin || CDN.includes(u.hostname)) {
